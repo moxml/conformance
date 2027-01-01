@@ -12,7 +12,7 @@
   },
   "corpus": {
     "version": "0.1.0",
-    "digest": "sha256:d13e1777223e5436313dd8966acf10eda6e54a1b2d54cd0b64eddda5c75bd1d6"
+    "digest": "sha256:40566bf6707ef1b36cfd6cf36678f33bca094711b0e8619c501e2e05fce973f4"
   },
   "summary": {
     "entries": 15,
@@ -118,9 +118,9 @@
           "jcs"
         ],
         "cases_by_family": {
-          "jcs": 13
+          "jcs": 81
         },
-        "case_count": 13,
+        "case_count": 81,
         "coverage": "covered",
         "gaps": []
       }
@@ -147,9 +147,9 @@
           "jcs"
         ],
         "cases_by_family": {
-          "jcs": 13
+          "jcs": 81
         },
-        "case_count": 13,
+        "case_count": 81,
         "coverage": "covered",
         "gaps": []
       }
@@ -244,9 +244,9 @@
           "rdfc10"
         ],
         "cases_by_family": {
-          "rdfc10": 6
+          "rdfc10": 85
         },
-        "case_count": 6,
+        "case_count": 85,
         "coverage": "covered",
         "gaps": []
       }
@@ -280,9 +280,9 @@
           "rdfc10"
         ],
         "cases_by_family": {
-          "rdfc10": 6
+          "rdfc10": 85
         },
-        "case_count": 6,
+        "case_count": 85,
         "coverage": "partial",
         "gaps": [
           "RDF 1.2 triple terms, reifiers and RDF-star are not covered; rdfc10 covers RDFC-1.0 over RDF 1.1 datasets"
@@ -311,9 +311,9 @@
           "signing-preimages"
         ],
         "cases_by_family": {
-          "signing-preimages": 11
+          "signing-preimages": 83
         },
-        "case_count": 11,
+        "case_count": 83,
         "coverage": "partial",
         "gaps": [
           "Synthetic claim map only (C2PA 2.2 §10.1 deterministic CBOR); no C2PA reference-implementation or manifest-store vectors"
@@ -342,9 +342,9 @@
           "signing-preimages"
         ],
         "cases_by_family": {
-          "signing-preimages": 11
+          "signing-preimages": 83
         },
-        "case_count": 11,
+        "case_count": 83,
         "coverage": "partial",
         "gaps": [
           "JWS signing input and SCITT statement JCS preimage only; RFC 9942 COSE receipt structures and transparency-service vectors not covered"
@@ -373,9 +373,9 @@
           "signing-preimages"
         ],
         "cases_by_family": {
-          "signing-preimages": 11
+          "signing-preimages": 83
         },
-        "case_count": 11,
+        "case_count": 83,
         "coverage": "partial",
         "gaps": [
           "JCS preimage helpers only; Data Integrity proof configuration, cryptosuite transform and verification vectors not covered"
@@ -404,9 +404,9 @@
           "signing-preimages"
         ],
         "cases_by_family": {
-          "signing-preimages": 11
+          "signing-preimages": 83
         },
-        "case_count": 11,
+        "case_count": 83,
         "coverage": "partial",
         "gaps": [
           "Agent Card JCS preimage and JWS signing input only; signed-receipts envelope and Agent Card signature verification not covered"

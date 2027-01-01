@@ -1,0 +1,19 @@
+{
+  "vernot": "1",
+  "to": "did:web:treasury.agents.example",
+  "message": {
+    "content": {
+      "value": "1250.00",
+      "currency": "EUR",
+      "invoice_id": "INV-2027-0001",
+      "type": "payment-approval"
+    },
+    "created": "2027-01-01T00:00:00Z",
+    "to": "did:web:treasury.agents.example",
+    "from": "did:web:planner.agents.example",
+    "id": "msg-01J00000000000000000000000"
+  },
+  "key_id": "did:web:sender.agents.example#key-2027-01",
+  "format": "jcs",
+  "alg": "EdDSA"
+}

@@ -1,0 +1,9 @@
+big = 1e+300
+exp = 300000.0
+flt = 1.0
+hex = 16
+negzero_f = 0.0
+notnum = nan
+pinf = inf
+under = 1000
+yes = true
