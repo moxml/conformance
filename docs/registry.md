@@ -144,7 +144,7 @@ error. The scheduled `skew` workflow (`.github/workflows/skew.yml`) runs
 the GitHub check, the parity drift check and the released-state check
 daily.
 
-## Registry state at the 2027-01-01 sync
+## Registry state at the 2027-01-02 sync
 
 `registry/versions.json` records the current source version of every
 package and the actually published release read from rubygems.org,
@@ -152,15 +152,19 @@ crates.io, npm and PyPI (`tools/update_registry_releases.py --check` is
 clean):
 
 * published at the source version (`released_status: current`):
-  `canon-ruby` 0.3.159, `canon-rs` 0.1.13, `canon-py` 0.1.4,
+  `canon-ruby` 0.3.160, `canon-rs` 0.1.13, `canon-py` 0.1.4,
   `canon-ts` 0.1.0, `moxml-ts` 0.1.20, `leptris-rs` 1.10.39,
-  `leptris-ruby` 1.10.35.0, `leptris-py` 1.10.35.0,
-  `leptris-ts` 0.1.142 and `yeptris-rs` 0.6.129;
+  `yeptris-ruby` 0.6.127.0, `yeptris-py` 0.6.127.0 and the teptris
+  bindings;
 * source ahead of the published release (`released_status: behind`):
   `moxml-rs` (source 0.1.29, published 0.1.28), `moxml-py`
-  (source 0.1.12, published 0.1.11) and `yeptris-ts`
-  (source 0.6.128, published 0.6.127);
-* `leptris-c` (source 1.10.37) and `yeptris-c` are `source-only`.
+  (source 0.1.12, published 0.1.11), `leptris-ruby` and `leptris-py`
+  (source 1.10.37.0, published 1.10.35.0), `leptris-ts`
+  (source 0.1.143, published 0.1.142), `yeptris-rs` (source 0.6.130,
+  published 0.6.129) and `yeptris-ts` (source 0.6.128, published
+  0.6.127);
+* `leptris-c` (source 1.10.37), `yeptris-c`, `teptris-c`, `canon-c` and
+  `canon-wasi` are `source-only`; `reptirs` has no manifest yet.
 
 The canon-py and canon-ts dependency pins resolve to canon-rs 0.1.13, and
 `tools/check_skew.py --github` reports zero findings. The scheduled skew

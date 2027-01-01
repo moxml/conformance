@@ -1,7 +1,7 @@
 {
   "schema": "moxml-versions/1",
   "description": "Single source of truth for every package in the canon/moxml program (engines and bindings, moxml runtimes, canon runtimes): current source version, release state, corpus tag and enforced dependency pins (moxml/conformance#3). The parity matrix, dependency-pin snippets and skew checks are generated from this registry.",
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "corpus": {
     "repo": "moxml/conformance",
     "version": "0.1.0",
@@ -45,8 +45,8 @@
       "language": "ruby",
       "repo": "leptris/leptris-ruby",
       "package": { "registry": "rubygems", "name": "leptris" },
-      "version": "1.10.35.0",
-      "released_status": "current",
+      "version": "1.10.37.0",
+      "released_status": "behind",
       "released_version": "1.10.35.0",
       "corpus_tag": null,
       "manifests": [{ "path": "lib/leptris/version.rb", "field": "ruby-version-constant" }]
@@ -58,8 +58,8 @@
       "language": "python",
       "repo": "leptris/leptris-py",
       "package": { "registry": "pypi", "name": "leptris" },
-      "version": "1.10.35.0",
-      "released_status": "current",
+      "version": "1.10.37.0",
+      "released_status": "behind",
       "released_version": "1.10.35.0",
       "corpus_tag": null,
       "manifests": [{ "path": "pyproject.toml", "field": "pyproject-version" }]
@@ -71,8 +71,8 @@
       "language": "typescript",
       "repo": "leptris/leptris-ts",
       "package": { "registry": "npm", "name": "leptris" },
-      "version": "0.1.142",
-      "released_status": "current",
+      "version": "0.1.143",
+      "released_status": "behind",
       "released_version": "0.1.142",
       "corpus_tag": null,
       "manifests": [{ "path": "package.json", "field": "package-json-version" }]
@@ -98,8 +98,8 @@
       "language": "rust",
       "repo": "leptris/yeptris-rs",
       "package": { "registry": "crates.io", "name": "yeptris" },
-      "version": "0.6.129",
-      "released_status": "current",
+      "version": "0.6.130",
+      "released_status": "behind",
       "released_version": "0.6.129",
       "corpus_tag": null,
       "manifests": [{ "path": "Cargo.toml", "field": "cargo-package-version" }]
@@ -298,9 +298,9 @@
       "language": "ruby",
       "repo": "moxml/canon",
       "package": { "registry": "rubygems", "name": "canon" },
-      "version": "0.3.159",
+      "version": "0.3.160",
       "released_status": "current",
-      "released_version": "0.3.159",
+      "released_version": "0.3.160",
       "corpus_tag": "v0.1.0",
       "manifests": [{ "path": "lib/canon/version.rb", "field": "ruby-version-constant" }]
     },
