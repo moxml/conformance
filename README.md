@@ -44,6 +44,9 @@ tools/
   generate_horizon_coverage.py   horizon coverage/docs generator + cross-check
   generate_parity_matrix.py      parity matrix and pin-snippet generator
   check_skew.py                  cross-repo version and pin skew check
+  check_no_vendored_vectors.py   duplicate fixture-copy audit/enforcement (#2)
+  vendored_vectors.json          rules for the duplicate fixture-copy guard
+  migrations/                    reproducible corpus migration converters (#2)
   update_registry_releases.py    refresh released state from package registries
   adapters/canon_ruby.rb         reference adapter over the Ruby canon gem
   tests/                         runner, registry and skew unit tests (unittest)
@@ -211,7 +214,7 @@ Capabilities are namespaced tokens `<namespace>/<name>`:
 * `spec/<spec>` — `rfc8785`, `oster-ts-1000`, `c14n-1.0`, `c14n-1.1`,
   `exc-c14n`, `c14n-subset`, `canon-c14n-w1.1`, `rdfc-1.0`, `rfc8949`,
   `jsonld-1.1`, `jsonld-1.2`, `rfc7515`, `rfc7638`, `rfc9052`, `c2pa-2.2`,
-  `a2a-1.0`, `scitt`, `data-integrity`.
+  `a2a-1.0`, `scitt`, `data-integrity`, `toml-1.1`.
 * `profile/<name>` — a canonical-form profile, where a case needs one.
   `profile/spec-bytes` means the implementation emits the specification's
   canonical bytes (for W3C C14N 1.1: inter-element whitespace retained and

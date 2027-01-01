@@ -1,0 +1,502 @@
+{
+  "schema": "moxml-conformance-manifest/1",
+  "family": "toml",
+  "corpus_version": "0.1.0",
+  "title": "TOML 1.1 canonical form",
+  "description": "TOML 1.1 canonical-form vectors migrated from the shared cross-runtime conformance corpus (moxml/conformance#2): 9 canonical outputs and 3 refusal rows.",
+  "spec": {
+    "standard": "TOML 1.1",
+    "section": "canonical form (sorted keys, [table] sections, canonical strings and numbers)",
+    "url": "https://toml.io/en/v1.1.0"
+  },
+  "provenance": {
+    "source": "canon cross-runtime contract vectors (conformance.json toml_canonical)",
+    "note": "Generated from the published Ruby canon cross-runtime corpus; canon TOML runs on the optional teptris engine."
+  },
+  "license": "BSD-2-Clause",
+  "cases": [
+    {
+      "id": "toml/arrays-of-tables",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "TOML 1.1",
+        "section": "canonical form (sorted keys, [table] sections, canonical strings and numbers)",
+        "url": "https://toml.io/en/v1.1.0"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/toml/arrays-of-tables/input.toml",
+          "sha256": "3944981a5eced3a135323e548a32a861fddb544a155970d4b2ca8123f67e7da8",
+          "bytes": 123,
+          "media_type": "application/toml",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "toml"
+      },
+      "capabilities": [
+        "format/toml",
+        "operation/canonicalize",
+        "spec/toml-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json toml_canonical/arrays-of-tables)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/toml/arrays-of-tables/expected.toml",
+          "sha256": "46833ce50a855b30dee6ba9b1b289d73481faae6934bf94bfdf20970dac01855",
+          "bytes": 126,
+          "media_type": "application/toml",
+          "encoding": "base64"
+        }
+      },
+      "notes": "canonical digest 46833ce50a855b30dee6ba9b1b289d73481faae6934bf94bfdf20970dac01855"
+    },
+    {
+      "id": "toml/comments-dropped",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "TOML 1.1",
+        "section": "canonical form (sorted keys, [table] sections, canonical strings and numbers)",
+        "url": "https://toml.io/en/v1.1.0"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/toml/comments-dropped/input.toml",
+          "sha256": "c3bb0f5f150ad1e89bb904548f7b00661d534967ea83363ce029092e377255e6",
+          "bytes": 44,
+          "media_type": "application/toml",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "toml"
+      },
+      "capabilities": [
+        "format/toml",
+        "operation/canonicalize",
+        "spec/toml-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json toml_canonical/comments-dropped)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/toml/comments-dropped/expected.toml",
+          "sha256": "07c1d49a973cdcdcea5a321d0c78df7edb6c34bac72066e8170ec623b2cfc144",
+          "bytes": 17,
+          "media_type": "application/toml",
+          "encoding": "base64"
+        }
+      },
+      "notes": "canonical digest 07c1d49a973cdcdcea5a321d0c78df7edb6c34bac72066e8170ec623b2cfc144"
+    },
+    {
+      "id": "toml/datetimes",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "TOML 1.1",
+        "section": "canonical form (sorted keys, [table] sections, canonical strings and numbers)",
+        "url": "https://toml.io/en/v1.1.0"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/toml/datetimes/input.toml",
+          "sha256": "68e5760b1ff4806c212cf51c6c910828025c1366e52da684d869558020774a43",
+          "bytes": 142,
+          "media_type": "application/toml",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "toml"
+      },
+      "capabilities": [
+        "format/toml",
+        "operation/canonicalize",
+        "spec/toml-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json toml_canonical/datetimes)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/toml/datetimes/expected.toml",
+          "sha256": "37965f4f1e79ab02b282aff1609ea74b83f302727c39532f8d145fe85a6d7a40",
+          "bytes": 145,
+          "media_type": "application/toml",
+          "encoding": "base64"
+        }
+      },
+      "notes": "canonical digest 37965f4f1e79ab02b282aff1609ea74b83f302727c39532f8d145fe85a6d7a40"
+    },
+    {
+      "id": "toml/dotted",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "TOML 1.1",
+        "section": "canonical form (sorted keys, [table] sections, canonical strings and numbers)",
+        "url": "https://toml.io/en/v1.1.0"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/toml/dotted/input.toml",
+          "sha256": "5d498d7236e0abf34b417652eb6310db43cc66661bfac6638941e010d058d324",
+          "bytes": 74,
+          "media_type": "application/toml",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "toml"
+      },
+      "capabilities": [
+        "format/toml",
+        "operation/canonicalize",
+        "spec/toml-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json toml_canonical/dotted)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/toml/dotted/expected.toml",
+          "sha256": "ebb4ada7b1c044f0449a14d87a4d430666d92ed9fae6a22869ab0663182eab0f",
+          "bytes": 82,
+          "media_type": "application/toml",
+          "encoding": "base64"
+        }
+      },
+      "notes": "canonical digest ebb4ada7b1c044f0449a14d87a4d430666d92ed9fae6a22869ab0663182eab0f"
+    },
+    {
+      "id": "toml/duplicate-key",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "TOML 1.1",
+        "section": "canonical form (sorted keys, [table] sections, canonical strings and numbers)",
+        "url": "https://toml.io/en/v1.1.0"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/toml/duplicate-key/input.toml",
+          "sha256": "77325de64b12330fa9169711d7672f0789c6f0a02cd2348c5ef71d648fd04a0a",
+          "bytes": 12,
+          "media_type": "application/toml",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "toml"
+      },
+      "capabilities": [
+        "format/toml",
+        "operation/canonicalize",
+        "spec/toml-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json toml_canonical/duplicate-key)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "duplicate_key"
+        }
+      },
+      "notes": "malformed TOML input must be refused"
+    },
+    {
+      "id": "toml/empty-document",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "TOML 1.1",
+        "section": "canonical form (sorted keys, [table] sections, canonical strings and numbers)",
+        "url": "https://toml.io/en/v1.1.0"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/toml/empty-document/input.toml",
+          "sha256": "01a265c3d843913fd38916c91b4b596d48e1285cc435f64d14f211af26e4c2aa",
+          "bytes": 17,
+          "media_type": "application/toml",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "toml"
+      },
+      "capabilities": [
+        "format/toml",
+        "operation/canonicalize",
+        "spec/toml-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json toml_canonical/empty-document)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/toml/empty-document/expected.toml",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "media_type": "application/toml",
+          "encoding": "base64"
+        }
+      },
+      "notes": "canonical digest e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "toml/inline-normalization",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "TOML 1.1",
+        "section": "canonical form (sorted keys, [table] sections, canonical strings and numbers)",
+        "url": "https://toml.io/en/v1.1.0"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/toml/inline-normalization/input.toml",
+          "sha256": "8dd7ebfb36a6a02a398fb4592cd96b9a377dffdce60939535364a0d66f6345a4",
+          "bytes": 165,
+          "media_type": "application/toml",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "toml"
+      },
+      "capabilities": [
+        "format/toml",
+        "operation/canonicalize",
+        "spec/toml-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json toml_canonical/inline-normalization)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/toml/inline-normalization/expected.toml",
+          "sha256": "dc10f15b4bf6de46f69fb897389074a86c7082edc419ff0bbe75510154283669",
+          "bytes": 156,
+          "media_type": "application/toml",
+          "encoding": "base64"
+        }
+      },
+      "notes": "canonical digest dc10f15b4bf6de46f69fb897389074a86c7082edc419ff0bbe75510154283669"
+    },
+    {
+      "id": "toml/integer-out-of-range",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "TOML 1.1",
+        "section": "canonical form (sorted keys, [table] sections, canonical strings and numbers)",
+        "url": "https://toml.io/en/v1.1.0"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/toml/integer-out-of-range/input.toml",
+          "sha256": "2fffefae8eab608287462c01ae0cb6fdb2a78d43671dec32bfc1ecf412824a7e",
+          "bytes": 25,
+          "media_type": "application/toml",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "toml"
+      },
+      "capabilities": [
+        "format/toml",
+        "operation/canonicalize",
+        "spec/toml-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json toml_canonical/integer-out-of-range)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "malformed_toml"
+        }
+      },
+      "notes": "malformed TOML input must be refused"
+    },
+    {
+      "id": "toml/scalars",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "TOML 1.1",
+        "section": "canonical form (sorted keys, [table] sections, canonical strings and numbers)",
+        "url": "https://toml.io/en/v1.1.0"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/toml/scalars/input.toml",
+          "sha256": "690634b587a2bd54d480110f197926ad0266b0b85c94c1bef5aa12b100789497",
+          "bytes": 110,
+          "media_type": "application/toml",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "toml"
+      },
+      "capabilities": [
+        "format/toml",
+        "operation/canonicalize",
+        "spec/toml-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json toml_canonical/scalars)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/toml/scalars/expected.toml",
+          "sha256": "83c0276bf1c48551ae0adcb7964ca18808abbdd66e5e17a3ba21cd5bddc2a207",
+          "bytes": 111,
+          "media_type": "application/toml",
+          "encoding": "base64"
+        }
+      },
+      "notes": "canonical digest 83c0276bf1c48551ae0adcb7964ca18808abbdd66e5e17a3ba21cd5bddc2a207"
+    },
+    {
+      "id": "toml/tables",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "TOML 1.1",
+        "section": "canonical form (sorted keys, [table] sections, canonical strings and numbers)",
+        "url": "https://toml.io/en/v1.1.0"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/toml/tables/input.toml",
+          "sha256": "1ba9b1d5117f12011d5c3968bc5e3d74ffc6537100c9c0c795912fd06fe2945a",
+          "bytes": 40,
+          "media_type": "application/toml",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "toml"
+      },
+      "capabilities": [
+        "format/toml",
+        "operation/canonicalize",
+        "spec/toml-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json toml_canonical/tables)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/toml/tables/expected.toml",
+          "sha256": "0fa6c0e843b87c2100a69f4c53188a0b9e68b7492745b94f272a7317e4294387",
+          "bytes": 43,
+          "media_type": "application/toml",
+          "encoding": "base64"
+        }
+      },
+      "notes": "canonical digest 0fa6c0e843b87c2100a69f4c53188a0b9e68b7492745b94f272a7317e4294387"
+    },
+    {
+      "id": "toml/toml-1-1-surface",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "TOML 1.1",
+        "section": "canonical form (sorted keys, [table] sections, canonical strings and numbers)",
+        "url": "https://toml.io/en/v1.1.0"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/toml/toml-1-1-surface/input.toml",
+          "sha256": "360e3483df227ec0bf354949925e817466add16937c6164144ec987bb781c205",
+          "bytes": 61,
+          "media_type": "application/toml",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "toml"
+      },
+      "capabilities": [
+        "format/toml",
+        "operation/canonicalize",
+        "spec/toml-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json toml_canonical/toml-1-1-surface)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/toml/toml-1-1-surface/expected.toml",
+          "sha256": "c02fcd652aa0439571d33f65afba7ea77354a160c3a848e9938adcc80352913d",
+          "bytes": 60,
+          "media_type": "application/toml",
+          "encoding": "base64"
+        }
+      },
+      "notes": "canonical digest c02fcd652aa0439571d33f65afba7ea77354a160c3a848e9938adcc80352913d"
+    },
+    {
+      "id": "toml/unterminated-string",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "TOML 1.1",
+        "section": "canonical form (sorted keys, [table] sections, canonical strings and numbers)",
+        "url": "https://toml.io/en/v1.1.0"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/toml/unterminated-string/input.toml",
+          "sha256": "180f81ee0f80e26491f9cced1f81504f5f656f2e022fa4f8740846625851c035",
+          "bytes": 18,
+          "media_type": "application/toml",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "toml"
+      },
+      "capabilities": [
+        "format/toml",
+        "operation/canonicalize",
+        "spec/toml-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json toml_canonical/unterminated-string)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "malformed_toml"
+        }
+      },
+      "notes": "malformed TOML input must be refused"
+    }
+  ]
+}

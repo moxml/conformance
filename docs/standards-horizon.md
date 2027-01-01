@@ -12,7 +12,7 @@ Single source: `registry/standards-horizon.json` (moxml/conformance#4). Coverage
 - Next review due: 2027-04-01
 - Owner: moxml conformance maintainers
 - Process: `docs/standards-horizon-review.md`
-- Corpus: version 0.1.0, digest `sha256:d13e1777223e5436313dd8966acf10eda6e54a1b2d54cd0b64eddda5c75bd1d6`
+- Corpus: version 0.1.0, digest `sha256:40566bf6707ef1b36cfd6cf36678f33bca094711b0e8619c501e2e05fce973f4`
 
 ## Coverage summary
 
@@ -29,16 +29,16 @@ Coverage is defined by the registry generator: *covered* = the listed corpus fam
 
 | Entry | Family | Standard | Version | Status | Publication | Target | Corpus families | Cases | Coverage |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [`rfc-8785-jcs`](https://www.rfc-editor.org/rfc/rfc8785) | canonicalization | RFC 8785 | RFC 8785 (June 2020) | superseded | 2020-06 | — | `jcs` | 13 | covered |
-| [`ostera-ts-1000`](https://pub.ostera.org/jcs/v1.0/) | canonicalization | OSTERA TS 1000 | 1.0 | published | 2026-12-30 | — | `jcs` | 13 | covered |
+| [`rfc-8785-jcs`](https://www.rfc-editor.org/rfc/rfc8785) | canonicalization | RFC 8785 | RFC 8785 (June 2020) | superseded | 2020-06 | — | `jcs` | 81 | covered |
+| [`ostera-ts-1000`](https://pub.ostera.org/jcs/v1.0/) | canonicalization | OSTERA TS 1000 | 1.0 | published | 2026-12-30 | — | `jcs` | 81 | covered |
 | [`w3c-json-ld-1-2`](https://www.w3.org/groups/wg/json-ld/) | linked-data | W3C JSON-LD 1.2 | 1.2 (draft) | draft | — | 2027-Q4 | — | 0 | none |
 | [`cbor-ld-1-0`](https://w3c.github.io/cbor-ld/) | linked-data | W3C CBOR-LD 1.0 | 1.0 (draft) | draft | — | 2027-Q1 | — | 0 | none |
-| [`rdfc-1-0`](https://www.w3.org/TR/rdf-canon/) | rdf | W3C RDF Dataset Canonicalization 1.0 (RDFC-1.0) | 1.0 | recommendation | 2024-05-21 | — | `rdfc10` | 6 | covered |
-| [`rdf-1-2`](https://www.w3.org/TR/rdf12-concepts/) | rdf | W3C RDF 1.2 / RDF-star | 1.2 (Candidate Recommendation Draft) | candidate-recommendation | 2026-11-16 | 2027 | `rdfc10` | 6 | partial |
-| [`c2pa-2-2`](https://c2pa.org/specifications/specifications/2.2/index.html) | provenance | C2PA 2.2 | 2.2 | published | — | — | `signing-preimages` | 11 | partial |
-| [`scitt-rfc-9942-9943`](https://www.rfc-editor.org/rfc/rfc9942) | provenance | IETF SCITT (RFC 9942 COSE Receipts; RFC 9943 Architecture) | RFC 9942 / RFC 9943 | published | 2026-06-30 | — | `signing-preimages` | 11 | partial |
-| [`w3c-data-integrity-eddsa-jcs-2022`](https://www.w3.org/TR/vc-data-integrity/) | signing | W3C Verifiable Credential Data Integrity 1.0 / eddsa-jcs-2022 | 1.0 | recommendation | 2025-05-15 | — | `signing-preimages` | 11 | partial |
-| [`a2a-signed-receipts-agent-card`](https://a2a-protocol.org/latest/specification/) | agent-interop | A2A Protocol 1.0 (Agent Card, signed receipts) | 1.0 | published | — | — | `signing-preimages` | 11 | partial |
+| [`rdfc-1-0`](https://www.w3.org/TR/rdf-canon/) | rdf | W3C RDF Dataset Canonicalization 1.0 (RDFC-1.0) | 1.0 | recommendation | 2024-05-21 | — | `rdfc10` | 85 | covered |
+| [`rdf-1-2`](https://www.w3.org/TR/rdf12-concepts/) | rdf | W3C RDF 1.2 / RDF-star | 1.2 (Candidate Recommendation Draft) | candidate-recommendation | 2026-11-16 | 2027 | `rdfc10` | 85 | partial |
+| [`c2pa-2-2`](https://c2pa.org/specifications/specifications/2.2/index.html) | provenance | C2PA 2.2 | 2.2 | published | — | — | `signing-preimages` | 83 | partial |
+| [`scitt-rfc-9942-9943`](https://www.rfc-editor.org/rfc/rfc9942) | provenance | IETF SCITT (RFC 9942 COSE Receipts; RFC 9943 Architecture) | RFC 9942 / RFC 9943 | published | 2026-06-30 | — | `signing-preimages` | 83 | partial |
+| [`w3c-data-integrity-eddsa-jcs-2022`](https://www.w3.org/TR/vc-data-integrity/) | signing | W3C Verifiable Credential Data Integrity 1.0 / eddsa-jcs-2022 | 1.0 | recommendation | 2025-05-15 | — | `signing-preimages` | 83 | partial |
+| [`a2a-signed-receipts-agent-card`](https://a2a-protocol.org/latest/specification/) | agent-interop | A2A Protocol 1.0 (Agent Card, signed receipts) | 1.0 | published | — | — | `signing-preimages` | 83 | partial |
 | [`ietf-draft-durga-pquip-pqc-agentic-delegation`](https://datatracker.ietf.org/doc/draft-durga-pquip-pqc-agentic-delegation/) | agent-interop | IETF draft-durga-pquip-pqc-agentic-delegation | Internet-Draft | draft | — | — | — | 0 | none |
 | [`xades-en-319-132-1`](https://www.etsi.org/deliver/etsi_en/319100_319199/31913201/) | e-signature | ETSI EN 319 132-1 (XAdES) / EU Implementing Act | EN 319 132-1 | legislated | — | 2027-02-23 | — | 0 | none |
 | [`en-16931-1-2026`](https://ec.europa.eu/digital-building-blocks/sites/display/DIGITAL/eInvoicing) | e-invoicing | EN 16931-1:2026 | EN 16931-1:2026 | legislated | 2026-02 | — | — | 0 | none |

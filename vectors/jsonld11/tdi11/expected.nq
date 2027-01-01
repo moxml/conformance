@@ -1,0 +1,3 @@
+_:c14n0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#direction> "rtl" .
+_:c14n0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#value> "no language" .
+_:c14n1 <http://example.org/label> _:c14n0 .

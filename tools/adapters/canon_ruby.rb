@@ -72,7 +72,7 @@ module ConformanceCanonAdapter
   SPECS = %w[
     rfc8785 oster-ts-1000 c14n-1.0 c14n-1.1 exc-c14n c14n-subset
     canon-c14n-w1.1 rdfc-1.0 rfc8949 jsonld-1.1 rfc7515 rfc7638 rfc9052
-    c2pa-2.2 a2a-1.0 scitt data-integrity
+    c2pa-2.2 a2a-1.0 scitt data-integrity toml-1.1
   ].freeze
 
   # Node-set selection features. canon supports XPath subset selection for
@@ -109,8 +109,25 @@ module ConformanceCanonAdapter
     text.unpack1("m0")
   end
 
+  # Error messages can carry the offending raw byte (a duplicate key such
+  # as "\xC3\xA9" in invalid UTF-8 input); JSON.generate refuses invalid
+  # UTF-8, so every string in a response is scrubbed to valid UTF-8 first.
+  def scrub(value)
+    case value
+    when String
+      value.dup.force_encoding(Encoding::UTF_8).scrub("?")
+    when Hash
+      value.transform_values { |item| scrub(item) }
+    when Array
+      value.map { |item| scrub(item) }
+    else
+      value
+    end
+  end
+
   def respond(id, result)
-    $stdout.write(JSON.generate({ "jsonrpc" => "2.0", "id" => id, "result" => result }))
+    payload = { "jsonrpc" => "2.0", "id" => id, "result" => scrub(result) }
+    $stdout.write(JSON.generate(payload))
     $stdout.write("\n")
     $stdout.flush
   end
@@ -118,7 +135,7 @@ module ConformanceCanonAdapter
   def respond_error(id, code, message)
     payload = {
       "jsonrpc" => "2.0", "id" => id,
-      "error" => { "code" => code, "message" => message }
+      "error" => { "code" => code, "message" => scrub(message) }
     }
     $stdout.write(JSON.generate(payload))
     $stdout.write("\n")
@@ -330,12 +347,26 @@ module ConformanceCanonAdapter
     when "cbor"
       return ok_output(Canon::Cbor.canonical_form(input), "application/cbor")
     when "nquads"
+      if options["output"] == "identifiers-map"
+        identifiers = Canon::Rdfc.canonicalize_with_identifiers(utf8(input))
+                           .issued_identifiers
+        return ok_output(JSON.generate(identifiers).b, "application/json")
+      end
       return ok_output(Canon::Rdfc.canonicalize(utf8(input)).b, "application/n-quads")
     when "jsonld"
       kwargs = jsonld_kwargs(case_params)
-      return ok_output(
-        Canon::Jsonld.canonical_rdf(utf8(input), **kwargs).b, "application/n-quads"
-      )
+      begin
+        return ok_output(
+          Canon::Jsonld.canonical_rdf(utf8(input), **kwargs).b, "application/n-quads"
+        )
+      rescue Canon::SizeLimitExceededError
+        raise
+      rescue Canon::Error => e
+        return {
+          "status" => "error",
+          "error" => { "code" => "jsonld_error", "message" => e.message },
+        }
+      end
     when "html"
       return ok_output(Canon.format_html(utf8(input)).b, "text/html")
     when "yaml"

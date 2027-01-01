@@ -85,7 +85,15 @@ class HorizonRegistryTest(unittest.TestCase):
         self.assertEqual(coverage["summary"]["partial"], 5)
         self.assertEqual(coverage["summary"]["none"], 7)
         by_id = {entry["id"]: entry for entry in coverage["entries"]}
-        self.assertEqual(by_id["rfc-8785-jcs"]["corpus"]["case_count"], 13)
+        cases_by_family = {}
+        for entry in self.corpus.cases:
+            cases_by_family[entry["family"]] = cases_by_family.get(entry["family"], 0) + 1
+        self.assertEqual(
+            by_id["rfc-8785-jcs"]["corpus"]["case_count"], cases_by_family["jcs"]
+        )
+        self.assertEqual(
+            by_id["rfc-8785-jcs"]["corpus"]["case_count"], 81
+        )
         self.assertEqual(by_id["ostera-ts-1000"]["corpus"]["coverage"], "covered")
         self.assertEqual(by_id["rdfc-1-0"]["corpus"]["coverage"], "covered")
         self.assertEqual(by_id["c2pa-2-2"]["corpus"]["coverage"], "partial")

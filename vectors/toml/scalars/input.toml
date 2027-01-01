@@ -1,0 +1,9 @@
+hex = 0x10
+under = 1_000
+flt = 1.0
+exp = 3e5
+big = 1e300
+negzero_f = -0.0
+notnum = nan
+pinf = +inf
+yes = true

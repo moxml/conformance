@@ -15,6 +15,88 @@
   "license": "BSD-2-Clause",
   "cases": [
     {
+      "id": "cbor/array-1-2-3",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8949 (CBOR)",
+        "section": "§4.2.1 (Core Deterministic Encoding Requirements)",
+        "url": "https://www.rfc-editor.org/rfc/rfc8949.html#name-core-deterministic-encoding"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/cbor/array-1-2-3/input.cbor",
+          "sha256": "4abc31137ce738d9aceb8a1d1d51f15cad42c2b08dcb7ed179f737a194b355e7",
+          "bytes": 4,
+          "media_type": "application/cbor",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/cbor/array-1-2-3/expected.cbor",
+          "sha256": "4abc31137ce738d9aceb8a1d1d51f15cad42c2b08dcb7ed179f737a194b355e7",
+          "bytes": 4,
+          "media_type": "application/cbor",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "cbor"
+      },
+      "capabilities": [
+        "format/cbor",
+        "operation/canonicalize",
+        "spec/rfc8949"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "RFC 8949 Appendix A vector; canon contract vector (conformance.json cbor_canonical/array-1-2-3)",
+        "note": "input_hex 83010203; canonical_hex 83010203; digest 4abc31137ce738d9aceb8a1d1d51f15cad42c2b08dcb7ed179f737a194b355e7"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "cbor/bytes-empty",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8949 (CBOR)",
+        "section": "§4.2.1 (Core Deterministic Encoding Requirements)",
+        "url": "https://www.rfc-editor.org/rfc/rfc8949.html#name-core-deterministic-encoding"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/cbor/bytes-empty/input.cbor",
+          "sha256": "c3641f8544d7c02f3580b07c0f9887f0c6a27ff5ab1d4a3e29caf197cfc299ae",
+          "bytes": 1,
+          "media_type": "application/cbor",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/cbor/bytes-empty/expected.cbor",
+          "sha256": "c3641f8544d7c02f3580b07c0f9887f0c6a27ff5ab1d4a3e29caf197cfc299ae",
+          "bytes": 1,
+          "media_type": "application/cbor",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "cbor"
+      },
+      "capabilities": [
+        "format/cbor",
+        "operation/canonicalize",
+        "spec/rfc8949"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "RFC 8949 Appendix A vector; canon contract vector (conformance.json cbor_canonical/bytes-empty)",
+        "note": "input_hex 40; canonical_hex 40; digest c3641f8544d7c02f3580b07c0f9887f0c6a27ff5ab1d4a3e29caf197cfc299ae"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
       "id": "cbor/digest-map-ab",
       "operation": "digest",
       "spec": {
@@ -55,6 +137,211 @@
       "compare": "digest"
     },
     {
+      "id": "cbor/float-0.0",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8949 (CBOR)",
+        "section": "§4.2.1 (Core Deterministic Encoding Requirements)",
+        "url": "https://www.rfc-editor.org/rfc/rfc8949.html#name-core-deterministic-encoding"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/cbor/float-0.0/input.cbor",
+          "sha256": "3c213998cb56b97b31168d9dce02d084fb5f5103caef41fb6dc375f593749a7d",
+          "bytes": 3,
+          "media_type": "application/cbor",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/cbor/float-0.0/expected.cbor",
+          "sha256": "3c213998cb56b97b31168d9dce02d084fb5f5103caef41fb6dc375f593749a7d",
+          "bytes": 3,
+          "media_type": "application/cbor",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "cbor"
+      },
+      "capabilities": [
+        "format/cbor",
+        "operation/canonicalize",
+        "spec/rfc8949"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "RFC 8949 Appendix A vector; canon contract vector (conformance.json cbor_canonical/float-0.0)",
+        "note": "input_hex f90000; canonical_hex f90000; digest 3c213998cb56b97b31168d9dce02d084fb5f5103caef41fb6dc375f593749a7d"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "cbor/float-1.0",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8949 (CBOR)",
+        "section": "§4.2.1 (Core Deterministic Encoding Requirements)",
+        "url": "https://www.rfc-editor.org/rfc/rfc8949.html#name-core-deterministic-encoding"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/cbor/float-1.0/input.cbor",
+          "sha256": "d823dcdc2d6aaab28aef32ce978988f5108ff31130f79d7f77117826d2cebc15",
+          "bytes": 3,
+          "media_type": "application/cbor",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/cbor/float-1.0/expected.cbor",
+          "sha256": "d823dcdc2d6aaab28aef32ce978988f5108ff31130f79d7f77117826d2cebc15",
+          "bytes": 3,
+          "media_type": "application/cbor",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "cbor"
+      },
+      "capabilities": [
+        "format/cbor",
+        "operation/canonicalize",
+        "spec/rfc8949"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "RFC 8949 Appendix A vector; canon contract vector (conformance.json cbor_canonical/float-1.0)",
+        "note": "input_hex f93c00; canonical_hex f93c00; digest d823dcdc2d6aaab28aef32ce978988f5108ff31130f79d7f77117826d2cebc15"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "cbor/float-1.1",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8949 (CBOR)",
+        "section": "§4.2.1 (Core Deterministic Encoding Requirements)",
+        "url": "https://www.rfc-editor.org/rfc/rfc8949.html#name-core-deterministic-encoding"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/cbor/float-1.1/input.cbor",
+          "sha256": "a4228d39c4305d53065498d47e30300bda9106f41e8fc1a7a131bf1261d7ae1a",
+          "bytes": 9,
+          "media_type": "application/cbor",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/cbor/float-1.1/expected.cbor",
+          "sha256": "a4228d39c4305d53065498d47e30300bda9106f41e8fc1a7a131bf1261d7ae1a",
+          "bytes": 9,
+          "media_type": "application/cbor",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "cbor"
+      },
+      "capabilities": [
+        "format/cbor",
+        "operation/canonicalize",
+        "spec/rfc8949"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "RFC 8949 Appendix A vector; canon contract vector (conformance.json cbor_canonical/float-1.1)",
+        "note": "input_hex fb3ff199999999999a; canonical_hex fb3ff199999999999a; digest a4228d39c4305d53065498d47e30300bda9106f41e8fc1a7a131bf1261d7ae1a"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "cbor/float-1.5",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8949 (CBOR)",
+        "section": "§4.2.1 (Core Deterministic Encoding Requirements)",
+        "url": "https://www.rfc-editor.org/rfc/rfc8949.html#name-core-deterministic-encoding"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/cbor/float-1.5/input.cbor",
+          "sha256": "b68bb45ecab0329ab815daf44f5a02d2a11a8ab87fbbdf4b08bcae00cada0324",
+          "bytes": 3,
+          "media_type": "application/cbor",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/cbor/float-1.5/expected.cbor",
+          "sha256": "b68bb45ecab0329ab815daf44f5a02d2a11a8ab87fbbdf4b08bcae00cada0324",
+          "bytes": 3,
+          "media_type": "application/cbor",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "cbor"
+      },
+      "capabilities": [
+        "format/cbor",
+        "operation/canonicalize",
+        "spec/rfc8949"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "RFC 8949 Appendix A vector; canon contract vector (conformance.json cbor_canonical/float-1.5)",
+        "note": "input_hex f93e00; canonical_hex f93e00; digest b68bb45ecab0329ab815daf44f5a02d2a11a8ab87fbbdf4b08bcae00cada0324"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "cbor/float-inf",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8949 (CBOR)",
+        "section": "§4.2.1 (Core Deterministic Encoding Requirements)",
+        "url": "https://www.rfc-editor.org/rfc/rfc8949.html#name-core-deterministic-encoding"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/cbor/float-inf/input.cbor",
+          "sha256": "33198540d806815f249ae78851dafcb865dbff2fdae12608808a95fdd68a9857",
+          "bytes": 3,
+          "media_type": "application/cbor",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/cbor/float-inf/expected.cbor",
+          "sha256": "33198540d806815f249ae78851dafcb865dbff2fdae12608808a95fdd68a9857",
+          "bytes": 3,
+          "media_type": "application/cbor",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "cbor"
+      },
+      "capabilities": [
+        "format/cbor",
+        "operation/canonicalize",
+        "spec/rfc8949"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "RFC 8949 Appendix A vector; canon contract vector (conformance.json cbor_canonical/float-inf)",
+        "note": "input_hex f97c00; canonical_hex f97c00; digest 33198540d806815f249ae78851dafcb865dbff2fdae12608808a95fdd68a9857"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
       "id": "cbor/float-nan",
       "operation": "canonicalize",
       "spec": {
@@ -80,6 +367,9 @@
           "encoding": "base64"
         }
       },
+      "options": {
+        "format": "cbor"
+      },
       "capabilities": [
         "format/cbor",
         "operation/canonicalize",
@@ -87,12 +377,52 @@
       ],
       "hazard": false,
       "provenance": {
-        "source": "RFC 8949 Appendix A vectors; canon contract vector (conformance.json cbor_canonical/float-nan)"
+        "source": "RFC 8949 §4.2.1 normalization vector; canon contract vector (conformance.json cbor_canonical/float-nan)",
+        "note": "input_hex fb7ff8000000000000; canonical_hex f97e00; digest 510364a22f07e10b06ba37c25de66e4b549ed7a63394eb73388b36d8deed536a"
+      },
+      "license": "BSD-2-Clause",
+      "normalization": "non-preferred encodings (indefinite lengths, non-shortest integer/length arguments, non-preferred floats) normalize to the deterministic encoding"
+    },
+    {
+      "id": "cbor/float-neg-0.0",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8949 (CBOR)",
+        "section": "§4.2.1 (Core Deterministic Encoding Requirements)",
+        "url": "https://www.rfc-editor.org/rfc/rfc8949.html#name-core-deterministic-encoding"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/cbor/float-neg-0.0/input.cbor",
+          "sha256": "e95873bb6549017f8cd72cc8af178667d65261077ca89caf09a330742965f851",
+          "bytes": 3,
+          "media_type": "application/cbor",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/cbor/float-neg-0.0/expected.cbor",
+          "sha256": "e95873bb6549017f8cd72cc8af178667d65261077ca89caf09a330742965f851",
+          "bytes": 3,
+          "media_type": "application/cbor",
+          "encoding": "base64"
+        }
       },
       "options": {
         "format": "cbor"
       },
-      "normalization": "non-preferred encodings (indefinite lengths, non-shortest integer/length arguments, non-preferred floats) normalize to the deterministic encoding"
+      "capabilities": [
+        "format/cbor",
+        "operation/canonicalize",
+        "spec/rfc8949"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "RFC 8949 Appendix A vector; canon contract vector (conformance.json cbor_canonical/float-neg-0.0)",
+        "note": "input_hex f98000; canonical_hex f98000; digest e95873bb6549017f8cd72cc8af178667d65261077ca89caf09a330742965f851"
+      },
+      "license": "BSD-2-Clause"
     },
     {
       "id": "cbor/indefinite-map",
@@ -120,6 +450,9 @@
           "encoding": "base64"
         }
       },
+      "options": {
+        "format": "cbor"
+      },
       "capabilities": [
         "format/cbor",
         "operation/canonicalize",
@@ -127,12 +460,52 @@
       ],
       "hazard": false,
       "provenance": {
-        "source": "RFC 8949 Appendix A vectors; canon contract vector (conformance.json cbor_canonical/indefinite-map)"
+        "source": "RFC 8949 §4.2.1 normalization vector; canon contract vector (conformance.json cbor_canonical/indefinite-map)",
+        "note": "input_hex bf61610161629f0203ffff; canonical_hex a26161016162820203; digest b44774f185e1268bc3bfc660f02b1153546030565dd1b71c517a7390dbb24e02"
+      },
+      "license": "BSD-2-Clause",
+      "normalization": "non-preferred encodings (indefinite lengths, non-shortest integer/length arguments, non-preferred floats) normalize to the deterministic encoding"
+    },
+    {
+      "id": "cbor/map-ab",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8949 (CBOR)",
+        "section": "§4.2.1 (Core Deterministic Encoding Requirements)",
+        "url": "https://www.rfc-editor.org/rfc/rfc8949.html#name-core-deterministic-encoding"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/cbor/map-ab/input.cbor",
+          "sha256": "b44774f185e1268bc3bfc660f02b1153546030565dd1b71c517a7390dbb24e02",
+          "bytes": 9,
+          "media_type": "application/cbor",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/cbor/map-ab/expected.cbor",
+          "sha256": "b44774f185e1268bc3bfc660f02b1153546030565dd1b71c517a7390dbb24e02",
+          "bytes": 9,
+          "media_type": "application/cbor",
+          "encoding": "base64"
+        }
       },
       "options": {
         "format": "cbor"
       },
-      "normalization": "non-preferred encodings (indefinite lengths, non-shortest integer/length arguments, non-preferred floats) normalize to the deterministic encoding"
+      "capabilities": [
+        "format/cbor",
+        "operation/canonicalize",
+        "spec/rfc8949"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "RFC 8949 Appendix A vector; canon contract vector (conformance.json cbor_canonical/map-ab)",
+        "note": "input_hex a26161016162820203; canonical_hex a26161016162820203; digest b44774f185e1268bc3bfc660f02b1153546030565dd1b71c517a7390dbb24e02"
+      },
+      "license": "BSD-2-Clause"
     },
     {
       "id": "cbor/map-key-order",
@@ -160,6 +533,9 @@
           "encoding": "base64"
         }
       },
+      "options": {
+        "format": "cbor"
+      },
       "capabilities": [
         "format/cbor",
         "operation/canonicalize",
@@ -167,11 +543,10 @@
       ],
       "hazard": false,
       "provenance": {
-        "source": "RFC 8949 Appendix A vectors; canon contract vector (conformance.json cbor_canonical/map-key-order)"
+        "source": "RFC 8949 §4.2.1 normalization vector; canon contract vector (conformance.json cbor_canonical/map-key-order)",
+        "note": "input_hex a2616202616101; canonical_hex a2616101616202; digest a0d3af9e86e5517f729bad0657e2c6f3b7d03899894c8d6b33759074c893b5e3"
       },
-      "options": {
-        "format": "cbor"
-      },
+      "license": "BSD-2-Clause",
       "normalization": "non-preferred encodings (indefinite lengths, non-shortest integer/length arguments, non-preferred floats) normalize to the deterministic encoding"
     },
     {
@@ -200,6 +575,9 @@
           "encoding": "base64"
         }
       },
+      "options": {
+        "format": "cbor"
+      },
       "capabilities": [
         "format/cbor",
         "operation/canonicalize",
@@ -207,12 +585,52 @@
       ],
       "hazard": false,
       "provenance": {
-        "source": "RFC 8949 §4.2.1 normalization vector; canon contract vector (conformance.json cbor_canonical/map-ordering-rfc-4-2-1)"
+        "source": "RFC 8949 §4.2.1 normalization vector; canon contract vector (conformance.json cbor_canonical/map-ordering-rfc-4-2-1)",
+        "note": "input_hex ab811864000a00f60063e29883002000186400f50062616100f400617a00812000; canonical_hex ab0a001864002000617a006261610063e298830081186400812000f400f500f600; digest 0e767f9d459d11327babb4342c46e3772161b20500b56f95135f3dca8e05d9b5"
+      },
+      "license": "BSD-2-Clause",
+      "normalization": "non-preferred encodings (indefinite lengths, non-shortest integer/length arguments, non-preferred floats) normalize to the deterministic encoding"
+    },
+    {
+      "id": "cbor/neg-1",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8949 (CBOR)",
+        "section": "§4.2.1 (Core Deterministic Encoding Requirements)",
+        "url": "https://www.rfc-editor.org/rfc/rfc8949.html#name-core-deterministic-encoding"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/cbor/neg-1/input.cbor",
+          "sha256": "36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab6145068",
+          "bytes": 1,
+          "media_type": "application/cbor",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/cbor/neg-1/expected.cbor",
+          "sha256": "36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab6145068",
+          "bytes": 1,
+          "media_type": "application/cbor",
+          "encoding": "base64"
+        }
       },
       "options": {
         "format": "cbor"
       },
-      "normalization": "non-preferred encodings (indefinite lengths, non-shortest integer/length arguments, non-preferred floats) normalize to the deterministic encoding"
+      "capabilities": [
+        "format/cbor",
+        "operation/canonicalize",
+        "spec/rfc8949"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "RFC 8949 Appendix A vector; canon contract vector (conformance.json cbor_canonical/neg-1)",
+        "note": "input_hex 20; canonical_hex 20; digest 36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab6145068"
+      },
+      "license": "BSD-2-Clause"
     },
     {
       "id": "cbor/neg-1000",
@@ -240,6 +658,9 @@
           "encoding": "base64"
         }
       },
+      "options": {
+        "format": "cbor"
+      },
       "capabilities": [
         "format/cbor",
         "operation/canonicalize",
@@ -247,12 +668,10 @@
       ],
       "hazard": false,
       "provenance": {
-        "source": "RFC 8949 Appendix A vectors; canon contract vector (conformance.json cbor_canonical/neg-1000)"
+        "source": "RFC 8949 Appendix A vector; canon contract vector (conformance.json cbor_canonical/neg-1000)",
+        "note": "input_hex 3903e7; canonical_hex 3903e7; digest e12267a8ecaa88c6f81071b963362422fff3245dee5510801dbf23768c9c4d4c"
       },
-      "options": {
-        "format": "cbor"
-      },
-      "normalization": "non-preferred encodings (indefinite lengths, non-shortest integer/length arguments, non-preferred floats) normalize to the deterministic encoding"
+      "license": "BSD-2-Clause"
     },
     {
       "id": "cbor/nonpreferred-uint-23",
@@ -280,6 +699,9 @@
           "encoding": "base64"
         }
       },
+      "options": {
+        "format": "cbor"
+      },
       "capabilities": [
         "format/cbor",
         "operation/canonicalize",
@@ -287,12 +709,175 @@
       ],
       "hazard": false,
       "provenance": {
-        "source": "RFC 8949 §4.2.1 normalization vector; canon contract vector (conformance.json cbor_canonical/nonpreferred-uint-23)"
+        "source": "RFC 8949 §4.2.1 normalization vector; canon contract vector (conformance.json cbor_canonical/nonpreferred-uint-23)",
+        "note": "input_hex 1817; canonical_hex 17; digest 8f11b05da785e43e713d03774c6bd3405d99cd3024af334ffd68db663aa37034"
+      },
+      "license": "BSD-2-Clause",
+      "normalization": "non-preferred encodings (indefinite lengths, non-shortest integer/length arguments, non-preferred floats) normalize to the deterministic encoding"
+    },
+    {
+      "id": "cbor/tag-epoch",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8949 (CBOR)",
+        "section": "§4.2.1 (Core Deterministic Encoding Requirements)",
+        "url": "https://www.rfc-editor.org/rfc/rfc8949.html#name-core-deterministic-encoding"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/cbor/tag-epoch/input.cbor",
+          "sha256": "10debb238c3aed6abf287615af7277df1eb1e53cd960da656894912b396009da",
+          "bytes": 6,
+          "media_type": "application/cbor",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/cbor/tag-epoch/expected.cbor",
+          "sha256": "10debb238c3aed6abf287615af7277df1eb1e53cd960da656894912b396009da",
+          "bytes": 6,
+          "media_type": "application/cbor",
+          "encoding": "base64"
+        }
       },
       "options": {
         "format": "cbor"
       },
-      "normalization": "non-preferred encodings (indefinite lengths, non-shortest integer/length arguments, non-preferred floats) normalize to the deterministic encoding"
+      "capabilities": [
+        "format/cbor",
+        "operation/canonicalize",
+        "spec/rfc8949"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "RFC 8949 Appendix A vector; canon contract vector (conformance.json cbor_canonical/tag-epoch)",
+        "note": "input_hex c11a514b67b0; canonical_hex c11a514b67b0; digest 10debb238c3aed6abf287615af7277df1eb1e53cd960da656894912b396009da"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "cbor/text-a",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8949 (CBOR)",
+        "section": "§4.2.1 (Core Deterministic Encoding Requirements)",
+        "url": "https://www.rfc-editor.org/rfc/rfc8949.html#name-core-deterministic-encoding"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/cbor/text-a/input.cbor",
+          "sha256": "961b6dd3ede3cb8ecbaacbd68de040cd78eb2ed5889130cceb4c49268ea4d506",
+          "bytes": 2,
+          "media_type": "application/cbor",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/cbor/text-a/expected.cbor",
+          "sha256": "961b6dd3ede3cb8ecbaacbd68de040cd78eb2ed5889130cceb4c49268ea4d506",
+          "bytes": 2,
+          "media_type": "application/cbor",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "cbor"
+      },
+      "capabilities": [
+        "format/cbor",
+        "operation/canonicalize",
+        "spec/rfc8949"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "RFC 8949 Appendix A vector; canon contract vector (conformance.json cbor_canonical/text-a)",
+        "note": "input_hex 6161; canonical_hex 6161; digest 961b6dd3ede3cb8ecbaacbd68de040cd78eb2ed5889130cceb4c49268ea4d506"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "cbor/text-empty",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8949 (CBOR)",
+        "section": "§4.2.1 (Core Deterministic Encoding Requirements)",
+        "url": "https://www.rfc-editor.org/rfc/rfc8949.html#name-core-deterministic-encoding"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/cbor/text-empty/input.cbor",
+          "sha256": "8d33f520a3c4cef80d2453aef81b612bfe1cb44c8b2025630ad38662763f13d3",
+          "bytes": 1,
+          "media_type": "application/cbor",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/cbor/text-empty/expected.cbor",
+          "sha256": "8d33f520a3c4cef80d2453aef81b612bfe1cb44c8b2025630ad38662763f13d3",
+          "bytes": 1,
+          "media_type": "application/cbor",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "cbor"
+      },
+      "capabilities": [
+        "format/cbor",
+        "operation/canonicalize",
+        "spec/rfc8949"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "RFC 8949 Appendix A vector; canon contract vector (conformance.json cbor_canonical/text-empty)",
+        "note": "input_hex 60; canonical_hex 60; digest 8d33f520a3c4cef80d2453aef81b612bfe1cb44c8b2025630ad38662763f13d3"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "cbor/text-ietf",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8949 (CBOR)",
+        "section": "§4.2.1 (Core Deterministic Encoding Requirements)",
+        "url": "https://www.rfc-editor.org/rfc/rfc8949.html#name-core-deterministic-encoding"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/cbor/text-ietf/input.cbor",
+          "sha256": "b8c85d4ab7b2d652f7d4e43624401c3288cbde02a46b0240ae5f17ffa5bdc573",
+          "bytes": 5,
+          "media_type": "application/cbor",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/cbor/text-ietf/expected.cbor",
+          "sha256": "b8c85d4ab7b2d652f7d4e43624401c3288cbde02a46b0240ae5f17ffa5bdc573",
+          "bytes": 5,
+          "media_type": "application/cbor",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "cbor"
+      },
+      "capabilities": [
+        "format/cbor",
+        "operation/canonicalize",
+        "spec/rfc8949"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "RFC 8949 Appendix A vector; canon contract vector (conformance.json cbor_canonical/text-ietf)",
+        "note": "input_hex 6449455446; canonical_hex 6449455446; digest b8c85d4ab7b2d652f7d4e43624401c3288cbde02a46b0240ae5f17ffa5bdc573"
+      },
+      "license": "BSD-2-Clause"
     },
     {
       "id": "cbor/uint-0",
@@ -320,6 +905,9 @@
           "encoding": "base64"
         }
       },
+      "options": {
+        "format": "cbor"
+      },
       "capabilities": [
         "format/cbor",
         "operation/canonicalize",
@@ -327,12 +915,10 @@
       ],
       "hazard": false,
       "provenance": {
-        "source": "RFC 8949 Appendix A vectors; canon contract vector (conformance.json cbor_canonical/uint-0)"
+        "source": "RFC 8949 Appendix A vector; canon contract vector (conformance.json cbor_canonical/uint-0)",
+        "note": "input_hex 00; canonical_hex 00; digest 6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
       },
-      "options": {
-        "format": "cbor"
-      },
-      "normalization": "non-preferred encodings (indefinite lengths, non-shortest integer/length arguments, non-preferred floats) normalize to the deterministic encoding"
+      "license": "BSD-2-Clause"
     },
     {
       "id": "cbor/uint-1000",
@@ -360,6 +946,9 @@
           "encoding": "base64"
         }
       },
+      "options": {
+        "format": "cbor"
+      },
       "capabilities": [
         "format/cbor",
         "operation/canonicalize",
@@ -367,12 +956,93 @@
       ],
       "hazard": false,
       "provenance": {
-        "source": "RFC 8949 Appendix A vectors; canon contract vector (conformance.json cbor_canonical/uint-1000)"
+        "source": "RFC 8949 Appendix A vector; canon contract vector (conformance.json cbor_canonical/uint-1000)",
+        "note": "input_hex 1903e8; canonical_hex 1903e8; digest 5e8f74961ede79063fa728a34d36f7baf4a563b225df62e4eb9349b94d612a3f"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "cbor/uint-23",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8949 (CBOR)",
+        "section": "§4.2.1 (Core Deterministic Encoding Requirements)",
+        "url": "https://www.rfc-editor.org/rfc/rfc8949.html#name-core-deterministic-encoding"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/cbor/uint-23/input.cbor",
+          "sha256": "8f11b05da785e43e713d03774c6bd3405d99cd3024af334ffd68db663aa37034",
+          "bytes": 1,
+          "media_type": "application/cbor",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/cbor/uint-23/expected.cbor",
+          "sha256": "8f11b05da785e43e713d03774c6bd3405d99cd3024af334ffd68db663aa37034",
+          "bytes": 1,
+          "media_type": "application/cbor",
+          "encoding": "base64"
+        }
       },
       "options": {
         "format": "cbor"
       },
-      "normalization": "non-preferred encodings (indefinite lengths, non-shortest integer/length arguments, non-preferred floats) normalize to the deterministic encoding"
+      "capabilities": [
+        "format/cbor",
+        "operation/canonicalize",
+        "spec/rfc8949"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "RFC 8949 Appendix A vector; canon contract vector (conformance.json cbor_canonical/uint-23)",
+        "note": "input_hex 17; canonical_hex 17; digest 8f11b05da785e43e713d03774c6bd3405d99cd3024af334ffd68db663aa37034"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "cbor/uint-24",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8949 (CBOR)",
+        "section": "§4.2.1 (Core Deterministic Encoding Requirements)",
+        "url": "https://www.rfc-editor.org/rfc/rfc8949.html#name-core-deterministic-encoding"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/cbor/uint-24/input.cbor",
+          "sha256": "7c6348f7ea8a4e831aafe688a2557d7a3ab0be8549cdb190a029956ade971b15",
+          "bytes": 2,
+          "media_type": "application/cbor",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/cbor/uint-24/expected.cbor",
+          "sha256": "7c6348f7ea8a4e831aafe688a2557d7a3ab0be8549cdb190a029956ade971b15",
+          "bytes": 2,
+          "media_type": "application/cbor",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "cbor"
+      },
+      "capabilities": [
+        "format/cbor",
+        "operation/canonicalize",
+        "spec/rfc8949"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "RFC 8949 Appendix A vector; canon contract vector (conformance.json cbor_canonical/uint-24)",
+        "note": "input_hex 1818; canonical_hex 1818; digest 7c6348f7ea8a4e831aafe688a2557d7a3ab0be8549cdb190a029956ade971b15"
+      },
+      "license": "BSD-2-Clause"
     }
-  ]
+  ],
+  "description": "RFC 8949 §4.2 deterministic CBOR vectors migrated from the shared cross-runtime conformance corpus (moxml/conformance#2): 24 canonical encoding rows plus the canonical digest seed."
 }

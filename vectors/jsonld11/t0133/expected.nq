@@ -1,0 +1,4 @@
+_:c14n0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#object> <https://example.net/ns#A> .
+_:c14n0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> .
+_:c14n0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#subject> <https://example.org/item/1> .
+_:c14n0 <https://example.net/ns#addedIn> <https://example.org/v1> .

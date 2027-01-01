@@ -19,7 +19,7 @@
       "operation": "preimage",
       "spec": {
         "standard": "RFC 7515 (JWS)",
-        "section": "§5.1 (Signing Input): BASE64URL(UTF8(JCS(header))) || '.' || BASE64URL(JCS(payload))",
+        "section": "A2A Agent Card JWS signing input: protected header over the unsigned card preimage.",
         "url": "https://www.rfc-editor.org/rfc/rfc7515#section-5.1"
       },
       "inputs": {
@@ -28,14 +28,14 @@
           "sha256": "55071abb19a6e05d9241a643fa91f6870732669fc075447091bbeef777ae6361",
           "bytes": 90,
           "media_type": "application/json",
-          "encoding": "utf-8"
+          "encoding": "base64"
         },
         "payload": {
           "path": "vectors/signing-preimages/a2a-agent-card-jws-signing-input/payload.json",
           "sha256": "96971fa5711f5befcfabefc43bc4c9499493223f21ed162859b35caab0c69e86",
           "bytes": 1323,
           "media_type": "application/json",
-          "encoding": "utf-8"
+          "encoding": "base64"
         }
       },
       "expected": {
@@ -44,8 +44,12 @@
           "sha256": "a2633e0042332c4735104196c5a9ff01b5c388a28055048c8f8aee7399fc1de3",
           "bytes": 1476,
           "media_type": "text/plain",
-          "encoding": "utf-8"
+          "encoding": "base64"
         }
+      },
+      "options": {
+        "kind": "jws_signing_input",
+        "payload_kind": "json"
       },
       "capabilities": [
         "format/json",
@@ -57,19 +61,17 @@
       ],
       "hazard": false,
       "provenance": {
-        "source": "agent-payload conformance vectors (a2a-agent-card-signing-input, synthetic)"
+        "source": "agent-payload conformance vectors (a2a-agent-card-jws-signing-input)",
+        "note": "A2A Agent Card JWS signing input: protected header over the unsigned card preimage."
       },
-      "options": {
-        "kind": "jws_signing_input",
-        "payload_kind": "json"
-      }
+      "license": "BSD-2-Clause"
     },
     {
       "id": "signing-preimages/a2a-agent-card-preimage",
       "operation": "preimage",
       "spec": {
-        "standard": "A2A 1.0 Agent Card + RFC 8785 JCS",
-        "section": "unsigned Agent Card JCS preimage",
+        "standard": "agent payload JCS preimage (RFC 8785)",
+        "section": "Unsigned A2A 1.0 Agent Card with name, url, supportedInterfaces, capabilities, skills (UTF-8 description).",
         "url": "https://www.rfc-editor.org/rfc/rfc8785"
       },
       "inputs": {
@@ -78,7 +80,7 @@
           "sha256": "96971fa5711f5befcfabefc43bc4c9499493223f21ed162859b35caab0c69e86",
           "bytes": 1323,
           "media_type": "application/json",
-          "encoding": "utf-8"
+          "encoding": "base64"
         }
       },
       "expected": {
@@ -87,8 +89,11 @@
           "sha256": "02fa740a73caf9896648c671585bb5a8089930a8dfb9058463dc54a36053f76c",
           "bytes": 1016,
           "media_type": "application/json",
-          "encoding": "utf-8"
+          "encoding": "base64"
         }
+      },
+      "options": {
+        "kind": "jcs"
       },
       "capabilities": [
         "format/json",
@@ -99,18 +104,16 @@
       ],
       "hazard": false,
       "provenance": {
-        "source": "agent-payload conformance vectors (a2a-agent-card, synthetic)",
+        "source": "agent-payload conformance vectors (a2a-agent-card-preimage)",
         "note": "synthetic payload authored for moxml/canon#480"
       },
-      "options": {
-        "kind": "jcs"
-      }
+      "license": "BSD-2-Clause"
     },
     {
       "id": "signing-preimages/a2a-agent-card-preimage-digest",
       "operation": "digest",
       "spec": {
-        "standard": "A2A 1.0 Agent Card + RFC 8785 JCS",
+        "standard": "agent payload JCS preimage digest (SHA-256)",
         "section": "SHA-256 of the JCS preimage",
         "url": "https://www.rfc-editor.org/rfc/rfc8785"
       },
@@ -120,17 +123,20 @@
           "sha256": "96971fa5711f5befcfabefc43bc4c9499493223f21ed162859b35caab0c69e86",
           "bytes": 1323,
           "media_type": "application/json",
-          "encoding": "utf-8"
+          "encoding": "base64"
         }
       },
       "expected": {
         "output": {
-          "path": "vectors/signing-preimages/a2a-agent-card-preimage-digest/expected.sha256",
+          "path": "vectors/signing-preimages/a2a-agent-card-preimage-digest/expected.txt",
           "sha256": "1a34d4023b4af8793cf49766c87f6f32af1a0f3651d3347c988b904aecfebd85",
           "bytes": 64,
           "media_type": "text/plain",
-          "encoding": "utf-8"
+          "encoding": "base64"
         }
+      },
+      "options": {
+        "kind": "jcs_digest"
       },
       "capabilities": [
         "format/json",
@@ -141,19 +147,190 @@
       ],
       "hazard": false,
       "provenance": {
-        "source": "agent-payload conformance vectors (a2a-agent-card synthetic digest)"
+        "source": "agent-payload conformance vectors (a2a-agent-card-preimage-digest)",
+        "note": "synthetic payload authored for moxml/canon#480"
+      },
+      "compare": "digest",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/at-1e-6-boundary",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 8785 §3.2.2.3 / §3.2.3 ECMA-262 Number::toString boundaries",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/at-1e-6-boundary/input.json",
+          "sha256": "9e407a632fc85ad979bbdec6172f70870ebac7c72778a502545482342edb918a",
+          "bytes": 6,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/at-1e-6-boundary/expected.json",
+          "sha256": "1051d381ca47ccc627251714cc2a92838b92b0e9cf0130318b25b82ef7e18d9e",
+          "bytes": 10,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
       },
       "options": {
-        "kind": "jcs_digest"
+        "format": "json",
+        "lane": "jcs"
       },
-      "compare": "digest"
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (at-1e-6-boundary)",
+        "note": "RFC 8785 §3.2.2.3 / §3.2.3 ECMA-262 Number::toString boundaries (synthetic)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/at-1e21-boundary",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 8785 §3.2.2.3 / §3.2.3 ECMA-262 Number::toString boundaries",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/at-1e21-boundary/input.json",
+          "sha256": "c37ce7613479ed44411b2add9f88f444a9f01915adfb271fbe39ec72b3af6e41",
+          "bytes": 6,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/at-1e21-boundary/expected.json",
+          "sha256": "5f5f297c3b2ec0b2793ea5cfe3f242ad4bd3aa438734268b6c9b7251a643d86c",
+          "bytes": 7,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (at-1e21-boundary)",
+        "note": "RFC 8785 §3.2.2.3 / §3.2.3 ECMA-262 Number::toString boundaries (synthetic)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/below-1e-6-boundary",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 8785 §3.2.2.3 / §3.2.3 ECMA-262 Number::toString boundaries",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/below-1e-6-boundary/input.json",
+          "sha256": "bc7a06269156cbffa6333144da8da95e93d9c6cf0ad4895595a8e886fb780433",
+          "bytes": 6,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/below-1e-6-boundary/expected.json",
+          "sha256": "bc7a06269156cbffa6333144da8da95e93d9c6cf0ad4895595a8e886fb780433",
+          "bytes": 6,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (below-1e-6-boundary)",
+        "note": "RFC 8785 §3.2.2.3 / §3.2.3 ECMA-262 Number::toString boundaries (synthetic)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/below-1e21-boundary",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 8785 §3.2.2.3 / §3.2.3 ECMA-262 Number::toString boundaries",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/below-1e21-boundary/input.json",
+          "sha256": "7132420c191fd23e17196c0b7e67c6a91c044a77556030e35fda57fb36bd19c1",
+          "bytes": 6,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/below-1e21-boundary/expected.json",
+          "sha256": "e7172a9602cb82291195c39a042201a2d0765d41138e05bed1ff800b6f83ecba",
+          "bytes": 23,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (below-1e21-boundary)",
+        "note": "RFC 8785 §3.2.2.3 / §3.2.3 ECMA-262 Number::toString boundaries (synthetic)"
+      },
+      "license": "BSD-2-Clause"
     },
     {
       "id": "signing-preimages/c2pa-claim-synthetic",
       "operation": "canonicalize",
       "spec": {
-        "standard": "C2PA 2.2 + RFC 8949",
-        "section": "§10.1 (deterministic CBOR claim encoding, synthetic claim map)",
+        "standard": "RFC 8949 deterministic CBOR §4.2.1",
+        "section": "C2PA 2.2 §10.1 deterministic claim encoding (synthetic claim map; integer labels illustrative)",
         "url": "https://c2pa.org/specifications/specifications/2.2/index.html"
       },
       "inputs": {
@@ -174,6 +351,9 @@
           "encoding": "base64"
         }
       },
+      "options": {
+        "format": "cbor"
+      },
       "capabilities": [
         "format/cbor",
         "operation/canonicalize",
@@ -182,20 +362,60 @@
       ],
       "hazard": false,
       "provenance": {
-        "source": "agent-payload conformance vectors (c2pa-claim-synthetic, synthetic)",
+        "source": "agent-payload conformance vectors (c2pa-claim-synthetic)",
         "note": "C2PA 2.2 §10.1 deterministic claim encoding (synthetic claim map; integer labels illustrative)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/cose-protected-header-eddsa-kid",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8949 deterministic CBOR §4.2.1",
+        "section": "COSE protected header map {1: -8, 3: \"application/cbor\", 4: h'6b69642d31'}",
+        "url": "https://www.rfc-editor.org/rfc/rfc9052"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/cose-protected-header-eddsa-kid/input.cbor",
+          "sha256": "4c2c4accb359fbc171ad0e954cdd2c271beaeb26cf449cc9e6e92d0bb8180d27",
+          "bytes": 32,
+          "media_type": "application/cbor",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/cose-protected-header-eddsa-kid/expected.cbor",
+          "sha256": "b155a99388c4c9f0a26ed7288472b5a3102679f9b66eca20f3a7dccaf022628a",
+          "bytes": 28,
+          "media_type": "application/cbor",
+          "encoding": "base64"
+        }
       },
       "options": {
         "format": "cbor"
-      }
+      },
+      "capabilities": [
+        "format/cbor",
+        "operation/canonicalize",
+        "spec/rfc8949",
+        "spec/rfc9052"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (cose-protected-header-eddsa-kid)",
+        "note": "COSE protected header map {1: -8, 3: \"application/cbor\", 4: h'6b69642d31'}"
+      },
+      "license": "BSD-2-Clause"
     },
     {
       "id": "signing-preimages/cose-protected-header-es256",
       "operation": "canonicalize",
       "spec": {
-        "standard": "RFC 9052 (COSE) + RFC 8949",
-        "section": "§3.1 (protected header); RFC 8949 §4.2.1 deterministic CBOR",
-        "url": "https://www.rfc-editor.org/rfc/rfc9052#section-3.1"
+        "standard": "RFC 8949 deterministic CBOR §4.2.1",
+        "section": "COSE protected header map {1: -7, 3: \"application/json\"} (RFC 9052 §3.1 arithmetic labels)",
+        "url": "https://www.rfc-editor.org/rfc/rfc9052"
       },
       "inputs": {
         "input": {
@@ -215,6 +435,9 @@
           "encoding": "base64"
         }
       },
+      "options": {
+        "format": "cbor"
+      },
       "capabilities": [
         "format/cbor",
         "operation/canonicalize",
@@ -223,20 +446,18 @@
       ],
       "hazard": false,
       "provenance": {
-        "source": "agent-payload conformance vectors (cose-protected-header-es256, synthetic)",
+        "source": "agent-payload conformance vectors (cose-protected-header-es256)",
         "note": "COSE protected header map {1: -7, 3: \"application/json\"} (RFC 9052 §3.1 arithmetic labels)"
       },
-      "options": {
-        "format": "cbor"
-      }
+      "license": "BSD-2-Clause"
     },
     {
       "id": "signing-preimages/cose-sig-structure-es256",
       "operation": "canonicalize",
       "spec": {
-        "standard": "RFC 9052 (COSE) + RFC 8949",
-        "section": "§4.4 (Sig_structure); RFC 8949 §4.2.1 deterministic CBOR",
-        "url": "https://www.rfc-editor.org/rfc/rfc9052#section-4.4"
+        "standard": "RFC 8949 deterministic CBOR §4.2.1",
+        "section": "RFC 9052 §4.4 Sig_structure: [\"Signature1\", protected, external_aad, payload]",
+        "url": "https://www.rfc-editor.org/rfc/rfc9052"
       },
       "inputs": {
         "input": {
@@ -256,6 +477,9 @@
           "encoding": "base64"
         }
       },
+      "options": {
+        "format": "cbor"
+      },
       "capabilities": [
         "format/cbor",
         "operation/canonicalize",
@@ -264,19 +488,1166 @@
       ],
       "hazard": false,
       "provenance": {
-        "source": "agent-payload conformance vectors (cose-sig-structure-es256, synthetic)",
+        "source": "agent-payload conformance vectors (cose-sig-structure-es256)",
         "note": "RFC 9052 §4.4 Sig_structure: [\"Signature1\", protected, external_aad, payload]"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/duplicate-key-escaped-spelling",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 7493 I-JSON / RFC 8785 §3.2.2–§3.2.3 (duplicate_key)",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/duplicate-key-escaped-spelling/input.json",
+          "sha256": "c95ba945b310a34906bbfc28ce1346b87741d5a2b3066d1d3ecfa0acbd86392c",
+          "bytes": 18,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "duplicate_key"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (duplicate-key-escaped-spelling)",
+        "note": "RFC 7493 I-JSON (escaped and literal spellings are one key)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/duplicate-key-nested-array",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 7493 I-JSON / RFC 8785 §3.2.2–§3.2.3 (duplicate_key)",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/duplicate-key-nested-array/input.json",
+          "sha256": "22d9ac5f42c90616f707217dbfc9a1ab4f81950b056e83fa0f52e5c7ab30fac3",
+          "bytes": 15,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "duplicate_key"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (duplicate-key-nested-array)",
+        "note": "RFC 7493 I-JSON (object scope)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/duplicate-key-top-level",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 7493 I-JSON / RFC 8785 §3.2.2–§3.2.3 (duplicate_key)",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/duplicate-key-top-level/input.json",
+          "sha256": "1c53ee0df7b12fd4d65b976120c7fa6b847dc41dffd7f0331c3237a1ceab1756",
+          "bytes": 13,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "duplicate_key"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (duplicate-key-top-level)",
+        "note": "RFC 7493 I-JSON / RFC 8785 §3.2.3"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/duplicate-map-key",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8949 (CBOR)",
+        "section": "RFC 8949 §4.2.1 map key uniqueness",
+        "url": "https://www.rfc-editor.org/rfc/rfc8949"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/duplicate-map-key/input.cbor",
+          "sha256": "c54bc636361c1c2b3c5ae000daaff6ed420ec5d31fc4e54af4426b0ba8da0191",
+          "bytes": 5,
+          "media_type": "application/cbor",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "duplicate_key"
+        }
       },
       "options": {
         "format": "cbor"
-      }
+      },
+      "capabilities": [
+        "format/cbor",
+        "operation/canonicalize",
+        "spec/rfc8949"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (duplicate-map-key)",
+        "note": "RFC 8949 §4.2.1 map key uniqueness"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/ec-p256-synthetic-preimage",
+      "operation": "preimage",
+      "spec": {
+        "standard": "RFC 7638 (JWK Thumbprint)",
+        "section": "§3 step 1 (canonical JSON of the required members)",
+        "url": "https://www.rfc-editor.org/rfc/rfc7638#section-3"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/ec-p256-synthetic-preimage/input.json",
+          "sha256": "d101fe86a956434dbf8178efca72ba098d4aa6d65677c04883bc0dd194747d86",
+          "bytes": 207,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/ec-p256-synthetic-preimage/expected.json",
+          "sha256": "a0a232c2f194a53553cb1310ddbc0821e414b9d7ebfc290b323084d7d1020fe5",
+          "bytes": 126,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "kind": "jwk_thumbprint_preimage"
+      },
+      "capabilities": [
+        "format/jwk",
+        "operation/preimage",
+        "spec/rfc7638",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (ec-p256-synthetic-preimage)",
+        "note": "RFC 7638 rule over RFC 7515 A.1 P-256 coordinates (synthetic JWK)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/ec-p256-synthetic-thumbprint",
+      "operation": "digest",
+      "spec": {
+        "standard": "RFC 7638 (JWK Thumbprint)",
+        "section": "§3 step 2 (SHA-256 of the required-members JSON, base64url without padding)",
+        "url": "https://www.rfc-editor.org/rfc/rfc7638#section-3"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/ec-p256-synthetic-thumbprint/input.json",
+          "sha256": "d101fe86a956434dbf8178efca72ba098d4aa6d65677c04883bc0dd194747d86",
+          "bytes": 207,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/ec-p256-synthetic-thumbprint/expected.txt",
+          "sha256": "a8024d4418444e78784c507aa1b265eb03fd65d134362bb813044bb77ce5add3",
+          "bytes": 43,
+          "media_type": "text/plain",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "kind": "jwk_thumbprint"
+      },
+      "capabilities": [
+        "format/jwk",
+        "operation/digest",
+        "spec/rfc7638",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (ec-p256-synthetic-thumbprint)",
+        "note": "RFC 7638 rule over RFC 7515 A.1 P-256 coordinates (synthetic JWK)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/exponent-spelling",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 8785 §3.2.2.3 / §3.2.3 ECMA-262 Number::toString boundaries",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/exponent-spelling/input.json",
+          "sha256": "62e0ce4f59eb5bc1a6c87411ab2233128e7ccb06cbecc6cb8333e975c34bad27",
+          "bytes": 6,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/exponent-spelling/expected.json",
+          "sha256": "d19b62c7e65de4b9e9e71df1d88776094576c6c8535f893ae1b91ca125515927",
+          "bytes": 7,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (exponent-spelling)",
+        "note": "RFC 8785 §3.2.2.3 / §3.2.3 ECMA-262 Number::toString boundaries (synthetic)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/integer-beyond-double-exact-range",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 7493 I-JSON / RFC 8785 §3.2.2–§3.2.3 (integer_out_of_range)",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/integer-beyond-double-exact-range/input.json",
+          "sha256": "ee825a6b803b8c559f4ee311b23736dbc4b315351ce4b34ff75df0228b589b44",
+          "bytes": 18,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "integer_out_of_range"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (integer-beyond-double-exact-range)",
+        "note": "RFC 7493 I-JSON 2^53 exact-integer range (canon contract)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/integral-float",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 8785 §3.2.2.3 / §3.2.3 ECMA-262 Number::toString boundaries",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/integral-float/input.json",
+          "sha256": "c2272c0a862f11de35da66ec8be34349001ddebae43b85ab1dafb188f8ad7b30",
+          "bytes": 5,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/integral-float/expected.json",
+          "sha256": "080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22",
+          "bytes": 3,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (integral-float)",
+        "note": "RFC 8785 §3.2.2.3 / §3.2.3 ECMA-262 Number::toString boundaries (synthetic)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/invalid-utf8-byte-in-string",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 7493 I-JSON / RFC 8785 §3.2.2–§3.2.3 (invalid_utf8)",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/invalid-utf8-byte-in-string/input.json",
+          "sha256": "789f2496db4009e2b9fbea2591c5167813e95493620226e4729b6a9a923a5402",
+          "bytes": 9,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "invalid_utf8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (invalid-utf8-byte-in-string)",
+        "note": "RFC 8785 §3.2.4 (UTF-8 output requires valid UTF-8 input)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/invalid-utf8-cesu8-surrogate",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 7493 I-JSON / RFC 8785 §3.2.2–§3.2.3 (invalid_utf8)",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/invalid-utf8-cesu8-surrogate/input.json",
+          "sha256": "c7e7834ed7932e48ec878ada48e79d6c5f1f9d886a2b244c71675bcf24ad05ba",
+          "bytes": 11,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "invalid_utf8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (invalid-utf8-cesu8-surrogate)",
+        "note": "RFC 8785 §3.2.2.2 (UTF-8 encoding of U+D800 is invalid)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/invalid-utf8-text-string",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8949 (CBOR)",
+        "section": "RFC 8949 §3 text string UTF-8 requirement",
+        "url": "https://www.rfc-editor.org/rfc/rfc8949"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/invalid-utf8-text-string/input.cbor",
+          "sha256": "b479efce69f02f9b6537470d517aad50fe7299f3b91785db3fee36ba85e6fbf8",
+          "bytes": 3,
+          "media_type": "application/cbor",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "invalid_utf8"
+        }
+      },
+      "options": {
+        "format": "cbor"
+      },
+      "capabilities": [
+        "format/cbor",
+        "operation/canonicalize",
+        "spec/rfc8949"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (invalid-utf8-text-string)",
+        "note": "RFC 8949 §3 text string UTF-8 requirement"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/large-decimal-exponent",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 8785 §3.2.2.3 / §3.2.3 ECMA-262 Number::toString boundaries",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/large-decimal-exponent/input.json",
+          "sha256": "e0592c29a7b7905178bbccd238867fe84e543d6f2e739f98e9e3b64d01070ad0",
+          "bytes": 23,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/large-decimal-exponent/expected.json",
+          "sha256": "26223759c63e00ef1136c0469b0ccfd8f4dac3e9ee36529f681733692a1afad4",
+          "bytes": 24,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (large-decimal-exponent)",
+        "note": "RFC 8785 §3.2.2.3 / §3.2.3 ECMA-262 Number::toString boundaries (synthetic)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/lone-high-surrogate-followed-by-high",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 7493 I-JSON / RFC 8785 §3.2.2–§3.2.3 (lone_surrogate)",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/lone-high-surrogate-followed-by-high/input.json",
+          "sha256": "f77ad774413a570d426f3ce7df966f26f7132b2789602708d01ba73f31dc785b",
+          "bytes": 20,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "lone_surrogate"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (lone-high-surrogate-followed-by-high)",
+        "note": "RFC 8785 §3.2.2.2"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/lone-high-surrogate-value",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 7493 I-JSON / RFC 8785 §3.2.2–§3.2.3 (lone_surrogate)",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/lone-high-surrogate-value/input.json",
+          "sha256": "d6b17f36548f28d623847997546200dd6e58c682c7cba09be743ca7926d7fe7e",
+          "bytes": 14,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "lone_surrogate"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (lone-high-surrogate-value)",
+        "note": "RFC 8785 §3.2.2.2"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/lone-low-surrogate-value",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 7493 I-JSON / RFC 8785 §3.2.2–§3.2.3 (lone_surrogate)",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/lone-low-surrogate-value/input.json",
+          "sha256": "80e1fd2dfac6b42a115d3863d693f720c56a39472d15564a4f6354b732f14c41",
+          "bytes": 14,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "lone_surrogate"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (lone-low-surrogate-value)",
+        "note": "RFC 8785 §3.2.2.2"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/lone-surrogate-object-key",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 7493 I-JSON / RFC 8785 §3.2.2–§3.2.3 (lone_surrogate)",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/lone-surrogate-object-key/input.json",
+          "sha256": "02724f63cc02840d4a3eaa7063b83466eb5a385438138fdbdd235c86874d8ff7",
+          "bytes": 12,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "lone_surrogate"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (lone-surrogate-object-key)",
+        "note": "RFC 8785 §3.2.2.2 (property names too)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/malformed-json",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 7493 I-JSON / RFC 8785 §3.2.2–§3.2.3 (malformed_json)",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/malformed-json/input.json",
+          "sha256": "ffb38b22ee3e0ca90325ebce953a9846990f292faf44c50498771602e31cb61f",
+          "bytes": 5,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "malformed_json"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (malformed-json)",
+        "note": "RFC 8259 syntax"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/minus-zero-float",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 8785 §3.2.2.3 / §3.2.3 ECMA-262 Number::toString boundaries",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/minus-zero-float/input.json",
+          "sha256": "7bf21b3c3ebc8a257d2618abe4d23978afbc5fb90fc183ab67326150f8ba378c",
+          "bytes": 6,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/minus-zero-float/expected.json",
+          "sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+          "bytes": 3,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (minus-zero-float)",
+        "note": "RFC 8785 §3.2.2.3 / §3.2.3 ECMA-262 Number::toString boundaries (synthetic)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/minus-zero-integer-spelling",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 8785 §3.2.2.3 / §3.2.3 ECMA-262 Number::toString boundaries",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/minus-zero-integer-spelling/input.json",
+          "sha256": "406944522156bbc83abcf53df7e601ca959db44ca6cf2cbc1459f410dd9e79b6",
+          "bytes": 4,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/minus-zero-integer-spelling/expected.json",
+          "sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+          "bytes": 3,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (minus-zero-integer-spelling)",
+        "note": "RFC 8785 §3.2.2.3 / §3.2.3 ECMA-262 Number::toString boundaries (synthetic)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/non-finite-infinity",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 7493 I-JSON / RFC 8785 §3.2.2–§3.2.3 (non_finite)",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/non-finite-infinity/input.json",
+          "sha256": "f88ee195c607511a9306d7414e8486784d38f028434d05de0be2e45451a2f760",
+          "bytes": 8,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "non_finite"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs",
+        "input_kind": "ieee754-double-bits"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (non-finite-infinity)",
+        "note": "RFC 8785 §3.2.2.3"
+      },
+      "normalization": "input_type float 'Infinity' encoded as the big-endian IEEE 754 binary64 bit pattern; must be refused as non_finite",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/non-finite-nan",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 7493 I-JSON / RFC 8785 §3.2.2–§3.2.3 (non_finite)",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/non-finite-nan/input.json",
+          "sha256": "6e207f8a093ae399638bf9fa052908042478b6fd1c32ee3ab7bb17713faf5f30",
+          "bytes": 8,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "non_finite"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs",
+        "input_kind": "ieee754-double-bits"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (non-finite-nan)",
+        "note": "RFC 8785 §3.2.2.3"
+      },
+      "normalization": "input_type float 'NaN' encoded as the big-endian IEEE 754 binary64 bit pattern; must be refused as non_finite",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/non-finite-negative-infinity",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 7493 I-JSON / RFC 8785 §3.2.2–§3.2.3 (non_finite)",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/non-finite-negative-infinity/input.json",
+          "sha256": "36114424ea4f54d8970e25d555d2b587216d9b5d893c7bcd63d4fb5d38d6e9b1",
+          "bytes": 8,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "non_finite"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs",
+        "input_kind": "ieee754-double-bits"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (non-finite-negative-infinity)",
+        "note": "RFC 8785 §3.2.2.3"
+      },
+      "normalization": "input_type float '-Infinity' encoded as the big-endian IEEE 754 binary64 bit pattern; must be refused as non_finite",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/non-finite-overflowing-number",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 7493 I-JSON / RFC 8785 §3.2.2–§3.2.3 (non_finite)",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/non-finite-overflowing-number/input.json",
+          "sha256": "a844476cdcca918383dd7ed3ef8bf750b95bbe7abc750e6c39f85b03eca87b7a",
+          "bytes": 7,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "non_finite"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (non-finite-overflowing-number)",
+        "note": "RFC 8785 §3.2.2.3 (number beyond IEEE 754 double range)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/oct-synthetic-preimage",
+      "operation": "preimage",
+      "spec": {
+        "standard": "RFC 7638 (JWK Thumbprint)",
+        "section": "§3 step 1 (canonical JSON of the required members)",
+        "url": "https://www.rfc-editor.org/rfc/rfc7638#section-3"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/oct-synthetic-preimage/input.json",
+          "sha256": "15117271c2b4b0765f217a1e820673b24c890305bb6c9bcb0062b2c850bc4c6c",
+          "bytes": 136,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/oct-synthetic-preimage/expected.json",
+          "sha256": "cbfc778022672faa0a1810485d271a6ddbb0c53572d967766f34551146dd5337",
+          "bytes": 106,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "kind": "jwk_thumbprint_preimage"
+      },
+      "capabilities": [
+        "format/jwk",
+        "operation/preimage",
+        "spec/rfc7638",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (oct-synthetic-preimage)",
+        "note": "RFC 7638 rule over RFC 7515 A.1 HMAC key (synthetic JWK)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/oct-synthetic-thumbprint",
+      "operation": "digest",
+      "spec": {
+        "standard": "RFC 7638 (JWK Thumbprint)",
+        "section": "§3 step 2 (SHA-256 of the required-members JSON, base64url without padding)",
+        "url": "https://www.rfc-editor.org/rfc/rfc7638#section-3"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/oct-synthetic-thumbprint/input.json",
+          "sha256": "15117271c2b4b0765f217a1e820673b24c890305bb6c9bcb0062b2c850bc4c6c",
+          "bytes": 136,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/oct-synthetic-thumbprint/expected.txt",
+          "sha256": "47e6e4c9c459432e2ae148d34d6f3abd774228b4e030956e50155a46e2418753",
+          "bytes": 43,
+          "media_type": "text/plain",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "kind": "jwk_thumbprint"
+      },
+      "capabilities": [
+        "format/jwk",
+        "operation/digest",
+        "spec/rfc7638",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (oct-synthetic-thumbprint)",
+        "note": "RFC 7638 rule over RFC 7515 A.1 HMAC key (synthetic JWK)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/okp-ed25519-synthetic-preimage",
+      "operation": "preimage",
+      "spec": {
+        "standard": "RFC 7638 (JWK Thumbprint)",
+        "section": "§3 step 1 (canonical JSON of the required members)",
+        "url": "https://www.rfc-editor.org/rfc/rfc7638#section-3"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/okp-ed25519-synthetic-preimage/input.json",
+          "sha256": "caedc72f6e8aa2ca7bd771e45c36d259b8582af047dd4290a3450d24d9465360",
+          "bytes": 164,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/okp-ed25519-synthetic-preimage/expected.json",
+          "sha256": "90facafea9b1556698540f70c0117a22ea37bd5cf3ed3c47093c1707282b4b89",
+          "bytes": 79,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "kind": "jwk_thumbprint_preimage"
+      },
+      "capabilities": [
+        "format/jwk",
+        "operation/preimage",
+        "spec/rfc7638",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (okp-ed25519-synthetic-preimage)",
+        "note": "RFC 7638 + RFC 8037 §2 over RFC 8037 A.2 Ed25519 key (synthetic JWK)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/okp-ed25519-synthetic-thumbprint",
+      "operation": "digest",
+      "spec": {
+        "standard": "RFC 7638 (JWK Thumbprint)",
+        "section": "§3 step 2 (SHA-256 of the required-members JSON, base64url without padding)",
+        "url": "https://www.rfc-editor.org/rfc/rfc7638#section-3"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/okp-ed25519-synthetic-thumbprint/input.json",
+          "sha256": "caedc72f6e8aa2ca7bd771e45c36d259b8582af047dd4290a3450d24d9465360",
+          "bytes": 164,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/okp-ed25519-synthetic-thumbprint/expected.txt",
+          "sha256": "f3705484ae9568320b5539fe6d4838e9fe0e003b72eac646c1b41dfb5cd866c4",
+          "bytes": 43,
+          "media_type": "text/plain",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "kind": "jwk_thumbprint"
+      },
+      "capabilities": [
+        "format/jwk",
+        "operation/digest",
+        "spec/rfc7638",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (okp-ed25519-synthetic-thumbprint)",
+        "note": "RFC 7638 + RFC 8037 §2 over RFC 8037 A.2 Ed25519 key (synthetic JWK)"
+      },
+      "license": "BSD-2-Clause"
     },
     {
       "id": "signing-preimages/raw-octet-payload-jws-signing-input",
       "operation": "preimage",
       "spec": {
         "standard": "RFC 7515 (JWS)",
-        "section": "§5.1 (Signing Input) with raw octet payload",
+        "section": "JWS signing input with a raw-octet payload (a SHA-256 binding line, not JSON).",
         "url": "https://www.rfc-editor.org/rfc/rfc7515#section-5.1"
       },
       "inputs": {
@@ -285,7 +1656,7 @@
           "sha256": "064fc1cf2302cf606195a90305b2a6e76d8a517e2b3c4400664f2f5196d6db64",
           "bytes": 59,
           "media_type": "application/json",
-          "encoding": "utf-8"
+          "encoding": "base64"
         },
         "payload": {
           "path": "vectors/signing-preimages/raw-octet-payload-jws-signing-input/payload.bin",
@@ -301,8 +1672,12 @@
           "sha256": "8b8b2cde37bdbf71a7f1e50742aef98863834c893c8909f2f6989fde13ba15de",
           "bytes": 175,
           "media_type": "text/plain",
-          "encoding": "utf-8"
+          "encoding": "base64"
         }
+      },
+      "options": {
+        "kind": "jws_signing_input",
+        "payload_kind": "raw"
       },
       "capabilities": [
         "format/json",
@@ -314,12 +1689,10 @@
       ],
       "hazard": false,
       "provenance": {
-        "source": "agent-payload conformance vectors (raw-octet-payload-signing-input, synthetic)"
+        "source": "agent-payload conformance vectors (raw-octet-payload-jws-signing-input)",
+        "note": "JWS signing input with a raw-octet payload (a SHA-256 binding line, not JSON)."
       },
-      "options": {
-        "kind": "jws_signing_input",
-        "payload_kind": "raw"
-      }
+      "license": "BSD-2-Clause"
     },
     {
       "id": "signing-preimages/rfc7638-rsa-thumbprint",
@@ -335,7 +1708,7 @@
           "sha256": "469bb2bcd506880e93e19e9708dabd5d3fa059b097ffc47e15feebe6b6b7b1fe",
           "bytes": 407,
           "media_type": "application/json",
-          "encoding": "utf-8"
+          "encoding": "base64"
         }
       },
       "expected": {
@@ -344,8 +1717,11 @@
           "sha256": "2fc34706e91a2916e8b08d521dc4e1739e7b0396ad92b8cdc23f37ff83683d4a",
           "bytes": 43,
           "media_type": "text/plain",
-          "encoding": "utf-8"
+          "encoding": "base64"
         }
+      },
+      "options": {
+        "kind": "jwk_thumbprint"
       },
       "capabilities": [
         "format/jwk",
@@ -355,11 +1731,10 @@
       ],
       "hazard": false,
       "provenance": {
-        "source": "agent-payload conformance vectors (rfc7638-3.1-rsa thumbprint)"
+        "source": "agent-payload conformance vectors (rfc7638-rsa-thumbprint)",
+        "note": "RFC 7638 §3.1 example RSA JWK"
       },
-      "options": {
-        "kind": "jwk_thumbprint"
-      }
+      "license": "BSD-2-Clause"
     },
     {
       "id": "signing-preimages/rfc7638-rsa-thumbprint-preimage",
@@ -375,7 +1750,7 @@
           "sha256": "469bb2bcd506880e93e19e9708dabd5d3fa059b097ffc47e15feebe6b6b7b1fe",
           "bytes": 407,
           "media_type": "application/json",
-          "encoding": "utf-8"
+          "encoding": "base64"
         }
       },
       "expected": {
@@ -384,8 +1759,11 @@
           "sha256": "3736cbb1787cb8309c77ee8c3705c5e16ffb9e859715901f1e4c59b11182f57b",
           "bytes": 373,
           "media_type": "application/json",
-          "encoding": "utf-8"
+          "encoding": "base64"
         }
+      },
+      "options": {
+        "kind": "jwk_thumbprint_preimage"
       },
       "capabilities": [
         "format/jwk",
@@ -395,18 +1773,1310 @@
       ],
       "hazard": false,
       "provenance": {
-        "source": "agent-payload conformance vectors (rfc7638-3.1-rsa, RFC 7638 §3.1 example)"
+        "source": "agent-payload conformance vectors (rfc7638-rsa-thumbprint-preimage)",
+        "note": "RFC 7638 §3.1 example RSA JWK"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/rfc8785-3.2.2-3.2.4-worked-example",
+      "operation": "preimage",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 8785 §3.2.2, §3.2.3, §3.2.4 (published canonical bytes)",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/rfc8785-3.2.2-3.2.4-worked-example/input.json",
+          "sha256": "495d6082445c97c4b30583d9035fa969e535730271ee1c53fbeb0c59ca605a05",
+          "bytes": 183,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/rfc8785-3.2.2-3.2.4-worked-example/expected.json",
+          "sha256": "2d5e01a318d0f0879ab568c4be289c8b1f64ef8921a53c6277d5e069978baacb",
+          "bytes": 118,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
       },
       "options": {
-        "kind": "jwk_thumbprint_preimage"
-      }
+        "kind": "jcs"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/preimage",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (rfc8785-3.2.2-3.2.4-worked-example)",
+        "note": "RFC 8785 §3.2.2, §3.2.3, §3.2.4 (published canonical bytes)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/rfc8785-3.2.2.2-string-escaping",
+      "operation": "preimage",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 8785 §3.2.2.2 escaping rules (synthetic: C0 controls, DEL, C1, surrogate pair)",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/rfc8785-3.2.2.2-string-escaping/input.json",
+          "sha256": "de4382c04ea3d474dff9c2ac0b1987622701eb1e5516dce7970abdff810f3763",
+          "bytes": 76,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/rfc8785-3.2.2.2-string-escaping/expected.json",
+          "sha256": "3e530902dbaba1835e931635a0f189f2bc0c5469b49036dc98d7be8bf3cef7da",
+          "bytes": 59,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "kind": "jcs"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/preimage",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (rfc8785-3.2.2.2-string-escaping)",
+        "note": "RFC 8785 §3.2.2.2 escaping rules (synthetic: C0 controls, DEL, C1, surrogate pair)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/rfc8785-3.2.3-sorting-example",
+      "operation": "preimage",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 8785 §3.2.3 property sorting example",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/rfc8785-3.2.3-sorting-example/input.json",
+          "sha256": "0f7291c1b0a21d3c7b1c8571743571b190d6aa5ca532f8d945c562c517a051aa",
+          "bytes": 232,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/rfc8785-3.2.3-sorting-example/expected.json",
+          "sha256": "5e321556d22018a9656991a9e94f77ec175fa193e52a2429d312f8419ec8b08c",
+          "bytes": 180,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "kind": "jcs"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/preimage",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (rfc8785-3.2.3-sorting-example)",
+        "note": "RFC 8785 §3.2.3 property sorting example"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/rfc8785-appendix-b-01",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 8785 Appendix B Table 1; RFC 8785 Appendix B Table 1",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/rfc8785-appendix-b-01/input.bits",
+          "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+          "bytes": 8,
+          "media_type": "application/octet-stream",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/rfc8785-appendix-b-01/expected.json",
+          "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+          "bytes": 1,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs",
+        "input_kind": "ieee754-double-bits"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (rfc8785-appendix-b-01)",
+        "note": "RFC 8785 Appendix B Table 1; Zero"
+      },
+      "normalization": "input.bits is the big-endian IEEE 754 binary64 bit pattern; the canonical output is its ECMA-262 Number::toString serialization",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/rfc8785-appendix-b-02",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 8785 Appendix B Table 1; RFC 8785 Appendix B Table 1",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/rfc8785-appendix-b-02/input.bits",
+          "sha256": "b1b0bee5378188f5250138bcce25855f2617f9c55b20b9628e13d367c47404a9",
+          "bytes": 8,
+          "media_type": "application/octet-stream",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/rfc8785-appendix-b-02/expected.json",
+          "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+          "bytes": 1,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs",
+        "input_kind": "ieee754-double-bits"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (rfc8785-appendix-b-02)",
+        "note": "RFC 8785 Appendix B Table 1; Minus zero"
+      },
+      "normalization": "input.bits is the big-endian IEEE 754 binary64 bit pattern; the canonical output is its ECMA-262 Number::toString serialization",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/rfc8785-appendix-b-03",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 8785 Appendix B Table 1; RFC 8785 Appendix B Table 1",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/rfc8785-appendix-b-03/input.bits",
+          "sha256": "cd2662154e6d76b2b2b92e70c0cac3ccf534f9b74eb5b89819ec509083d00a50",
+          "bytes": 8,
+          "media_type": "application/octet-stream",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/rfc8785-appendix-b-03/expected.json",
+          "sha256": "c46e7ca1be4c8734f373a56530787288fa2058d73d07855e9247e949f811a42a",
+          "bytes": 6,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs",
+        "input_kind": "ieee754-double-bits"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (rfc8785-appendix-b-03)",
+        "note": "RFC 8785 Appendix B Table 1; Min pos number"
+      },
+      "normalization": "input.bits is the big-endian IEEE 754 binary64 bit pattern; the canonical output is its ECMA-262 Number::toString serialization",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/rfc8785-appendix-b-04",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 8785 Appendix B Table 1; RFC 8785 Appendix B Table 1",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/rfc8785-appendix-b-04/input.bits",
+          "sha256": "52cc849fffcb8aeaf2e8aff5a4a3ca37052e4f90002902f20788c9f7e1b0e202",
+          "bytes": 8,
+          "media_type": "application/octet-stream",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/rfc8785-appendix-b-04/expected.json",
+          "sha256": "046f4049d09944fcb2efbf2ddb0ea8f05e0204591d6d02c9106efc88190fa7f9",
+          "bytes": 7,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs",
+        "input_kind": "ieee754-double-bits"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (rfc8785-appendix-b-04)",
+        "note": "RFC 8785 Appendix B Table 1; Min neg number"
+      },
+      "normalization": "input.bits is the big-endian IEEE 754 binary64 bit pattern; the canonical output is its ECMA-262 Number::toString serialization",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/rfc8785-appendix-b-05",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 8785 Appendix B Table 1; RFC 8785 Appendix B Table 1",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/rfc8785-appendix-b-05/input.bits",
+          "sha256": "88dc7b5696598bb5bb3b0a3100300db6fa58d87cac4cee380462588cf04b9015",
+          "bytes": 8,
+          "media_type": "application/octet-stream",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/rfc8785-appendix-b-05/expected.json",
+          "sha256": "c2784e1abd6317452708f3fbf9641c16b959561bc621a1d408c23a20aa2cb585",
+          "bytes": 23,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs",
+        "input_kind": "ieee754-double-bits"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (rfc8785-appendix-b-05)",
+        "note": "RFC 8785 Appendix B Table 1; Max pos number"
+      },
+      "normalization": "input.bits is the big-endian IEEE 754 binary64 bit pattern; the canonical output is its ECMA-262 Number::toString serialization",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/rfc8785-appendix-b-06",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 8785 Appendix B Table 1; RFC 8785 Appendix B Table 1",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/rfc8785-appendix-b-06/input.bits",
+          "sha256": "72ab3144c8e383f5071ef1f549b0e540e0fbef0ba1efefc41f2131b00508c28b",
+          "bytes": 8,
+          "media_type": "application/octet-stream",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/rfc8785-appendix-b-06/expected.json",
+          "sha256": "f0347276b171ff0c36491c912285a2833de7313d1a103a4b1be0274bfe7c021f",
+          "bytes": 24,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs",
+        "input_kind": "ieee754-double-bits"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (rfc8785-appendix-b-06)",
+        "note": "RFC 8785 Appendix B Table 1; Max neg number"
+      },
+      "normalization": "input.bits is the big-endian IEEE 754 binary64 bit pattern; the canonical output is its ECMA-262 Number::toString serialization",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/rfc8785-appendix-b-07",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 8785 Appendix B Table 1; RFC 8785 Appendix B Table 1",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/rfc8785-appendix-b-07/input.bits",
+          "sha256": "e142d06fed23be42f5dfe4ff5770a81c5c97c68a0f0de356c98bb25c2221d5b8",
+          "bytes": 8,
+          "media_type": "application/octet-stream",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/rfc8785-appendix-b-07/expected.json",
+          "sha256": "c681da39d7273a6a24c15c9cac3a75526ff2ecf8ba4ee60346a0c70c8163bdb2",
+          "bytes": 16,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs",
+        "input_kind": "ieee754-double-bits"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (rfc8785-appendix-b-07)",
+        "note": "RFC 8785 Appendix B Table 1; Max pos int"
+      },
+      "normalization": "input.bits is the big-endian IEEE 754 binary64 bit pattern; the canonical output is its ECMA-262 Number::toString serialization",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/rfc8785-appendix-b-08",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 8785 Appendix B Table 1; RFC 8785 Appendix B Table 1",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/rfc8785-appendix-b-08/input.bits",
+          "sha256": "0e7a90f87389c4ace5d7fee22dad1bbea002c05339ed4834637784e3236a5f8f",
+          "bytes": 8,
+          "media_type": "application/octet-stream",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/rfc8785-appendix-b-08/expected.json",
+          "sha256": "83e109bfd7fb4984b47a46f363627c18dbbd7e57e36b05a04cd162d304df72e9",
+          "bytes": 17,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs",
+        "input_kind": "ieee754-double-bits"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (rfc8785-appendix-b-08)",
+        "note": "RFC 8785 Appendix B Table 1; Max neg int"
+      },
+      "normalization": "input.bits is the big-endian IEEE 754 binary64 bit pattern; the canonical output is its ECMA-262 Number::toString serialization",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/rfc8785-appendix-b-09",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 8785 Appendix B Table 1; RFC 8785 Appendix B Table 1",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/rfc8785-appendix-b-09/input.bits",
+          "sha256": "d52909f308df5ed3ceffef848f5afcfdcb08676e905cdb1db0599d64d4325a16",
+          "bytes": 8,
+          "media_type": "application/octet-stream",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/rfc8785-appendix-b-09/expected.json",
+          "sha256": "7933ef1b34c194c7a327ef424e54282dd2872bc7bda27812f9edf7882ca340c0",
+          "bytes": 21,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs",
+        "input_kind": "ieee754-double-bits"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (rfc8785-appendix-b-09)",
+        "note": "RFC 8785 Appendix B Table 1; ~2**68"
+      },
+      "normalization": "input.bits is the big-endian IEEE 754 binary64 bit pattern; the canonical output is its ECMA-262 Number::toString serialization",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/rfc8785-appendix-b-10",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 8785 Appendix B Table 1; RFC 8785 Appendix B Table 1",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/rfc8785-appendix-b-10/input.bits",
+          "sha256": "997fa1ce3e06bab134cb8720d291f4c9c3a94ec2596d5b149c89b849c228a907",
+          "bytes": 8,
+          "media_type": "application/octet-stream",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/rfc8785-appendix-b-10/expected.json",
+          "sha256": "143eadc1fc2fe10a563df313c717399d1835652d710fa189119ff2e1d5cde33d",
+          "bytes": 21,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs",
+        "input_kind": "ieee754-double-bits"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (rfc8785-appendix-b-10)",
+        "note": "RFC 8785 Appendix B Table 1; "
+      },
+      "normalization": "input.bits is the big-endian IEEE 754 binary64 bit pattern; the canonical output is its ECMA-262 Number::toString serialization",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/rfc8785-appendix-b-11",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 8785 Appendix B Table 1; RFC 8785 Appendix B Table 1",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/rfc8785-appendix-b-11/input.bits",
+          "sha256": "727b25d4f6b5a869dae1963a108eb61c45093e77d47a359cafae30176b1af529",
+          "bytes": 8,
+          "media_type": "application/octet-stream",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/rfc8785-appendix-b-11/expected.json",
+          "sha256": "0b1af6b73e932475817f8eb620deecf21ad7570df3400a23db5c79a9001597f7",
+          "bytes": 5,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs",
+        "input_kind": "ieee754-double-bits"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (rfc8785-appendix-b-11)",
+        "note": "RFC 8785 Appendix B Table 1; "
+      },
+      "normalization": "input.bits is the big-endian IEEE 754 binary64 bit pattern; the canonical output is its ECMA-262 Number::toString serialization",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/rfc8785-appendix-b-12",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 8785 Appendix B Table 1; RFC 8785 Appendix B Table 1",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/rfc8785-appendix-b-12/input.bits",
+          "sha256": "8aec6d430e884a7a74fe730474b1dda5914cbf969538d347ff2444cea399fc2a",
+          "bytes": 8,
+          "media_type": "application/octet-stream",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/rfc8785-appendix-b-12/expected.json",
+          "sha256": "de7cb5db5ee06bf7ef5b74ebcf94cd9d7efda28125905f7ff590724953173c7b",
+          "bytes": 22,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs",
+        "input_kind": "ieee754-double-bits"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (rfc8785-appendix-b-12)",
+        "note": "RFC 8785 Appendix B Table 1; "
+      },
+      "normalization": "input.bits is the big-endian IEEE 754 binary64 bit pattern; the canonical output is its ECMA-262 Number::toString serialization",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/rfc8785-appendix-b-13",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 8785 Appendix B Table 1; RFC 8785 Appendix B Table 1",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/rfc8785-appendix-b-13/input.bits",
+          "sha256": "9c620632110dfe84a85fa4ba231e023cd4cb7399a5ef855d931a2721603efab7",
+          "bytes": 8,
+          "media_type": "application/octet-stream",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/rfc8785-appendix-b-13/expected.json",
+          "sha256": "dcabf7269f6bb6ec5ba8b9530825cd7ffe215d4dd26e0a237f9d753513792c07",
+          "bytes": 21,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs",
+        "input_kind": "ieee754-double-bits"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (rfc8785-appendix-b-13)",
+        "note": "RFC 8785 Appendix B Table 1; "
+      },
+      "normalization": "input.bits is the big-endian IEEE 754 binary64 bit pattern; the canonical output is its ECMA-262 Number::toString serialization",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/rfc8785-appendix-b-14",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 8785 Appendix B Table 1; RFC 8785 Appendix B Table 1",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/rfc8785-appendix-b-14/input.bits",
+          "sha256": "b3a2288a9f0f34b8c151a53b991ee8b9725ae03ddac77ccdeae160d7a116586c",
+          "bytes": 8,
+          "media_type": "application/octet-stream",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/rfc8785-appendix-b-14/expected.json",
+          "sha256": "914b4f8b4bbe2f6e7c36ad7791fc842a7516d149e694b3a71b78cee465ff6d7a",
+          "bytes": 21,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs",
+        "input_kind": "ieee754-double-bits"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (rfc8785-appendix-b-14)",
+        "note": "RFC 8785 Appendix B Table 1; "
+      },
+      "normalization": "input.bits is the big-endian IEEE 754 binary64 bit pattern; the canonical output is its ECMA-262 Number::toString serialization",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/rfc8785-appendix-b-15",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 8785 Appendix B Table 1; RFC 8785 Appendix B Table 1",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/rfc8785-appendix-b-15/input.bits",
+          "sha256": "99677a7010ef1ecf3f2a961460ea5006e83993fb52e12bb65e8b4e6ecbc31ed3",
+          "bytes": 8,
+          "media_type": "application/octet-stream",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/rfc8785-appendix-b-15/expected.json",
+          "sha256": "241c4643fa70b1dcde1205b71be4e3bebb17e9f880c8e1a33d0ead6c27271d3c",
+          "bytes": 5,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs",
+        "input_kind": "ieee754-double-bits"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (rfc8785-appendix-b-15)",
+        "note": "RFC 8785 Appendix B Table 1; "
+      },
+      "normalization": "input.bits is the big-endian IEEE 754 binary64 bit pattern; the canonical output is its ECMA-262 Number::toString serialization",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/rfc8785-appendix-b-16",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 8785 Appendix B Table 1; RFC 8785 Appendix B Table 1",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/rfc8785-appendix-b-16/input.bits",
+          "sha256": "bafc2ef7e0f808e5baf27302281f4007a44236ccd8d1955524a015412abd86fc",
+          "bytes": 8,
+          "media_type": "application/octet-stream",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/rfc8785-appendix-b-16/expected.json",
+          "sha256": "2ace34b29d30d300aeacd4f2bb83367fa186f11a3f02ed461f35f00fd741a242",
+          "bytes": 20,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs",
+        "input_kind": "ieee754-double-bits"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (rfc8785-appendix-b-16)",
+        "note": "RFC 8785 Appendix B Table 1; "
+      },
+      "normalization": "input.bits is the big-endian IEEE 754 binary64 bit pattern; the canonical output is its ECMA-262 Number::toString serialization",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/rfc8785-appendix-b-17",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 8785 Appendix B Table 1; RFC 8785 Appendix B Table 1",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/rfc8785-appendix-b-17/input.bits",
+          "sha256": "6e0233b63ceab0cef77b9f1c9e82cd4b796c27eef38b2f8752869529364aa57f",
+          "bytes": 8,
+          "media_type": "application/octet-stream",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/rfc8785-appendix-b-17/expected.json",
+          "sha256": "159fb29a827ad04b260aa6c8ab6d8637f8f2b38af5c4f3cb49d6a21205e040f8",
+          "bytes": 8,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs",
+        "input_kind": "ieee754-double-bits"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (rfc8785-appendix-b-17)",
+        "note": "RFC 8785 Appendix B Table 1; "
+      },
+      "normalization": "input.bits is the big-endian IEEE 754 binary64 bit pattern; the canonical output is its ECMA-262 Number::toString serialization",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/rfc8785-appendix-b-18",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 8785 Appendix B Table 1; RFC 8785 Appendix B Table 1",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/rfc8785-appendix-b-18/input.bits",
+          "sha256": "a7fa20c753c029f6735b5f139dd9d6d7d7551f1f37403b5f9adfdc29b270ccd8",
+          "bytes": 8,
+          "media_type": "application/octet-stream",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/rfc8785-appendix-b-18/expected.json",
+          "sha256": "0fdb7bafaf219ccaf278cd0c0a580473db01c774a0baafe72a07d01230ac5c6d",
+          "bytes": 17,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs",
+        "input_kind": "ieee754-double-bits"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (rfc8785-appendix-b-18)",
+        "note": "RFC 8785 Appendix B Table 1; "
+      },
+      "normalization": "input.bits is the big-endian IEEE 754 binary64 bit pattern; the canonical output is its ECMA-262 Number::toString serialization",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/rfc8785-appendix-b-19",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 8785 Appendix B Table 1; RFC 8785 Appendix B Table 1",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/rfc8785-appendix-b-19/input.bits",
+          "sha256": "4864824ded2167a5019a70c4bc89056fc067fb772758e0acf6bb5e4c214dfbbf",
+          "bytes": 8,
+          "media_type": "application/octet-stream",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/rfc8785-appendix-b-19/expected.json",
+          "sha256": "bcbe1777b7d3c91c19c7f90100c595a9b3f1d9b395567da4258baf7ac655d403",
+          "bytes": 18,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs",
+        "input_kind": "ieee754-double-bits"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (rfc8785-appendix-b-19)",
+        "note": "RFC 8785 Appendix B Table 1; "
+      },
+      "normalization": "input.bits is the big-endian IEEE 754 binary64 bit pattern; the canonical output is its ECMA-262 Number::toString serialization",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/rfc8785-appendix-b-20",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 8785 Appendix B Table 1; RFC 8785 Appendix B Table 1",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/rfc8785-appendix-b-20/input.bits",
+          "sha256": "d374f1a6b243155a0465559183e217665cb71f0c19ea635e4fb0c1624c4e1394",
+          "bytes": 8,
+          "media_type": "application/octet-stream",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/rfc8785-appendix-b-20/expected.json",
+          "sha256": "6bd9be1c141028789cc35db62f1b43e80d5d4ee24d6d542e775deb16799ff4c7",
+          "bytes": 17,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs",
+        "input_kind": "ieee754-double-bits"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (rfc8785-appendix-b-20)",
+        "note": "RFC 8785 Appendix B Table 1; "
+      },
+      "normalization": "input.bits is the big-endian IEEE 754 binary64 bit pattern; the canonical output is its ECMA-262 Number::toString serialization",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/rfc8785-appendix-b-21",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 8785 Appendix B Table 1; RFC 8785 Appendix B Table 1",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/rfc8785-appendix-b-21/input.bits",
+          "sha256": "474fa0694f47ec98ae41e50ef743c85b549adbfae51bfdb4eedc71612947182b",
+          "bytes": 8,
+          "media_type": "application/octet-stream",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/rfc8785-appendix-b-21/expected.json",
+          "sha256": "1e099031ca0cb3cf4054688f7e2e8c95fc72828de5fa7605ce3f729e6cf79d43",
+          "bytes": 17,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs",
+        "input_kind": "ieee754-double-bits"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (rfc8785-appendix-b-21)",
+        "note": "RFC 8785 Appendix B Table 1; "
+      },
+      "normalization": "input.bits is the big-endian IEEE 754 binary64 bit pattern; the canonical output is its ECMA-262 Number::toString serialization",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/rfc8785-appendix-b-22",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 8785 Appendix B Table 1; RFC 8785 Appendix B Table 1",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/rfc8785-appendix-b-22/input.bits",
+          "sha256": "827a1838d96c4e06691d9c920db7619759e5bfb732684ab39d5b94c0f953545a",
+          "bytes": 8,
+          "media_type": "application/octet-stream",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/rfc8785-appendix-b-22/expected.json",
+          "sha256": "cf68ab5e198a77538aafd967fb122a305ba1df95c9348b1fe3dff453c7f7215f",
+          "bytes": 18,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs",
+        "input_kind": "ieee754-double-bits"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (rfc8785-appendix-b-22)",
+        "note": "RFC 8785 Appendix B Table 1; "
+      },
+      "normalization": "input.bits is the big-endian IEEE 754 binary64 bit pattern; the canonical output is its ECMA-262 Number::toString serialization",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/rfc8785-appendix-b-23",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 8785 Appendix B Table 1; RFC 8785 Appendix B Table 1",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/rfc8785-appendix-b-23/input.bits",
+          "sha256": "87429c4b2d180ee30f5e1fa3bdc9dea2c6d6fb8224850eaa8a6e132fa27d88a6",
+          "bytes": 8,
+          "media_type": "application/octet-stream",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/rfc8785-appendix-b-23/expected.json",
+          "sha256": "4e703d4e0928e4f339d03e1fb5454ddc33db657ad735b02530d98123b4fd4b61",
+          "bytes": 25,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs",
+        "input_kind": "ieee754-double-bits"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (rfc8785-appendix-b-23)",
+        "note": "RFC 8785 Appendix B Table 1; "
+      },
+      "normalization": "input.bits is the big-endian IEEE 754 binary64 bit pattern; the canonical output is its ECMA-262 Number::toString serialization",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/rfc8785-appendix-b-24",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 8785 Appendix B Table 1; RFC 8785 Appendix B Table 1",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/rfc8785-appendix-b-24/input.bits",
+          "sha256": "3de52f55632cbc68f4702450c4ae8f4c55c96190e859e0b8b1b6817c8ad508e8",
+          "bytes": 8,
+          "media_type": "application/octet-stream",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/rfc8785-appendix-b-24/expected.json",
+          "sha256": "e1547479d27f057e3197d49417a1dcbe19dd8781b34fa9f83b789925943d00cb",
+          "bytes": 18,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs",
+        "input_kind": "ieee754-double-bits"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (rfc8785-appendix-b-24)",
+        "note": "RFC 8785 Appendix B Table 1; Round to even"
+      },
+      "normalization": "input.bits is the big-endian IEEE 754 binary64 bit pattern; the canonical output is its ECMA-262 Number::toString serialization",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/rounded-decimal",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 8785 §3.2.2.3 / §3.2.3 ECMA-262 Number::toString boundaries",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/rounded-decimal/input.json",
+          "sha256": "1614d88a1d45524aad8ef6a3b314cfc58c83acc685c6a54219558e775dc7973f",
+          "bytes": 20,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/rounded-decimal/expected.json",
+          "sha256": "6306a5403f1f03f73c3592163aeff1fbbecb9ac8ae3f9652d89fc09eabfbd335",
+          "bytes": 19,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (rounded-decimal)",
+        "note": "RFC 8785 §3.2.2.3 / §3.2.3 ECMA-262 Number::toString boundaries (synthetic)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/scitt-signed-statement-digest",
+      "operation": "digest",
+      "spec": {
+        "standard": "agent payload JCS preimage digest (SHA-256)",
+        "section": "SHA-256 of the JCS preimage",
+        "url": "https://www.rfc-editor.org/rfc/rfc8785"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/scitt-signed-statement-digest/input.json",
+          "sha256": "55a77b444b52c2434437c9517ec1401d9d42e0cd39e7fef45558d3a2711196a8",
+          "bytes": 539,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/scitt-signed-statement-digest/expected.txt",
+          "sha256": "f205c21b5b9e3c1c785f992004395ef715182c319d49e561fe1c9005044735a5",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "kind": "jcs_digest"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/digest",
+        "spec/oster-ts-1000",
+        "spec/rfc8785",
+        "spec/scitt"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (scitt-signed-statement-digest)",
+        "note": "synthetic payload authored for moxml/canon#480"
+      },
+      "compare": "digest",
+      "license": "BSD-2-Clause"
     },
     {
       "id": "signing-preimages/scitt-signed-statement-preimage",
       "operation": "preimage",
       "spec": {
-        "standard": "SCITT signed-statement payload binding + RFC 8785 JCS",
-        "section": "signed-statement JCS payload binding",
+        "standard": "agent payload JCS preimage (RFC 8785)",
+        "section": "SCITT signed-statement payload binding with payload_binding=jcs and an embedded JCS payload.",
         "url": "https://www.rfc-editor.org/rfc/rfc8785"
       },
       "inputs": {
@@ -415,7 +3085,7 @@
           "sha256": "55a77b444b52c2434437c9517ec1401d9d42e0cd39e7fef45558d3a2711196a8",
           "bytes": 539,
           "media_type": "application/json",
-          "encoding": "utf-8"
+          "encoding": "base64"
         }
       },
       "expected": {
@@ -424,8 +3094,11 @@
           "sha256": "fd5b3ec09c2c6a157e437a4d07d38b334163ba941439affbaa80d4038da0be2b",
           "bytes": 468,
           "media_type": "application/json",
-          "encoding": "utf-8"
+          "encoding": "base64"
         }
+      },
+      "options": {
+        "kind": "jcs"
       },
       "capabilities": [
         "format/json",
@@ -436,38 +3109,215 @@
       ],
       "hazard": false,
       "provenance": {
-        "source": "agent-payload conformance vectors (scitt-signed-statement, synthetic)",
+        "source": "agent-payload conformance vectors (scitt-signed-statement-preimage)",
         "note": "synthetic payload authored for moxml/canon#480"
       },
-      "options": {
-        "kind": "jcs"
-      }
+      "license": "BSD-2-Clause"
     },
     {
-      "id": "signing-preimages/x402-payment-receipt-preimage",
+      "id": "signing-preimages/scitt-statement-signing-input-jws",
       "operation": "preimage",
       "spec": {
-        "standard": "x402 receipt + RFC 8785 JCS",
-        "section": "payment receipt JCS preimage",
-        "url": "https://www.rfc-editor.org/rfc/rfc8785"
+        "standard": "RFC 7515 (JWS)",
+        "section": "SCITT signed-statement JWS signing input: protected header over the statement payload binding.",
+        "url": "https://www.rfc-editor.org/rfc/rfc7515#section-5.1"
       },
       "inputs": {
-        "input": {
-          "path": "vectors/signing-preimages/x402-payment-receipt-preimage/input.json",
-          "sha256": "3ccf51765a8be797e5b959ffbd89dd35a70454012aa0f91150c97b64f89fa7bb",
-          "bytes": 550,
+        "header": {
+          "path": "vectors/signing-preimages/scitt-statement-signing-input-jws/header.json",
+          "sha256": "260b168227095658d5e02a3a09fe622b578c3cdefda4eaec8a34fb8ac193737d",
+          "bytes": 84,
           "media_type": "application/json",
-          "encoding": "utf-8"
+          "encoding": "base64"
+        },
+        "payload": {
+          "path": "vectors/signing-preimages/scitt-statement-signing-input-jws/payload.json",
+          "sha256": "55a77b444b52c2434437c9517ec1401d9d42e0cd39e7fef45558d3a2711196a8",
+          "bytes": 539,
+          "media_type": "application/json",
+          "encoding": "base64"
         }
       },
       "expected": {
         "output": {
-          "path": "vectors/signing-preimages/x402-payment-receipt-preimage/expected.json",
-          "sha256": "9caddf4868e922c2ba3e25e33ad69e0bc1132044e30aea94358a960123307a06",
-          "bytes": 497,
-          "media_type": "application/json",
-          "encoding": "utf-8"
+          "path": "vectors/signing-preimages/scitt-statement-signing-input-jws/expected.txt",
+          "sha256": "bc8bbb710a58357716b234dd83cbbbc98e8eb2eb0f66bec628b83d480ca5d313",
+          "bytes": 737,
+          "media_type": "text/plain",
+          "encoding": "base64"
         }
+      },
+      "options": {
+        "kind": "jws_signing_input",
+        "payload_kind": "json"
+      },
+      "capabilities": [
+        "format/json",
+        "format/jws",
+        "operation/preimage",
+        "spec/oster-ts-1000",
+        "spec/rfc7515",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (scitt-statement-signing-input-jws)",
+        "note": "SCITT signed-statement JWS signing input: protected header over the statement payload binding."
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/tiny-exponent",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 8785 §3.2.2.3 / §3.2.3 ECMA-262 Number::toString boundaries",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/tiny-exponent/input.json",
+          "sha256": "4cf7124458cacf154fd4e3d2287d50c89eeada36d8c04ade827e5dc81f12f832",
+          "bytes": 31,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/tiny-exponent/expected.json",
+          "sha256": "39288a87fdc8dd5ef064ed396e61dd74ea6fafde92c538a12e3bf5056c0a6ee5",
+          "bytes": 7,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (tiny-exponent)",
+        "note": "RFC 8785 §3.2.2.3 / §3.2.3 ECMA-262 Number::toString boundaries (synthetic)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/trailing-zero-fraction",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 8785 §3.2.2.3 / §3.2.3 ECMA-262 Number::toString boundaries",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/trailing-zero-fraction/input.json",
+          "sha256": "bbf1592c9f9b9046de5a56df45fe27e0ad3d0c817704da8524d5b9c6ab20522c",
+          "bytes": 6,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/trailing-zero-fraction/expected.json",
+          "sha256": "ae8e886586d3023e5df97848de2a4cdff1e53eb611fb52c19bab99a6859deac0",
+          "bytes": 5,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (trailing-zero-fraction)",
+        "note": "RFC 8785 §3.2.2.3 / §3.2.3 ECMA-262 Number::toString boundaries (synthetic)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/truncated-text-string",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8949 (CBOR)",
+        "section": "RFC 8949 §3 well-formedness",
+        "url": "https://www.rfc-editor.org/rfc/rfc8949"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/truncated-text-string/input.cbor",
+          "sha256": "6548d955790a22925c1e23508ec4e2bffb8e45d80261b4b2c1f9d8c9b0d152b6",
+          "bytes": 3,
+          "media_type": "application/cbor",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "malformed_cbor"
+        }
+      },
+      "options": {
+        "format": "cbor"
+      },
+      "capabilities": [
+        "format/cbor",
+        "operation/canonicalize",
+        "spec/rfc8949"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (truncated-text-string)",
+        "note": "RFC 8949 §3 well-formedness"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/utf16-order-supplementary-vs-bmp",
+      "operation": "preimage",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 8785 §3.2.3 UTF-16 code-unit sort (synthetic: astral vs BMP keys)",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/utf16-order-supplementary-vs-bmp/input.json",
+          "sha256": "534846793122bc01e75bf2045c72fc7a5b6498f34f6ec5899dc7033327c51227",
+          "bytes": 92,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/utf16-order-supplementary-vs-bmp/expected.json",
+          "sha256": "a6369e5be20f0b005699132011ad908019a6e2809d9ba8ef472d6bbefa6d40e7",
+          "bytes": 63,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "kind": "jcs"
       },
       "capabilities": [
         "format/json",
@@ -477,12 +3327,275 @@
       ],
       "hazard": false,
       "provenance": {
-        "source": "agent-payload conformance vectors (x402-payment-receipt, synthetic)",
-        "note": "synthetic payload authored for moxml/canon#480"
+        "source": "agent-payload conformance vectors (utf16-order-supplementary-vs-bmp)",
+        "note": "RFC 8785 §3.2.3 UTF-16 code-unit sort (synthetic: astral vs BMP keys)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/valid-surrogate-pair",
+      "operation": "preimage",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 8785 §3.2.2.2: a paired surrogate escape decodes to one astral code point",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/valid-surrogate-pair/input.json",
+          "sha256": "ca90fe6f2acf0d4917b1724ebe76ca894184a6d72c4558deac8cef498f289365",
+          "bytes": 20,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/valid-surrogate-pair/expected.json",
+          "sha256": "f073f1f05c0a1e01bf604e8ec5f389a64fdeb334e00f9456008269e852b1ff4a",
+          "bytes": 12,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
       },
       "options": {
         "kind": "jcs"
-      }
+      },
+      "capabilities": [
+        "format/json",
+        "operation/preimage",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (valid-surrogate-pair)",
+        "note": "RFC 8785 §3.2.2.2: a paired surrogate escape decodes to one astral code point"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/vernot-envelope-signing-input-jws",
+      "operation": "preimage",
+      "spec": {
+        "standard": "RFC 7515 (JWS)",
+        "section": "VERNOT-style envelope JWS signing input: protected header over the signed-message envelope.",
+        "url": "https://www.rfc-editor.org/rfc/rfc7515#section-5.1"
+      },
+      "inputs": {
+        "header": {
+          "path": "vectors/signing-preimages/vernot-envelope-signing-input-jws/header.json",
+          "sha256": "8edf8444f2f6773e0223134f0937bb3298df9c4d7e37cc42b661ef0fce6989cf",
+          "bytes": 78,
+          "media_type": "application/json",
+          "encoding": "base64"
+        },
+        "payload": {
+          "path": "vectors/signing-preimages/vernot-envelope-signing-input-jws/payload.json",
+          "sha256": "8b8f56e0b03794f4864e7807da4b4403911364a68ae9e97109d8a7ac40754454",
+          "bytes": 494,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/vernot-envelope-signing-input-jws/expected.txt",
+          "sha256": "ea5022631c89ebcc11d5068059ac5cfdc8b5a3dc91e4d1a09058e0d2c1615f8f",
+          "bytes": 637,
+          "media_type": "text/plain",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "kind": "jws_signing_input",
+        "payload_kind": "json"
+      },
+      "capabilities": [
+        "format/json",
+        "format/jws",
+        "operation/preimage",
+        "spec/oster-ts-1000",
+        "spec/rfc7515",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (vernot-envelope-signing-input-jws)",
+        "note": "VERNOT-style envelope JWS signing input: protected header over the signed-message envelope."
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/vernot-signed-message-envelope-digest",
+      "operation": "digest",
+      "spec": {
+        "standard": "agent payload JCS preimage digest (SHA-256)",
+        "section": "SHA-256 of the JCS preimage",
+        "url": "https://www.rfc-editor.org/rfc/rfc8785"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/vernot-signed-message-envelope-digest/input.json",
+          "sha256": "8b8f56e0b03794f4864e7807da4b4403911364a68ae9e97109d8a7ac40754454",
+          "bytes": 494,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/vernot-signed-message-envelope-digest/expected.txt",
+          "sha256": "8a3a779636d73089e29804a503885ca382bd9cfcfb21f5fe55b90f92372f5b5a",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "kind": "jcs_digest"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/digest",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (vernot-signed-message-envelope-digest)",
+        "note": "synthetic payload authored for moxml/canon#480"
+      },
+      "compare": "digest",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/vernot-signed-message-envelope-preimage",
+      "operation": "preimage",
+      "spec": {
+        "standard": "agent payload JCS preimage (RFC 8785)",
+        "section": "VERNOT-style JCS preimage envelope carrying alg, format, key_id, message, to, vernot.",
+        "url": "https://www.rfc-editor.org/rfc/rfc8785"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/vernot-signed-message-envelope-preimage/input.json",
+          "sha256": "8b8f56e0b03794f4864e7807da4b4403911364a68ae9e97109d8a7ac40754454",
+          "bytes": 494,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/vernot-signed-message-envelope-preimage/expected.json",
+          "sha256": "1a26da4d367a49828ba49ccf1562006f358aa9fbb78c0e264b8116ff00e6f568",
+          "bytes": 399,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "kind": "jcs"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/preimage",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (vernot-signed-message-envelope-preimage)",
+        "note": "synthetic payload authored for moxml/canon#480"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/x402-payment-receipt-digest",
+      "operation": "digest",
+      "spec": {
+        "standard": "agent payload JCS preimage digest (SHA-256)",
+        "section": "SHA-256 of the JCS preimage",
+        "url": "https://www.rfc-editor.org/rfc/rfc8785"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/x402-payment-receipt-digest/input.json",
+          "sha256": "3ccf51765a8be797e5b959ffbd89dd35a70454012aa0f91150c97b64f89fa7bb",
+          "bytes": 550,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/x402-payment-receipt-digest/expected.txt",
+          "sha256": "a8c74317c0feac4df7753d6fdc2969bd98feec0284959ceb12d1b89595a8357c",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "kind": "jcs_digest"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/digest",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (x402-payment-receipt-digest)",
+        "note": "synthetic payload authored for moxml/canon#480"
+      },
+      "compare": "digest",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "signing-preimages/x402-payment-receipt-preimage",
+      "operation": "preimage",
+      "spec": {
+        "standard": "agent payload JCS preimage (RFC 8785)",
+        "section": "x402-style payment receipt with x402Version, scheme, network, payTo, asset, amount, payer, txHash.",
+        "url": "https://www.rfc-editor.org/rfc/rfc8785"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/x402-payment-receipt-preimage/input.json",
+          "sha256": "3ccf51765a8be797e5b959ffbd89dd35a70454012aa0f91150c97b64f89fa7bb",
+          "bytes": 550,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/x402-payment-receipt-preimage/expected.json",
+          "sha256": "9caddf4868e922c2ba3e25e33ad69e0bc1132044e30aea94358a960123307a06",
+          "bytes": 497,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "kind": "jcs"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/preimage",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (x402-payment-receipt-preimage)",
+        "note": "synthetic payload authored for moxml/canon#480"
+      },
+      "license": "BSD-2-Clause"
     }
-  ]
+  ],
+  "description": "Signing preimage vectors (RFC 8785 JCS, RFC 7638 JWK thumbprints, RFC 7515 JWS signing inputs, RFC 9052 COSE and C2PA 2.2 deterministic CBOR) migrated from the shared canon/canon-rs agent_payload fixture (moxml/conformance#2)."
 }
