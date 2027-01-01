@@ -70,10 +70,18 @@ module ConformanceCanonAdapter
   ].freeze
 
   SPECS = %w[
-    rfc8785 oster-ts-1000 c14n-1.0 c14n-1.1 exc-c14n c14n-subset rdfc-1.0
-    rfc8949 jsonld-1.1 rfc7515 rfc7638 rfc9052 c2pa-2.2 a2a-1.0 scitt
-    data-integrity
+    rfc8785 oster-ts-1000 c14n-1.0 c14n-1.1 exc-c14n c14n-subset
+    canon-c14n-w1.1 rdfc-1.0 rfc8949 jsonld-1.1 rfc7515 rfc7638 rfc9052
+    c2pa-2.2 a2a-1.0 scitt data-integrity
   ].freeze
+
+  # Node-set selection features. canon supports XPath subset selection for
+  # C14N subset and Exclusive C14N (moxml/conformance xml-c14n family).
+  # profile/spec-bytes is deliberately NOT declared: canon's default XML
+  # canonical form is the W1.1 comparison-and-digest form (blank-run
+  # normalization, DTD ATTLIST defaults off by default), not W3C C14N 1.1
+  # specification bytes.
+  SELECTION_FEATURES = %w[selection/xpath-subset].freeze
 
   # Capabilities this adapter declares. Only operations/formats the adapter
   # actually implements are listed: the runner skips cases whose required
@@ -85,6 +93,7 @@ module ConformanceCanonAdapter
     FORMATS.reject { |format| format == "toml" && !Canon::Toml.available? }
            .map { |format| "format/#{format}" } +
     SPECS.map { |spec| "spec/#{spec}" } +
+    SELECTION_FEATURES +
     HAZARD_CLASSES.map { |klass| "hazard/#{klass}" }
   ).freeze
 

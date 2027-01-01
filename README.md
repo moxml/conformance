@@ -209,10 +209,16 @@ Capabilities are namespaced tokens `<namespace>/<name>`:
 * `format/<format>` — `json`, `xml`, `html`, `yaml`, `toml`, `cbor`,
   `nquads`, `jsonld`, `jws`, `jwk`, `cose`, `c2pa`, `a2a`, `scitt`.
 * `spec/<spec>` — `rfc8785`, `oster-ts-1000`, `c14n-1.0`, `c14n-1.1`,
-  `exc-c14n`, `c14n-subset`, `rdfc-1.0`, `rfc8949`, `jsonld-1.1`,
-  `jsonld-1.2`, `rfc7515`, `rfc7638`, `rfc9052`, `c2pa-2.2`, `a2a-1.0`,
-  `scitt`, `data-integrity`.
-* `profile/<name>` — a canon comparison profile, where a case needs one.
+  `exc-c14n`, `c14n-subset`, `canon-c14n-w1.1`, `rdfc-1.0`, `rfc8949`,
+  `jsonld-1.1`, `jsonld-1.2`, `rfc7515`, `rfc7638`, `rfc9052`, `c2pa-2.2`,
+  `a2a-1.0`, `scitt`, `data-integrity`.
+* `profile/<name>` — a canonical-form profile, where a case needs one.
+  `profile/spec-bytes` means the implementation emits the specification's
+  canonical bytes (for W3C C14N 1.1: inter-element whitespace retained and
+  DTD ATTLIST default attributes applied); an implementation whose canonical
+  form normalizes those (e.g. canon's W1.1 comparison form) must not claim
+  it, and the case is reported as a capability skip.
+* `selection/xpath-subset` — node-set (XPath) subset canonicalization.
 * `hazard/bounded` — the implementation enforces the bounded-resource
   guarantee required by hazard vectors.
 
@@ -420,6 +426,34 @@ recomputes the report digest, checks the summary, and binds the report to a
 on-disk corpus digest. `--strict` turns any skip into a gate failure;
 `--require-capability` fails if any case requiring that capability did not
 pass.
+
+### XML canonicalization: W3C specification bytes vs canon W1.1
+
+The `xml-c14n` family carries two canonical forms:
+
+* **W3C Canonical XML 1.0/1.1 specification bytes** — the cases whose input
+  distinguishes specification behavior (inter-element whitespace and DTD
+  ATTLIST default attributes) require `profile/spec-bytes`. The W3C C14N 1.1
+  §3.3 vector (`w3c-example-3-3-start-end-tags`) expects the specification
+  output: inter-element whitespace retained and the DTD-declared
+  `attr="default"` on `e9` (verified byte-for-byte against libxml2 2.9.13
+  and the Recommendation text). An implementation that applies canon's
+  comparison normalization does not claim `profile/spec-bytes` and reports
+  a capability skip instead of a false pass or a spurious failure.
+* **canon XML canonical form (W1.1)** — canon's documented
+  comparison-and-digest canonical form (canon
+  `docs/_references/xml-canonical-form.adoc` §1) drops inter-element
+  indentation blank runs (libxml2 `XML_PARSE_NOBLANKS` / libleptris
+  `DROP_WS_TEXT`) and does not materialize DTD ATTLIST defaults by default.
+  `canon-comparison-start-end-tags` pins that output for the same input and
+  requires `spec/canon-c14n-w1.1`.
+
+The reference canon adapter declares `spec/canon-c14n-w1.1` and
+`selection/xpath-subset` (subset and Exclusive C14N with XPath selection)
+but not `profile/spec-bytes`: canon's reference run therefore reports the
+two W3C specification-bytes examples as skips and passes every other
+`xml-c14n` case, including Exclusive C14N (spec bytes: whitespace
+retained, DTD defaults applied) and subset canonicalization.
 
 ## Hazard vectors and limit-name mapping
 
