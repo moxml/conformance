@@ -84,7 +84,7 @@ jobs:
           ruby-version: "3.4"
           bundler-cache: false
       - name: Install the pinned reference canon gem
-        run: gem install canon -v 0.3.157 --no-document
+        run: gem install canon -v 0.3.159 --no-document
       - name: Build the kit artifacts
         run: python3 tools/build_kit.py
       - name: Standalone runner + non-canon lxml adapter
@@ -150,7 +150,7 @@ jobs:
       # run covers the TOML and TOML hazard vectors as well.
       - name: Install the pinned reference canon gem and teptris
         run: |
-          gem install canon -v 0.3.158 --no-document
+          gem install canon -v 0.3.159 --no-document
           gem install teptris -v 0.3.43.0 --no-document
       - name: Run the corpus through the canon adapter
         run: |

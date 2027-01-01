@@ -70,7 +70,7 @@ python3 -m pip install jsonschema          # validation dependency only
 python3 tools/conformance_runner.py validate --require-schema
 
 # 2. Run the whole corpus through an implementation adapter.
-gem install canon -v 0.3.158 --no-document
+gem install canon -v 0.3.159 --no-document
 python3 tools/conformance_runner.py run \
   --adapter "ruby tools/adapters/canon_ruby.rb" \
   --out conformance-report.json
@@ -282,7 +282,7 @@ Result:
 { "protocol": "moxml-conformance-adapter/1",
   "implementation": {
     "name": "canon",
-    "version": "0.3.158",
+    "version": "0.3.159",
     "language": "ruby",
     "digest": "sha256:<hex of the implementation artifact>",
     "homepage": "https://github.com/moxml/canon"
@@ -378,7 +378,7 @@ A run emits a report matching `schema/conformance-report.schema.json`:
   "corpus": { "tag": "v0.1.0", "version": "0.1.0",
               "digest": "sha256:…", "commit": "…" },
   "runner": { "name": "moxml-conformance-runner", "version": "0.1.0" },
-  "implementation": { "name": "canon", "version": "0.3.158",
+  "implementation": { "name": "canon", "version": "0.3.159",
                       "language": "ruby", "digest": "sha256:…", "adapter": "…" },
   "capabilities": ["format/json", "…"],
   "selection": { "families": [], "operations": [], "capabilities": [],

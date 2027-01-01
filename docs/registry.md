@@ -144,14 +144,24 @@ error. The scheduled `skew` workflow (`.github/workflows/skew.yml`) runs
 the GitHub check, the parity drift check and the released-state check
 daily.
 
-## Known skew at the 2027-01-01 review
+## Registry state at the 2027-01-01 sync
 
-`tools/check_skew.py --root <checkouts>` reports exactly three findings,
-all resolved by consumer pull requests:
+`registry/versions.json` records the current source version of every
+package and the actually published release read from rubygems.org,
+crates.io, npm and PyPI (`tools/update_registry_releases.py --check` is
+clean):
 
-* `canon-py` pins `canon-rs = "0.1.11"` in `Cargo.toml` and resolves
-  `0.1.11` in `Cargo.lock` while canon-rs is `0.1.13`;
-* `canon-ts` pins `CANON_RS_RELEASE=v0.1.12` while canon-rs is `0.1.13`.
+* published at the source version (`released_status: current`):
+  `canon-ruby` 0.3.159, `canon-rs` 0.1.13, `canon-py` 0.1.4,
+  `canon-ts` 0.1.0, `moxml-rs` 0.1.28, `moxml-py` 0.1.11,
+  `moxml-ts` 0.1.19 and `leptris-ts` 0.1.142;
+* source ahead of the published release (`released_status: behind`):
+  `leptris-rs` (source 1.10.39, published 1.10.38), `leptris-ruby`
+  (source 1.10.35.0, published 1.10.34.0) and `leptris-py`
+  (source 1.10.35.0, published 1.10.32.0);
+* `leptris-c` is `source-only`.
 
-Everything else (package source versions, canon/moxml gem and crate
-ranges, moxml-rs engine ranges) is current.
+The canon-py and canon-ts dependency pins resolve to canon-rs 0.1.13, and
+`tools/check_skew.py --github` reports zero findings. The scheduled skew
+workflow fails when a manifest or a published release drifts from the
+registry.
