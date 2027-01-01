@@ -54,6 +54,8 @@ tools/
   check_no_vendored_vectors.py   duplicate fixture-copy audit/enforcement (#2)
   vendored_vectors.json          rules for the duplicate fixture-copy guard
   export_legacy_views.py         reconstruct legacy conformance.json views from the corpus (#2)
+  export_fixture_views.py        render consumer fixture views (jcs, agent_payload, rdfc10, jsonld) from the corpus (#2)
+  fixture_views/                 static suite metadata, ordering and licence/provenance docs for the fixture views (#2)
   migrations/                    reproducible corpus migration converters (#2)
   update_registry_releases.py    refresh released state from package registries
   adapters/canon_ruby.rb         reference adapter over the Ruby canon gem
@@ -222,7 +224,9 @@ Capabilities are namespaced tokens `<namespace>/<name>`:
   `nquads`, `jsonld`, `jws`, `jwk`, `cose`, `c2pa`, `a2a`, `scitt`.
 * `spec/<spec>` — `rfc8785`, `oster-ts-1000`, `c14n-1.0`, `c14n-1.1`,
   `exc-c14n`, `c14n-subset`, `canon-c14n-w1.1`, `rdfc-1.0`, `rfc8949`,
-  `jsonld-1.1`, `jsonld-1.2`, `rfc7515`, `rfc7638`, `rfc9052`, `c2pa-2.2`,
+  `jsonld-1.1`, `jsonld-1.2`, `rdfc-1.0-sha384` (the upstream test075
+  SHA-384 suite files, skipped by SHA-256 RDFC-1.0 implementations),
+  `rfc7515`, `rfc7638`, `rfc9052`, `c2pa-2.2`,
   `a2a-1.0`, `scitt`, `data-integrity`, `toml-1.1`,
   `canon-json-formatter`, `canon-yaml-canonical`,
   `canon-html-canonical`, `canon-equivalence`, `rfc6902`, `rfc7396`,
@@ -392,7 +396,7 @@ A run emits a report matching `schema/conformance-report.schema.json`:
   "capabilities": ["format/json", "…"],
   "selection": { "families": [], "operations": [], "capabilities": [],
                  "hazards": "include", "timeout_seconds": 15.0 },
-  "summary": { "total": 947, "passed": 944, "failed": 0, "skipped": 3 },
+  "summary": { "total": 954, "passed": 944, "failed": 0, "skipped": 10 },
   "results": [
     { "id": "jcs/worked-example", "family": "jcs",
       "operation": "canonicalize", "status": "pass", "reason": null,
@@ -523,13 +527,18 @@ is migrated into dedicated families (moxml/conformance#2):
   canonical rows plus the `jcs/astral-keys` malformed-JSON refusal
   (`\u{...}` Ruby-style escape), and the two N-Quads lexical-escaping
   rows; the other 4 JCS refusal rows and `test074` poison clique are
-  already carried by the `jcs` and `hazard` families.
-* `jsonld12` — the 3 expected-pass cases of the vendored W3C JSON-LD 1.2
-  draft toRdf delta subset (`moxml/canon` `spec/fixtures/jsonld/draft12`,
-  upstream `specVersion: json-ld-1.1`); the 5 draft tests exercising new
-  JSON-LD 1.2 features (`container_null` 1, `graph_container_array` 4)
-  remain ledgered canon divergences (moxml/canon-rs#68) and are recorded
-  as horizon gaps rather than seeded.
+  already carried by the `jcs` and `hazard` families. The `rdfc10` family
+  also carries the upstream `test075` SHA-384 evaluation and identifiers-
+  map files so the W3C suite view is complete; they require
+  `spec/rdfc-1.0-sha384`, which SHA-256 RDFC-1.0 implementations do not
+  claim, so they are reported as capability skips.
+* `jsonld12` — all 8 tests of the vendored W3C JSON-LD 1.2 draft toRdf
+  delta subset (`moxml/canon` `spec/fixtures/jsonld/draft12`): the 3
+  expected-pass cases (upstream `specVersion: json-ld-1.1`) and the 5
+  tests exercising new JSON-LD 1.2 features (`container_null` 1,
+  `graph_container_array` 4), gated by `spec/jsonld-1.2` and recording
+  their `ledger_family` as canon divergences (moxml/canon-rs#68) and
+  horizon gaps.
 
 ## Hazard vectors and limit-name mapping
 

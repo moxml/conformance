@@ -109,9 +109,9 @@
     },
     {
       "id": "jsonld12",
-      "title": "W3C JSON-LD 1.2 draft toRdf delta subset (expected-pass cases)",
+      "title": "W3C JSON-LD 1.2 draft toRdf delta subset",
       "manifest": "manifests/jsonld12.json",
-      "case_count": 3,
+      "case_count": 8,
       "hazard_count": 0,
       "operations": [
         "canonicalize"
@@ -134,7 +134,7 @@
       "id": "rdfc10",
       "title": "W3C RDF Dataset Canonicalization 1.0 (RDFC-1.0)",
       "manifest": "manifests/rdfc10.json",
-      "case_count": 87,
+      "case_count": 89,
       "hazard_count": 0,
       "operations": [
         "canonicalize",

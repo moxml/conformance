@@ -2,11 +2,11 @@
   "schema": "moxml-conformance-manifest/1",
   "family": "jsonld12",
   "corpus_version": "0.1.0",
-  "title": "W3C JSON-LD 1.2 draft toRdf delta subset (expected-pass cases)",
-  "description": "The 3 expected-pass tests of the vendored W3C JSON-LD 1.2 draft toRdf delta subset (moxml/canon#529; upstream specVersion json-ld-1.1). The other 5 draft tests exercise new JSON-LD 1.2 features (container_null 1, graph_container_array 4) and are ledgered canon divergences, not seeded here (tracked in moxml/canon-rs#68 and the standards-horizon registry).",
+  "title": "W3C JSON-LD 1.2 draft toRdf delta subset",
+  "description": "All 8 tests of the vendored W3C JSON-LD 1.2 draft toRdf delta subset (moxml/canon#529): 3 expected-pass tests (upstream specVersion json-ld-1.1) and 5 tests exercising new JSON-LD 1.2 features (container_null 1, graph_container_array 4; upstream ledgered canon divergences, tracked in moxml/canon-rs#68 and the standards-horizon registry). The 5 new-feature tests require the spec/jsonld-1.2 capability so JSON-LD 1.1 implementations skip them; their ledger_family is recorded in the case notes for the canon draft12 fixture view.",
   "spec": {
     "standard": "W3C JSON-LD 1.2 draft toRdf delta subset",
-    "section": "toRdf evaluation (expected-pass cases; upstream specVersion json-ld-1.1)",
+    "section": "toRdf evaluation (expected-pass and gated new-feature cases)",
     "url": "https://w3c.github.io/json-ld-api/tests/"
   },
   "provenance": {
@@ -16,6 +16,216 @@
   },
   "license": "W3C-Software-and-Document-License",
   "cases": [
+    {
+      "id": "jsonld12/t0135",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "W3C JSON-LD 1.2 draft delta subset (toRdf)",
+        "section": "Term definition with @container: null (#t0135)",
+        "url": "https://w3c.github.io/json-ld-api/tests/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/jsonld12/t0135/0135-in.jsonld",
+          "sha256": "317cd60426e7c63986a39e3d3843653cea9b4b4f37c4fa8dba747b8197ba9bec",
+          "bytes": 149,
+          "media_type": "application/ld+json",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/jsonld12/t0135/expected.nq",
+          "sha256": "6e2ac166ada5654d34ba710e97caf7c559b7ca36d152b0f10e6b56ddfabdaba1",
+          "bytes": 114,
+          "media_type": "application/n-quads",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "jsonld",
+        "base": "https://w3c.github.io/json-ld-api/tests/toRdf/0135-in.jsonld"
+      },
+      "capabilities": [
+        "format/jsonld",
+        "operation/canonicalize",
+        "spec/jsonld-1.2"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "W3C JSON-LD 1.2 draft toRdf delta subset (moxml/canon#529); upstream w3c/json-ld-api PR #770 (branch anatoly/750-container-null)"
+      },
+      "license": "W3C-Software-and-Document-License",
+      "notes": "upstream ledger_family: container_null; upstream source: w3c/json-ld-api PR #770 (branch anatoly/750-container-null)"
+    },
+    {
+      "id": "jsonld12/t0200",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "W3C JSON-LD 1.2 draft delta subset (toRdf)",
+        "section": "Expand @graph @container with plain literals (#t0200)",
+        "url": "https://w3c.github.io/json-ld-api/tests/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/jsonld12/t0200/0200-in.jsonld",
+          "sha256": "3c6e5523006d5247491ebe8224ca42dd0ce035a5c5f81780f163fdc1cc688f60",
+          "bytes": 157,
+          "media_type": "application/ld+json",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/jsonld12/t0200/expected.nq",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "media_type": "application/n-quads",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "jsonld",
+        "base": "https://w3c.github.io/json-ld-api/tests/toRdf/0200-in.jsonld"
+      },
+      "capabilities": [
+        "format/jsonld",
+        "operation/canonicalize",
+        "spec/jsonld-1.2"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "W3C JSON-LD 1.2 draft toRdf delta subset (moxml/canon#529); upstream w3c/json-ld-api PR #585 (branch add-graph-container-array-tests)"
+      },
+      "license": "W3C-Software-and-Document-License",
+      "notes": "upstream ledger_family: graph_container_array; upstream source: w3c/json-ld-api PR #585 (branch add-graph-container-array-tests)"
+    },
+    {
+      "id": "jsonld12/t0201",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "W3C JSON-LD 1.2 draft delta subset (toRdf)",
+        "section": "Expand @type:@id @graph @container with IRIs (#t0201)",
+        "url": "https://w3c.github.io/json-ld-api/tests/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/jsonld12/t0201/0201-in.jsonld",
+          "sha256": "8c5963de1ecbf7128f4a5a9675b8a750b0703e1d02b9ab535d066b9c389d4692",
+          "bytes": 179,
+          "media_type": "application/ld+json",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/jsonld12/t0201/expected.nq",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "media_type": "application/n-quads",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "jsonld",
+        "base": "https://w3c.github.io/json-ld-api/tests/toRdf/0201-in.jsonld"
+      },
+      "capabilities": [
+        "format/jsonld",
+        "operation/canonicalize",
+        "spec/jsonld-1.2"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "W3C JSON-LD 1.2 draft toRdf delta subset (moxml/canon#529); upstream w3c/json-ld-api PR #585 (branch add-graph-container-array-tests)"
+      },
+      "license": "W3C-Software-and-Document-License",
+      "notes": "upstream ledger_family: graph_container_array; upstream source: w3c/json-ld-api PR #585 (branch add-graph-container-array-tests)"
+    },
+    {
+      "id": "jsonld12/t0202",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "W3C JSON-LD 1.2 draft delta subset (toRdf)",
+        "section": "Expand @graph @container with nullified @context with plain literals (#t0202)",
+        "url": "https://w3c.github.io/json-ld-api/tests/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/jsonld12/t0202/0202-in.jsonld",
+          "sha256": "822b02ba8979da6c67062058351d1b0728b756bd00a6cf4ea818ee1246b86493",
+          "bytes": 181,
+          "media_type": "application/ld+json",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/jsonld12/t0202/expected.nq",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "media_type": "application/n-quads",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "jsonld",
+        "base": "https://w3c.github.io/json-ld-api/tests/toRdf/0202-in.jsonld"
+      },
+      "capabilities": [
+        "format/jsonld",
+        "operation/canonicalize",
+        "spec/jsonld-1.2"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "W3C JSON-LD 1.2 draft toRdf delta subset (moxml/canon#529); upstream w3c/json-ld-api PR #585 (branch add-graph-container-array-tests)"
+      },
+      "license": "W3C-Software-and-Document-License",
+      "notes": "upstream ledger_family: graph_container_array; upstream source: w3c/json-ld-api PR #585 (branch add-graph-container-array-tests)"
+    },
+    {
+      "id": "jsonld12/t0203",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "W3C JSON-LD 1.2 draft delta subset (toRdf)",
+        "section": "Expand @type:@id @graph @container with nullified @context with IRIs (#t0203)",
+        "url": "https://w3c.github.io/json-ld-api/tests/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/jsonld12/t0203/0203-in.jsonld",
+          "sha256": "0f7cf72cd430b7de7b8bd2e11bff83077e2005adfc5cc8beaedbafe9e2ae0e84",
+          "bytes": 203,
+          "media_type": "application/ld+json",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/jsonld12/t0203/expected.nq",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "media_type": "application/n-quads",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "jsonld",
+        "base": "https://w3c.github.io/json-ld-api/tests/toRdf/0203-in.jsonld"
+      },
+      "capabilities": [
+        "format/jsonld",
+        "operation/canonicalize",
+        "spec/jsonld-1.2"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "W3C JSON-LD 1.2 draft toRdf delta subset (moxml/canon#529); upstream w3c/json-ld-api PR #585 (branch add-graph-container-array-tests)"
+      },
+      "license": "W3C-Software-and-Document-License",
+      "notes": "upstream ledger_family: graph_container_array; upstream source: w3c/json-ld-api PR #585 (branch add-graph-container-array-tests)"
+    },
     {
       "id": "jsonld12/tc039",
       "operation": "canonicalize",

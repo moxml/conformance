@@ -81,12 +81,12 @@
         ],
         "coverage": "partial",
         "gaps": [
-          "5 ledgered JSON-LD 1.2 draft toRdf delta tests (container_null 1, graph_container_array 4) do not yet pass in canon; the full JSON-LD 1.2 Recommendation surface is not covered"
+          "5 JSON-LD 1.2 draft toRdf delta tests (container_null 1, graph_container_array 4) are seeded in the jsonld12 family behind the spec/jsonld-1.2 capability but do not yet pass in canon; the full JSON-LD 1.2 Recommendation surface is not covered"
         ]
       },
       "owner": "moxml conformance maintainers",
       "last_reviewed": "2027-01-01",
-      "notes": "canon implements JSON-LD 1.1 only; the corpus jsonld12 family carries the 3 expected-pass cases of the W3C JSON-LD 1.2 draft delta subset, while 5 draft tests remain ledgered divergences tracked as canon-rs R5 (moxml/canon-rs#68)."
+      "notes": "canon implements JSON-LD 1.1 only; the corpus jsonld12 family carries all 8 tests of the W3C JSON-LD 1.2 draft toRdf delta subset: 3 expected-pass cases (spec/jsonld-1.1) and 5 new-feature cases gated by spec/jsonld-1.2, ledgered as canon divergences tracked as canon-rs R5 (moxml/canon-rs#68)."
     },
     {
       "id": "cbor-ld-1-0",
@@ -139,7 +139,7 @@
       },
       "owner": "moxml conformance maintainers",
       "last_reviewed": "2027-01-01",
-      "notes": "The rdfc10 family pins the W3C rdf-canon evaluation suite (SHA-256 vectors, issued identifiers maps) and the Recommendation §4.4.2 examples; the poison-clique negative test is a hazard vector (moxml/conformance#5)."
+      "notes": "The rdfc10 family pins the W3C rdf-canon evaluation suite (SHA-256 vectors, issued identifiers maps) and the Recommendation §4.4.2 examples; the poison-clique negative test is a hazard vector (moxml/conformance#5); the upstream test075 SHA-384 files are carried in the family gated by spec/rdfc-1.0-sha384 and skipped by SHA-256 implementations."
     },
     {
       "id": "rdf-1-2",

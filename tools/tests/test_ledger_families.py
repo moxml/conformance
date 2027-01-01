@@ -264,11 +264,15 @@ class LedgerFamiliesTest(unittest.TestCase):
     def test_jsonld12_draft_family(self):
         manifest = load_manifest("jsonld12")
         cases = manifest["cases"]
-        self.assertEqual(len(cases), 3)
+        self.assertEqual(len(cases), 8)
         self.assertEqual(
             [case["id"] for case in cases],
-            ["jsonld12/tc039", "jsonld12/tc040", "jsonld12/tpr44"],
+            ["jsonld12/t0135", "jsonld12/t0200", "jsonld12/t0201",
+             "jsonld12/t0202", "jsonld12/t0203", "jsonld12/tc039",
+             "jsonld12/tc040", "jsonld12/tpr44"],
         )
+        pass_ids = {"jsonld12/tc039", "jsonld12/tc040", "jsonld12/tpr44"}
+        ledgered = {}
         for case in cases:
             self.assertEqual(case["operation"], "canonicalize")
             self.assertEqual(case["options"]["format"], "jsonld")
@@ -278,11 +282,30 @@ class LedgerFamiliesTest(unittest.TestCase):
                 ),
                 case["id"],
             )
-            self.assertIn("spec/jsonld-1.1", case["capabilities"])
             self.assertEqual(case["license"], "W3C-Software-and-Document-License")
-        self.assertIn("5 draft tests", manifest["description"])
+            if case["id"] in pass_ids:
+                self.assertIn("spec/jsonld-1.1", case["capabilities"])
+                self.assertNotIn("spec/jsonld-1.2", case["capabilities"])
+            else:
+                self.assertIn("spec/jsonld-1.2", case["capabilities"])
+                self.assertNotIn("spec/jsonld-1.1", case["capabilities"])
+                marker = "upstream ledger_family: "
+                self.assertIn(marker, case["notes"])
+                ledgered[case["id"]] = case["notes"].split(marker, 1)[1].split("; ", 1)[0]
+        self.assertEqual(
+            ledgered,
+            {
+                "jsonld12/t0135": "container_null",
+                "jsonld12/t0200": "graph_container_array",
+                "jsonld12/t0201": "graph_container_array",
+                "jsonld12/t0202": "graph_container_array",
+                "jsonld12/t0203": "graph_container_array",
+            },
+        )
+        self.assertIn("All 8 tests", manifest["description"])
         self.assertIn("container_null", manifest["description"])
         self.assertIn("graph_container_array", manifest["description"])
+        self.assertIn("spec/jsonld-1.2", manifest["description"])
 
 
 if __name__ == "__main__":

@@ -22,11 +22,12 @@ work, moxml/conformance#3).
 
 | Fixture | Files | Size | Classification | Status / corpus family |
 | --- | --- | --- | --- | --- |
-| `jcs_vectors/vectors.json` (+ PROVENANCE.txt) | 2 | 41 KiB | corpus (shared, byte-identical with canon-rs) | **migrated** → `jcs` (80 source vectors + digest seed = 81 cases) by `tools/migrations/migrate_jcs_vectors.py`; vendored copy removal tracked below |
-| `agent_payload/vectors.json` (+ PROVENANCE.md) | 2 | 44 KiB | corpus (shared, byte-identical with canon-rs) | **migrated** → `signing-preimages` (83 cases) by `tools/migrations/migrate_agent_payload_vectors.py`; vendored copy removal tracked below |
-| `rdfc10/` (W3C rdf-canon suite) | 153 | 55 KiB | corpus (shared; `manifest.csv` differs slightly from canon-rs copy) | **migrated** → `rdfc10` (63 SHA-256 eval + 20 identifiers-map + §4.4.2 example + digest seed = 85 cases) by `tools/migrations/migrate_rdfc10_vectors.py`; test074 is `hazard/rdfc-poison-clique`; test075 (SHA-384) documented gap |
-| `jsonld/` (W3C json-ld-api toRdf subset) | 149 | 63 KiB | corpus (shared, byte-identical with canon-rs) | **migrated** → `jsonld11` (78 cases: 64 positive, 14 negative, 4 context documents) by `tools/migrations/migrate_jsonld_vectors.py`; vendored copy removal tracked below |
-| `jsonld/draft12/` (W3C JSON-LD 1.2 draft toRdf delta subset) | 17 | 14 KiB | corpus (canon-only; added in moxml/canon#529) | **migrated** → `jsonld12` (3 expected-pass cases, upstream `specVersion: json-ld-1.1`) by `tools/migrations/migrate_jsonld12_draft.py`; the 5 ledgered divergences (`container_null` 1, `graph_container_array` 4) stay recorded as canon-rs R5 / horizon gaps |
+| `jcs_vectors/vectors.json` (+ PROVENANCE.txt) | 2 | 41 KiB | corpus (shared, byte-identical with canon-rs) | **migrated** → `jcs` (80 source vectors + digest seed + 11 ledger rows = 91 cases) by `tools/migrations/migrate_jcs_vectors.py`; `vectors.json` derived from the corpus by `tools/export_fixture_views.py`; vendored copy removal tracked below |
+| `agent_payload/vectors.json` (+ PROVENANCE.md) | 2 | 44 KiB | corpus (shared, byte-identical with canon-rs) | **migrated** → `signing-preimages` (83 cases) by `tools/migrations/migrate_agent_payload_vectors.py`; `vectors.json` derived from the corpus by `tools/export_fixture_views.py`; vendored copy removal tracked below |
+| `agent_payload/a2a/signed_receipts_vectors.json`, `agent_payload/durga/delegation_vectors.json` | 2 | — | corpus vectors (canon-only; added in moxml/canon#524) | **planned** — upstream Council of AI signed-receipts and Durga PQ-delegation vectors, not yet migrated (canon-only, no duplicate copy; guard rule currently covers `vectors.json` only) |
+| `rdfc10/` (W3C rdf-canon suite) | 153 | 55 KiB | corpus (shared; `manifest.csv` differs slightly from canon-rs copy) | **migrated** → `rdfc10` (89 cases: 63 SHA-256 eval + 20 identifiers-map + test075 SHA-384 eval/map gated by `spec/rdfc-1.0-sha384` + §4.4.2 example + digest seed + 2 ledger escaping rows) by `tools/migrations/migrate_rdfc10_vectors.py`; test074 is `hazard/rdfc-poison-clique`; the whole directory is derived by `tools/export_fixture_views.py` |
+| `jsonld/` (W3C json-ld-api toRdf subset) | 149 | 63 KiB | corpus (shared, byte-identical with canon-rs) | **migrated** → `jsonld11` (78 cases: 64 positive, 14 negative, 4 context documents) by `tools/migrations/migrate_jsonld_vectors.py`; derived by `tools/export_fixture_views.py` (expected `-out.nq` files are the corpus RDFC-1.0 canonical forms; tests canonicalize before comparing) |
+| `jsonld/draft12/` (W3C JSON-LD 1.2 draft toRdf delta subset) | 17 | 14 KiB | corpus (canon-only; added in moxml/canon#529) | **migrated** → `jsonld12` (8 cases: 3 expected-pass `specVersion: json-ld-1.1`; 5 new-feature cases `container_null` 1, `graph_container_array` 4 gated by `spec/jsonld-1.2` and recording their `ledger_family` as canon-rs R5 / horizon divergences) by `tools/migrations/migrate_jsonld12_draft.py`; derived by `tools/export_fixture_views.py` |
 | `c14n/` (W3C C14N 1.0 examples 3.1, 3.3) | 4 | 1 KiB | corpus (W3C examples) | **migrated** → `xml-c14n` (`w3c-example-3-1-pis-comments`, `w3c-example-3-3-start-end-tags`; 3.3 corrected to the W3C specification bytes); the 3.3 canon comparison-form output is pinned by `canon-comparison-start-end-tags` |
 | `toml/toml-test/` (toml-test corpus) | 41 | 7 KiB | external suite (shared with canon-rs) | **external** — upstream `toml-test`; canon's `toml` family carries the 12 cross-runtime TOML canonical rows instead |
 | `corpora/xml-conformance/` (libxml2 instance corpus) | 971 total across `corpora/` | 795 KiB | external suite | **external** — upstream XML Conformance; gate remains in canon |
@@ -58,10 +59,10 @@ work, moxml/conformance#3).
 
 | Fixture | Files | Size | Classification | Status / corpus family |
 | --- | --- | --- | --- | --- |
-| `jcs_vectors/vectors.json` (+ PROVENANCE.txt) | 2 | 41 KiB | corpus (byte-identical with canon) | **migrated** → `jcs`; vendored copy removal pending |
-| `agent_payload/vectors.json` (+ PROVENANCE.md) | 2 | 44 KiB | corpus (byte-identical with canon) | **migrated** → `signing-preimages`; vendored copy removal pending |
-| `rdfc10/` | 153 | 55 KiB | corpus (W3C suite) | **migrated** → `rdfc10`; vendored copy removal pending |
-| `jsonld/` | 149 | 63 KiB | corpus (W3C suite subset) | **migrated** → `jsonld11`; vendored copy removal pending |
+| `jcs_vectors/vectors.json` (+ PROVENANCE.txt) | 2 | 41 KiB | corpus (byte-identical with canon) | **migrated** → `jcs`; derived by `tools/export_fixture_views.py`; vendored copy removal pending |
+| `agent_payload/vectors.json` (+ PROVENANCE.md) | 2 | 44 KiB | corpus (byte-identical with canon) | **migrated** → `signing-preimages`; derived by `tools/export_fixture_views.py`; vendored copy removal pending |
+| `rdfc10/` | 153 | 55 KiB | corpus (W3C suite) | **migrated** → `rdfc10`; derived by `tools/export_fixture_views.py`; vendored copy removal pending |
+| `jsonld/` | 149 | 63 KiB | corpus (W3C suite subset) | **migrated** → `jsonld11` (+ `jsonld12` draft view); derived by `tools/export_fixture_views.py`; vendored copy removal pending |
 | `c14n/` (example 3.3) | 2 | 1 KiB | corpus (W3C example) | **migrated** → `xml-c14n`; vendored copy removal pending |
 | `toml/toml-test/` | 41 | 7 KiB | external suite | **external** (upstream toml-test) |
 | `conformance.json` | 1 | 249 KiB | corpus (cross-runtime identity ledger) | **migrated** by `tools/migrations/migrate_conformance_ledger.py` — `cbor_canonical` → `cbor`, `toml_canonical` → `toml`, `jcs` ledger rows → `jcs` (10 new: 9 canonical + `astral-keys` malformed-JSON refusal; the other 4 refusal rows are carried by `jcs`/`hazard`), `rdfc_canonical` N-Quads escaping rows → `rdfc10` (2 new; `test074` is `hazard/rdfc-poison-clique`), `xml_c14n`/`xml_excl_c14n`/`xml_c14n_subset` → `xml-c14n` (167 new; 11 rows already carried by seeds), `digests`/`digest_stability`/`streaming_digests` → `digests` (74; `digests/xml-attribute-order` is `xml-c14n/digest-attribute-order`), `json_formatter` → `json-formatter` (13), `yaml_canon` → `yaml-canon` (18), `xml/yaml/json_equivalence` → `equivalence` (52), `json_diffs`/`yaml_diffs` → `diffs` (12), `semantic_diff` → `semantic-diff` (40), `patch` → `patch` (89: `patch_generate` 33, `patch_apply` 37, `merge_apply` 12, `merge_generate` 7) |
@@ -74,8 +75,8 @@ work, moxml/conformance#3).
 
 | Fixture | Size | Classification | Status |
 | --- | --- | --- | --- |
-| `conformance.json` | 245 KiB | corpus (vendored snapshot of canon-rs `conformance.json`) | **planned** — drifted from canon-rs (snapshot synced to the canon-rs 0.1.13 fixture in the parity PR; the deduplicated copy goes once the consumer adoption PR lands); all sections are in the corpus; local copy removal pending the adoption PR |
-| `html_conformance.json` | 53 KiB | corpus (vendored snapshot) | **planned** — matches canon-rs; `html_canon` and `html_equivalence` are in the corpus (`html-canonical`, `equivalence`), copy removal pending |
+| `conformance.json` | 245 KiB | corpus (ledger views) | **removed** — derived from the pinned corpus by `scripts/fetch-conformance.sh` (`tools/export_legacy_views.py`) |
+| `html_conformance.json` | 53 KiB | corpus (ledger views) | **removed** — derived from the pinned corpus by `scripts/fetch-conformance.sh` |
 | `parity_matrix.json` | 29 KiB | generated artifact | **removed** by the canon-py parity PR (`moxml/conformance#3`) |
 
 The Python test modules (`test_canon.py`, `test_cbor.py`, `test_identity.py`,
@@ -87,7 +88,7 @@ implementation tests and stay.
 | Fixture | Classification | Status |
 | --- | --- | --- |
 | `parity-matrix.json` | generated artifact | **removed** by the canon-ts parity PR (`moxml/conformance#3`); fetched by `scripts/fetch-wasm.sh` |
-| `test/data/conformance.json`, `html_conformance.json` | corpus (fetched from canon-rs at `CANON_RS_CORPUS_REF`, not committed) | **planned** — repoint the fetch to the pinned corpus tag |
+| `test/data/conformance.json`, `html_conformance.json` | corpus (not committed) | **removed** — derived from the pinned corpus by `scripts/fetch-wasm.sh` (`tools/export_legacy_views.py`) |
 
 `canon.test.ts`, `identity.test.mjs` and `parity.test.mjs` are
 implementation tests and stay.
@@ -125,6 +126,24 @@ output is deep-equal to the original canon-rs ledger files, so consumer
 test suites run unchanged against untracked fetched views). The exporter
 can also reconstruct the W3C C14N example fixtures (`--c14n-dir`).
 
+The fixture views for the four vendored suites are rendered by
+`tools/export_fixture_views.py --corpus CORPUS`:
+
+* `--jcs-file PATH` — `jcs_vectors/vectors.json` (byte-identical to the
+  shared canon/canon-rs source, reconstructed from the `jcs` family);
+* `--agent-payload-file PATH` — `agent_payload/vectors.json`
+  (byte-identical, reconstructed from `signing-preimages`);
+* `--rdfc10-dir DIR` — the 153-file W3C RDFC-1.0 suite directory
+  (`test074` input from `hazard/rdfc-poison-clique`; `test075` from the
+  gated `rdfc10/test075*` cases; suite manifest, licence and provenance
+  from `tools/fixture_views/rdfc10/`);
+* `--jsonld-dir DIR` — the 166-file W3C JSON-LD directory (`toRdf`
+  inputs/contexts, RDFC-1.0 canonical expected outputs, `draft12` files
+  and manifests; licence and provenance from `tools/fixture_views/jsonld/`).
+  The 43 `-out.nq` files whose upstream bytes were not canonical N-Quads
+  are emitted in canonical form; consumer tests canonicalize the expected
+  file before comparing, so behaviour is unchanged.
+
 Adopted (tracked copies removed; derived from the pinned corpus by each
 consumer's fetch script; guard rules `wired: true`):
 
@@ -137,7 +156,8 @@ consumer's fetch script; guard rules `wired: true`):
   and `test/parity-matrix.json` fetched/derived by `scripts/fetch-wasm.sh`
 * generated parity-matrix copies removed earlier in canon-rs, canon-py and canon-ts.
 
-Remaining pending vendored copies (8 rules, adoption still open):
+Remaining pending vendored copies (8 rules, adoption still open; fixture
+views are ready from `tools/export_fixture_views.py`):
 `jcs_vectors/vectors.json` and `agent_payload/vectors.json`, the `rdfc10`
 and `jsonld` suites in both `moxml/canon` and `moxml/canon-rs`. The
 upstream `toml-test` external suite stays in both repositories and is not
@@ -147,16 +167,16 @@ a corpus vector (removed from the guard rule list).
 
 1. Finish consumer adoption for the remaining 8 vendored suites
    (`jcs_vectors`, `agent_payload`, `rdfc10`, `jsonld` in canon and
-   canon-rs): corpus-derived fixture views plus deletion and `wired: true`
-   flag flips (the ledger views, C14N fixtures and parity matrices are
-   adopted).
+   canon-rs): the corpus-side fixture views are implemented in
+   `tools/export_fixture_views.py`; consumer PRs wire the fetch scripts,
+   delete the tracked copies and flip the `wired: true` flags.
 2. Emit a `moxml-conformance-report/1` artifact per consumer and gate
    releases on a pinned corpus run: needs runtime conformance adapters
-   (Ruby, Rust, Python, TypeScript); the corpus ships only the Ruby
-   reference adapter and the non-canon lxml/preproduced kit adapters.
-3. Add the per-consumer pin-bump CI lane described in
-   `docs/pin-bump.md` (the pins themselves were refreshed to the synced
-   conformance ref in each consumer PR).
+   (Rust, Python, TypeScript; Ruby canon has the report workflow); the
+   corpus ships only the Ruby reference adapter and the non-canon
+   lxml/preproduced kit adapters.
+3. Migrate canon-only `agent_payload/a2a/signed_receipts_vectors.json`
+   and `agent_payload/durga/delegation_vectors.json` (moxml/canon#524).
 
 All `conformance.json` and `html_conformance.json` sections are in the
-corpus: the ledger migration is complete (17 families, 947 cases).
+corpus: the ledger migration is complete (17 families, 954 cases).

@@ -12,7 +12,7 @@ Single source: `registry/standards-horizon.json` (moxml/conformance#4). Coverage
 - Next review due: 2027-04-01
 - Owner: moxml conformance maintainers
 - Process: `docs/standards-horizon-review.md`
-- Corpus: version 0.1.0, digest `sha256:f3a1dbb5c13f1cb419d6fc6b17554cd36a6c1a3fcaf7fea17f920615bb5add1b`
+- Corpus: version 0.1.0, digest `sha256:5d802a81a0cf26956d6036c81c46abfafc75cc6b635346721df3f32b20556a11`
 
 ## Coverage summary
 
@@ -31,10 +31,10 @@ Coverage is defined by the registry generator: *covered* = the listed corpus fam
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [`rfc-8785-jcs`](https://www.rfc-editor.org/rfc/rfc8785) | canonicalization | RFC 8785 | RFC 8785 (June 2020) | superseded | 2020-06 | — | `jcs` | 91 | covered |
 | [`ostera-ts-1000`](https://pub.ostera.org/jcs/v1.0/) | canonicalization | OSTERA TS 1000 | 1.0 | published | 2026-12-30 | — | `jcs` | 91 | covered |
-| [`w3c-json-ld-1-2`](https://www.w3.org/groups/wg/json-ld/) | linked-data | W3C JSON-LD 1.2 | 1.2 (draft) | draft | — | 2027-Q4 | `jsonld11`, `jsonld12` | 81 | partial |
+| [`w3c-json-ld-1-2`](https://www.w3.org/groups/wg/json-ld/) | linked-data | W3C JSON-LD 1.2 | 1.2 (draft) | draft | — | 2027-Q4 | `jsonld11`, `jsonld12` | 86 | partial |
 | [`cbor-ld-1-0`](https://w3c.github.io/cbor-ld/) | linked-data | W3C CBOR-LD 1.0 | 1.0 (draft) | draft | — | 2027-Q1 | — | 0 | none |
-| [`rdfc-1-0`](https://www.w3.org/TR/rdf-canon/) | rdf | W3C RDF Dataset Canonicalization 1.0 (RDFC-1.0) | 1.0 | recommendation | 2024-05-21 | — | `rdfc10` | 87 | covered |
-| [`rdf-1-2`](https://www.w3.org/TR/rdf12-concepts/) | rdf | W3C RDF 1.2 / RDF-star | 1.2 (Candidate Recommendation Draft) | candidate-recommendation | 2026-11-16 | 2027 | `rdfc10` | 87 | partial |
+| [`rdfc-1-0`](https://www.w3.org/TR/rdf-canon/) | rdf | W3C RDF Dataset Canonicalization 1.0 (RDFC-1.0) | 1.0 | recommendation | 2024-05-21 | — | `rdfc10` | 89 | covered |
+| [`rdf-1-2`](https://www.w3.org/TR/rdf12-concepts/) | rdf | W3C RDF 1.2 / RDF-star | 1.2 (Candidate Recommendation Draft) | candidate-recommendation | 2026-11-16 | 2027 | `rdfc10` | 89 | partial |
 | [`c2pa-2-2`](https://c2pa.org/specifications/specifications/2.2/index.html) | provenance | C2PA 2.2 | 2.2 | published | — | — | `signing-preimages` | 83 | partial |
 | [`scitt-rfc-9942-9943`](https://www.rfc-editor.org/rfc/rfc9942) | provenance | IETF SCITT (RFC 9942 COSE Receipts; RFC 9943 Architecture) | RFC 9942 / RFC 9943 | published | 2026-06-30 | — | `signing-preimages` | 83 | partial |
 | [`w3c-data-integrity-eddsa-jcs-2022`](https://www.w3.org/TR/vc-data-integrity/) | signing | W3C Verifiable Credential Data Integrity 1.0 / eddsa-jcs-2022 | 1.0 | recommendation | 2025-05-15 | — | `signing-preimages` | 83 | partial |
@@ -65,7 +65,7 @@ All enforcement, applicability and target dates in the registry, sorted by date.
 
 ### `w3c-json-ld-1-2` — W3C JSON-LD 1.2 (partial)
 
-- 5 ledgered JSON-LD 1.2 draft toRdf delta tests (container_null 1, graph_container_array 4) do not yet pass in canon; the full JSON-LD 1.2 Recommendation surface is not covered
+- 5 JSON-LD 1.2 draft toRdf delta tests (container_null 1, graph_container_array 4) are seeded in the jsonld12 family behind the spec/jsonld-1.2 capability but do not yet pass in canon; the full JSON-LD 1.2 Recommendation surface is not covered
 
 ### `cbor-ld-1-0` — W3C CBOR-LD 1.0 (none)
 
