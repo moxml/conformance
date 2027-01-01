@@ -6,9 +6,10 @@ Source: moxml/canon spec/fixtures/jsonld/draft12 (the delta subset vendored
 in moxml/canon#529). The subset has 8 draft tests: 3 expected-pass tests
 (upstream option ``specVersion: json-ld-1.1``) and 5 tests exercising new
 JSON-LD 1.2 features that canon currently ledger-marks as known divergences
-(``container_null`` 1, ``graph_container_array`` 4). Only the expected-pass
-tests are migrated; the ledgered divergences are tracked gaps recorded in
-the manifest description and the standards-horizon registry.
+(``container_null`` 1, ``graph_container_array`` 4). All 8 tests are
+migrated; the 5 new-feature tests require the ``spec/jsonld-1.2``
+capability (so JSON-LD 1.1 implementations skip them) and record their
+``ledger_family`` in the case notes for the canon fixture view.
 
 Usage:
     python3 tools/migrations/migrate_jsonld12_draft.py \
@@ -71,11 +72,11 @@ def main(argv: list[str] | None = None) -> int:
         shutil.rmtree(target)
 
     cases = []
-    skipped = []
+    ledgered = []
     for entry in manifest_in["tests"]:
-        if entry.get("ledger_family"):
-            skipped.append((entry["id"], entry["ledger_family"]))
-            continue
+        ledger_family = entry.get("ledger_family")
+        if ledger_family:
+            ledgered.append((entry["id"], ledger_family))
         case_slug = slug(entry["id"])
         input_rel = entry["input"]
         input_name = Path(input_rel).name
@@ -84,9 +85,15 @@ def main(argv: list[str] | None = None) -> int:
         option = entry.get("option") or {}
         base = option.get("base") or f"{base_iri}{input_rel}"
         notes = []
+        if ledger_family:
+            notes.append(f"upstream ledger_family: {ledger_family}")
         if option.get("specVersion"):
             notes.append(f"upstream option specVersion: {option['specVersion']}")
         notes.append(f"upstream source: {entry['source']}")
+        capabilities = [
+            "format/jsonld", "operation/canonicalize",
+            "spec/jsonld-1.2" if ledger_family else "spec/jsonld-1.1",
+        ]
         cases.append({
             "id": f"{FAMILY}/{case_slug}",
             "operation": "canonicalize",
@@ -104,9 +111,7 @@ def main(argv: list[str] | None = None) -> int:
                                  expected_bytes, "application/n-quads"),
             },
             "options": {"format": "jsonld", "base": base},
-            "capabilities": sorted([
-                "format/jsonld", "operation/canonicalize", "spec/jsonld-1.1",
-            ]),
+            "capabilities": sorted(capabilities),
             "hazard": False,
             "provenance": {
                 "source": f"{SOURCE_SUITE}; upstream {entry['source']}",
@@ -122,18 +127,21 @@ def main(argv: list[str] | None = None) -> int:
         "schema": "moxml-conformance-manifest/1",
         "family": FAMILY,
         "corpus_version": corpus["version"],
-        "title": "W3C JSON-LD 1.2 draft toRdf delta subset (expected-pass cases)",
+        "title": "W3C JSON-LD 1.2 draft toRdf delta subset",
         "description": (
-            "The 3 expected-pass tests of the vendored W3C JSON-LD 1.2 draft "
-            "toRdf delta subset (moxml/canon#529; upstream specVersion "
-            "json-ld-1.1). The other 5 draft tests exercise new JSON-LD 1.2 "
-            "features (container_null 1, graph_container_array 4) and are "
-            "ledgered canon divergences, not seeded here (tracked in "
-            "moxml/canon-rs#68 and the standards-horizon registry)."
+            "All 8 tests of the vendored W3C JSON-LD 1.2 draft toRdf delta "
+            "subset (moxml/canon#529): 3 expected-pass tests (upstream "
+            "specVersion json-ld-1.1) and 5 tests exercising new JSON-LD 1.2 "
+            "features (container_null 1, graph_container_array 4; upstream "
+            "ledgered canon divergences, tracked in moxml/canon-rs#68 and "
+            "the standards-horizon registry). The 5 new-feature tests require "
+            "the spec/jsonld-1.2 capability so JSON-LD 1.1 implementations "
+            "skip them; their ledger_family is recorded in the case notes for "
+            "the canon draft12 fixture view."
         ),
         "spec": {
             "standard": "W3C JSON-LD 1.2 draft toRdf delta subset",
-            "section": "toRdf evaluation (expected-pass cases; upstream specVersion json-ld-1.1)",
+            "section": "toRdf evaluation (expected-pass and gated new-feature cases)",
             "url": "https://w3c.github.io/json-ld-api/tests/",
         },
         "provenance": {
@@ -162,7 +170,10 @@ def main(argv: list[str] | None = None) -> int:
     corpus_path.write_text(
         json.dumps(corpus, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
-    print(f"created {FAMILY} family: {len(cases)} cases; skipped ledgered divergences: {skipped}")
+    print(
+        f"created {FAMILY} family: {len(cases)} cases; "
+        f"gated new-feature cases: {ledgered}"
+    )
     return 0
 
 

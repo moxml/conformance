@@ -4,9 +4,10 @@
 
 Source: moxml/canon-rs tests/fixtures/rdfc10 (W3C rdf-canon commit
 5ffaaa13c0e19a2a2f9e60d0ecd9efaf3edab633): 63 SHA-256 evaluation vectors,
-20 issued-identifiers-map vectors, and the test074 poison-clique negative
-(already present as hazard/rdfc-poison-clique). test075 is SHA-384 and is
-not part of RDFC-1.0's SHA-256 contract (documented gap).
+20 issued-identifiers-map vectors, the test074 poison-clique negative
+(already present as hazard/rdfc-poison-clique), and the test075 SHA-384
+suite files (kept so the suite view is complete; gated by the
+spec/rdfc-1.0-sha384 capability because RDFC-1.0 specifies SHA-256).
 
 Existing seed cases (test003, test020, test057, test076,
 spec-example-unique-hashes, digest-test003) keep their ids.
@@ -36,7 +37,8 @@ PROVENANCE = {
 }
 LICENSE = "W3C-Test-Suite-License OR W3C-3-Clause-BSD"
 CAPS = ["format/nquads", "spec/rdfc-1.0", "operation/canonicalize"]
-SKIP = {"test074", "test075"}
+SKIP = {"test074"}
+SHA384_CAP = "spec/rdfc-1.0-sha384"
 
 
 def sha(data: bytes) -> str:
@@ -61,9 +63,15 @@ def main(argv: list[str] | None = None) -> int:
     src = Path(args.source).resolve()
     manifest_path = root / "manifests" / f"{FAMILY}.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    preserved_names = {
+        "spec-example-unique-hashes",
+        "digest-test003",
+        "canonical-nquads-literal-escaping",
+        "canonical-nquads-iri-escaping",
+    }
     preserved = [
         c for c in manifest["cases"]
-        if c["id"].split("/", 1)[1] in ("spec-example-unique-hashes", "digest-test003")
+        if c["id"].split("/", 1)[1] in preserved_names
     ]
 
     test_ids = sorted(
@@ -81,6 +89,15 @@ def main(argv: list[str] | None = None) -> int:
         target = root / "vectors" / FAMILY / test
         if target.is_dir():
             shutil.rmtree(target)
+        caps = list(CAPS)
+        if test == "test075":
+            caps.append(SHA384_CAP)
+            notes = (
+                "W3C RDFC-1.0 evaluation test test075 (SHA-384 variant, upstream "
+                "manifest hashAlgorithm=SHA384; out of the SHA-256 RDFC-1.0 contract)"
+            )
+        else:
+            notes = f"W3C RDFC-1.0 evaluation test {test} (-in.nq -> -rdfc10.nq)"
         generated.append({
             "id": f"{FAMILY}/{test}",
             "operation": "canonicalize",
@@ -89,17 +106,26 @@ def main(argv: list[str] | None = None) -> int:
             "expected": {"output": vector(root, test, "expected.nq",
                                           out_file.read_bytes(), "application/n-quads")},
             "options": {"format": "nquads"},
-            "capabilities": sorted(CAPS),
+            "capabilities": sorted(caps),
             "hazard": False,
             "provenance": dict(PROVENANCE),
             "license": LICENSE,
-            "notes": f"W3C RDFC-1.0 evaluation test {test} (-in.nq -> -rdfc10.nq)",
+            "notes": notes,
         })
         if map_file.is_file():
             map_case = f"{test}-identifiers-map"
             target = root / "vectors" / FAMILY / map_case
             if target.is_dir():
                 shutil.rmtree(target)
+            map_caps = list(CAPS)
+            if test == "test075":
+                map_caps.append(SHA384_CAP)
+                map_notes = (
+                    "W3C RDFC-1.0 issued-identifiers-map test test075 "
+                    "(SHA-384 variant; out of the SHA-256 contract)"
+                )
+            else:
+                map_notes = f"W3C RDFC-1.0 issued-identifiers-map test {test}"
             generated.append({
                 "id": f"{FAMILY}/{map_case}",
                 "operation": "canonicalize",
@@ -111,12 +137,12 @@ def main(argv: list[str] | None = None) -> int:
                 "expected": {"output": vector(root, map_case, "expected-map.json",
                                               map_file.read_bytes(), "application/json")},
                 "options": {"format": "nquads", "output": "identifiers-map"},
-                "capabilities": sorted(CAPS),
+                "capabilities": sorted(map_caps),
                 "hazard": False,
                 "compare": "json",
                 "provenance": dict(PROVENANCE),
                 "license": LICENSE,
-                "notes": f"W3C RDFC-1.0 issued-identifiers-map test {test}",
+                "notes": map_notes,
             })
 
     cases = sorted(generated + preserved, key=lambda c: c["id"])
@@ -126,8 +152,12 @@ def main(argv: list[str] | None = None) -> int:
         "migrated from the shared canon/canon-rs rdfc10 suite "
         "(moxml/conformance#2): 63 SHA-256 evaluation cases, 20 issued-"
         "identifiers-map cases, the Recommendation §4.4.2 example and the "
-        "digest seed. test074 (poison clique) is hazard/rdfc-poison-clique; "
-        "test075 (SHA-384) is out of the SHA-256 contract."
+        "digest seed. test074 (poison clique) is hazard/rdfc-poison-clique. "
+        "The test075 evaluation and issued-identifiers-map files (SHA-384 "
+        "variant in the upstream suite manifest) are carried so the suite "
+        "view is complete and are gated by the spec/rdfc-1.0-sha384 "
+        "capability; RDFC-1.0 specifies SHA-256, so SHA-256 implementations "
+        "skip them."
     )
     manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
                              encoding="utf-8")

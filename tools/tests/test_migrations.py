@@ -108,18 +108,27 @@ class MigrationInvariantsTest(unittest.TestCase):
     def test_rdfc10_family_covers_w3c_suite(self):
         manifest = load_manifest("rdfc10")
         cases = manifest["cases"]
-        self.assertEqual(len(cases), 87)
+        self.assertEqual(len(cases), 89)
         maps = [c for c in cases if (c.get("options") or {}).get("output") == "identifiers-map"]
-        self.assertEqual(len(maps), 20)
+        self.assertEqual(len(maps), 21)
         self.assertTrue(all(c["compare"] == "json" for c in maps))
         eval_cases = [c for c in cases if c["id"] not in {
             "rdfc10/spec-example-unique-hashes", "rdfc10/digest-test003"} and not (c.get("options") or {}).get("output")]
-        self.assertEqual(len(eval_cases), 65)  # 63 W3C SHA-256 + 2 ledger N-Quads escaping rows
+        self.assertEqual(len(eval_cases), 66)  # 63 W3C SHA-256 + test075 + 2 ledger N-Quads escaping rows
         ids = {c["id"] for c in cases}
         self.assertNotIn("rdfc10/test074", ids)  # hazard/rdfc-poison-clique
-        self.assertNotIn("rdfc10/test075", ids)  # SHA-384, out of contract
+        self.assertIn("rdfc10/test075", ids)
+        self.assertIn("rdfc10/test075-identifiers-map", ids)
+        gated = {
+            c["id"] for c in cases
+            if "spec/rdfc-1.0-sha384" in c["capabilities"]
+        }
+        self.assertEqual(
+            gated, {"rdfc10/test075", "rdfc10/test075-identifiers-map"}
+        )
         self.assertIn("rdfc10/canonical-nquads-literal-escaping", ids)
         self.assertIn("rdfc10/canonical-nquads-iri-escaping", ids)
+        self.assertIn("spec/rdfc-1.0-sha384", manifest["description"])
 
     def test_jsonld11_family_covers_w3c_subset(self):
         manifest = load_manifest("jsonld11")

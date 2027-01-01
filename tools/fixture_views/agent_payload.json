@@ -1,0 +1,182 @@
+{
+  "schema": "canon-agent-payload-vectors/1",
+  "description": "Conformance vectors for agent-payload canonicalization (moxml/canon#480): RFC 8785 JCS, RFC 7638 JWK thumbprints, synthetic A2A/VERNOT/x402/SCITT payloads, JWS signing inputs and deterministic CBOR claims. Every expected value is computed by the shipped implementations and cross-verified between Ruby and canon-rs; see PROVENANCE.md.",
+  "provenance": "PROVENANCE.md",
+  "sections": [
+    {
+      "name": "jcs_vectors",
+      "order": [
+        "rfc8785-3.2.2-3.2.4-worked-example",
+        "rfc8785-3.2.3-sorting-example",
+        "rfc8785-3.2.2.2-string-escaping",
+        "utf16-order-supplementary-vs-bmp",
+        "valid-surrogate-pair"
+      ],
+      "items": {
+        "rfc8785-3.2.2-3.2.4-worked-example": {
+          "canonical_hex": true
+        }
+      }
+    },
+    {
+      "name": "jcs_number_vectors",
+      "order": [
+        "rfc8785-appendix-b-01",
+        "rfc8785-appendix-b-02",
+        "rfc8785-appendix-b-03",
+        "rfc8785-appendix-b-04",
+        "rfc8785-appendix-b-05",
+        "rfc8785-appendix-b-06",
+        "rfc8785-appendix-b-07",
+        "rfc8785-appendix-b-08",
+        "rfc8785-appendix-b-09",
+        "rfc8785-appendix-b-10",
+        "rfc8785-appendix-b-11",
+        "rfc8785-appendix-b-12",
+        "rfc8785-appendix-b-13",
+        "rfc8785-appendix-b-14",
+        "rfc8785-appendix-b-15",
+        "rfc8785-appendix-b-16",
+        "rfc8785-appendix-b-17",
+        "rfc8785-appendix-b-18",
+        "rfc8785-appendix-b-19",
+        "rfc8785-appendix-b-20",
+        "rfc8785-appendix-b-21",
+        "rfc8785-appendix-b-22",
+        "rfc8785-appendix-b-23",
+        "rfc8785-appendix-b-24"
+      ]
+    },
+    {
+      "name": "jcs_number_text_vectors",
+      "order": [
+        "minus-zero-float",
+        "minus-zero-integer-spelling",
+        "below-1e-6-boundary",
+        "at-1e-6-boundary",
+        "below-1e21-boundary",
+        "at-1e21-boundary",
+        "integral-float",
+        "trailing-zero-fraction",
+        "tiny-exponent",
+        "exponent-spelling",
+        "rounded-decimal",
+        "large-decimal-exponent"
+      ]
+    },
+    {
+      "name": "jcs_refusals",
+      "order": [
+        "duplicate-key-top-level",
+        "duplicate-key-escaped-spelling",
+        "duplicate-key-nested-array",
+        "lone-high-surrogate-value",
+        "lone-low-surrogate-value",
+        "lone-high-surrogate-followed-by-high",
+        "lone-surrogate-object-key",
+        "invalid-utf8-byte-in-string",
+        "invalid-utf8-cesu8-surrogate",
+        "non-finite-nan",
+        "non-finite-infinity",
+        "non-finite-negative-infinity",
+        "non-finite-overflowing-number",
+        "integer-beyond-double-exact-range",
+        "malformed-json"
+      ]
+    },
+    {
+      "name": "jwk_thumbprints",
+      "order": [
+        "rfc7638-3.1-rsa",
+        "ec-p256-synthetic",
+        "okp-ed25519-synthetic",
+        "oct-synthetic"
+      ]
+    },
+    {
+      "name": "payloads",
+      "order": [
+        "a2a-agent-card",
+        "vernot-signed-message-envelope",
+        "x402-payment-receipt",
+        "scitt-signed-statement"
+      ],
+      "items": {
+        "a2a-agent-card": {
+          "kind": "a2a_agent_card",
+          "synthetic": true
+        },
+        "vernot-signed-message-envelope": {
+          "kind": "vernot_envelope",
+          "synthetic": true
+        },
+        "x402-payment-receipt": {
+          "kind": "x402_receipt",
+          "synthetic": true
+        },
+        "scitt-signed-statement": {
+          "kind": "scitt_statement",
+          "synthetic": true
+        }
+      }
+    },
+    {
+      "name": "jws_vectors",
+      "order": [
+        "a2a-agent-card-signing-input",
+        "vernot-envelope-signing-input",
+        "scitt-statement-signing-input",
+        "raw-octet-payload-signing-input"
+      ],
+      "items": {
+        "a2a-agent-card-signing-input": {
+          "synthetic": true
+        },
+        "vernot-envelope-signing-input": {
+          "synthetic": true
+        },
+        "scitt-statement-signing-input": {
+          "synthetic": true
+        },
+        "raw-octet-payload-signing-input": {
+          "synthetic": true
+        }
+      }
+    },
+    {
+      "name": "cbor_vectors",
+      "order": [
+        "cose-protected-header-es256",
+        "cose-protected-header-eddsa-kid",
+        "cose-sig-structure-es256",
+        "c2pa-claim-synthetic"
+      ],
+      "items": {
+        "cose-protected-header-es256": {
+          "synthetic": true,
+          "description": "ES256 protected header; input uses reversed key order and non-preferred integer/length encodings."
+        },
+        "cose-protected-header-eddsa-kid": {
+          "synthetic": true,
+          "description": "EdDSA protected header with a kid byte string; input uses non-preferred encodings and reversed entries."
+        },
+        "cose-sig-structure-es256": {
+          "synthetic": true,
+          "description": "Signature1 Sig_structure over the ES256 protected header and a JCS payload."
+        },
+        "c2pa-claim-synthetic": {
+          "synthetic": true,
+          "description": "C2PA-style claim map {1: claim_generator, 3: signature, 6: assertions, 8: claim_generator_info}; input is a non-canonical encoding with reversed entries and a 4-byte map length."
+        }
+      }
+    },
+    {
+      "name": "cbor_refusals",
+      "order": [
+        "duplicate-map-key",
+        "invalid-utf8-text-string",
+        "truncated-text-string"
+      ]
+    }
+  ]
+}

@@ -3706,6 +3706,96 @@
       "notes": "W3C RDFC-1.0 issued-identifiers-map test test073"
     },
     {
+      "id": "rdfc10/test075",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "W3C RDF Dataset Canonicalization 1.0 (RDFC-1.0)",
+        "section": "§4 (RDFC-1.0 algorithm)",
+        "url": "https://www.w3.org/TR/rdf-canon/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/rdfc10/test075/input.nq",
+          "sha256": "fdc56ad22cbe5f590da7b7bd537d57b3bbc072f0aebb35c04a9d620344062cfb",
+          "bytes": 224,
+          "media_type": "application/n-quads",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/rdfc10/test075/expected.nq",
+          "sha256": "d03215ed963de33535d70037d451fd0a2c5244dd71126c67824484e53f1fba4c",
+          "bytes": 242,
+          "media_type": "application/n-quads",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "nquads"
+      },
+      "capabilities": [
+        "format/nquads",
+        "operation/canonicalize",
+        "spec/rdfc-1.0",
+        "spec/rdfc-1.0-sha384"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "W3C rdf-canon RDFC-1.0 test suite (tests/rdfc10)",
+        "url": "https://github.com/w3c/rdf-canon",
+        "commit": "5ffaaa13c0e19a2a2f9e60d0ecd9efaf3edab633"
+      },
+      "license": "W3C-Test-Suite-License OR W3C-3-Clause-BSD",
+      "notes": "W3C RDFC-1.0 evaluation test test075 (SHA-384 variant, upstream manifest hashAlgorithm=SHA384; out of the SHA-256 RDFC-1.0 contract)"
+    },
+    {
+      "id": "rdfc10/test075-identifiers-map",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "W3C RDF Dataset Canonicalization 1.0 (RDFC-1.0)",
+        "section": "§4.4.2 issued identifiers map",
+        "url": "https://www.w3.org/TR/rdf-canon/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/rdfc10/test075-identifiers-map/input.nq",
+          "sha256": "fdc56ad22cbe5f590da7b7bd537d57b3bbc072f0aebb35c04a9d620344062cfb",
+          "bytes": 224,
+          "media_type": "application/n-quads",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/rdfc10/test075-identifiers-map/expected-map.json",
+          "sha256": "d273ed463114496814a93e90a3f955e7677d83b53c1ca302d28f4016c861e752",
+          "bytes": 54,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "nquads",
+        "output": "identifiers-map"
+      },
+      "capabilities": [
+        "format/nquads",
+        "operation/canonicalize",
+        "spec/rdfc-1.0",
+        "spec/rdfc-1.0-sha384"
+      ],
+      "hazard": false,
+      "compare": "json",
+      "provenance": {
+        "source": "W3C rdf-canon RDFC-1.0 test suite (tests/rdfc10)",
+        "url": "https://github.com/w3c/rdf-canon",
+        "commit": "5ffaaa13c0e19a2a2f9e60d0ecd9efaf3edab633"
+      },
+      "license": "W3C-Test-Suite-License OR W3C-3-Clause-BSD",
+      "notes": "W3C RDFC-1.0 issued-identifiers-map test test075 (SHA-384 variant; out of the SHA-256 contract)"
+    },
+    {
       "id": "rdfc10/test076",
       "operation": "canonicalize",
       "spec": {
@@ -3792,5 +3882,5 @@
       "notes": "W3C RDFC-1.0 evaluation test test077 (-in.nq -> -rdfc10.nq)"
     }
   ],
-  "description": "W3C RDF Dataset Canonicalization 1.0 (RDFC-1.0) evaluation vectors migrated from the shared canon/canon-rs rdfc10 suite (moxml/conformance#2): 63 SHA-256 evaluation cases, 20 issued-identifiers-map cases, the Recommendation §4.4.2 example and the digest seed. test074 (poison clique) is hazard/rdfc-poison-clique; test075 (SHA-384) is out of the SHA-256 contract. Includes the two cross-runtime N-Quads lexical-escaping rows (moxml/conformance#2); the ledger test074 poison-clique row is carried by hazard/rdfc-poison-clique."
+  "description": "W3C RDF Dataset Canonicalization 1.0 (RDFC-1.0) evaluation vectors migrated from the shared canon/canon-rs rdfc10 suite (moxml/conformance#2): 63 SHA-256 evaluation cases, 20 issued-identifiers-map cases, the Recommendation §4.4.2 example and the digest seed. test074 (poison clique) is hazard/rdfc-poison-clique. The test075 evaluation and issued-identifiers-map files (SHA-384 variant in the upstream suite manifest) are carried so the suite view is complete and are gated by the spec/rdfc-1.0-sha384 capability; RDFC-1.0 specifies SHA-256, so SHA-256 implementations skip them."
 }
