@@ -3,17 +3,17 @@
   "description": "Corpus vector families that are (or were) vendored in consumer repositories (moxml/conformance#2). tools/check_no_vendored_vectors.py audits this list; wired=true rules fail the audit/skew check when a tracked copy reappears. External upstream suites (e.g. toml-test) are not corpus vectors and are not listed here; they stay in the consumers.",
   "repos": {
     "moxml/canon": [
-      { "path": "spec/fixtures/jcs_vectors/vectors.json", "family": "jcs", "wired": false, "note": "migrated to corpus jcs family; adoption pending" },
-      { "path": "spec/fixtures/agent_payload/vectors.json", "family": "signing-preimages", "wired": false, "note": "migrated to corpus signing-preimages family; adoption pending" },
-      { "path": "spec/fixtures/rdfc10", "family": "rdfc10", "wired": false, "note": "migrated to corpus rdfc10 family; adoption pending" },
-      { "path": "spec/fixtures/jsonld", "family": "jsonld11", "wired": false, "note": "migrated to corpus jsonld11 and jsonld12 families; adoption pending" },
+      { "path": "spec/fixtures/jcs_vectors/vectors.json", "family": "jcs", "wired": true, "note": "removed; derived from the pinned corpus by scripts/fetch-conformance-views.sh (tools/export_fixture_views.py --jcs-file)" },
+      { "path": "spec/fixtures/agent_payload/vectors.json", "family": "signing-preimages", "wired": true, "note": "removed; derived from the pinned corpus by scripts/fetch-conformance-views.sh (tools/export_fixture_views.py --agent-payload-file)" },
+      { "path": "spec/fixtures/rdfc10", "family": "rdfc10", "wired": true, "note": "removed; derived from the pinned corpus by scripts/fetch-conformance-views.sh (tools/export_fixture_views.py --rdfc10-dir)" },
+      { "path": "spec/fixtures/jsonld", "family": "jsonld11", "wired": true, "note": "removed; derived from the pinned corpus by scripts/fetch-conformance-views.sh (tools/export_fixture_views.py --jsonld-dir; jsonld11 + jsonld12)" },
       { "path": "spec/fixtures/c14n", "family": "xml-c14n", "wired": true, "note": "removed; derived from the pinned corpus by scripts/fetch-conformance-views.sh" }
     ],
     "moxml/canon-rs": [
-      { "path": "tests/fixtures/jcs_vectors/vectors.json", "family": "jcs", "wired": false, "note": "migrated to corpus jcs family; adoption pending" },
-      { "path": "tests/fixtures/agent_payload/vectors.json", "family": "signing-preimages", "wired": false, "note": "migrated to corpus signing-preimages family; adoption pending" },
-      { "path": "tests/fixtures/rdfc10", "family": "rdfc10", "wired": false, "note": "migrated to corpus rdfc10 family; adoption pending" },
-      { "path": "tests/fixtures/jsonld", "family": "jsonld11", "wired": false, "note": "migrated to corpus jsonld11 family; adoption pending" },
+      { "path": "tests/fixtures/jcs_vectors/vectors.json", "family": "jcs", "wired": true, "note": "removed; derived from the pinned corpus by scripts/fetch-conformance-views.sh (tools/export_fixture_views.py --jcs-file)" },
+      { "path": "tests/fixtures/agent_payload/vectors.json", "family": "signing-preimages", "wired": true, "note": "removed; derived from the pinned corpus by scripts/fetch-conformance-views.sh (tools/export_fixture_views.py --agent-payload-file)" },
+      { "path": "tests/fixtures/rdfc10", "family": "rdfc10", "wired": true, "note": "removed; derived from the pinned corpus by scripts/fetch-conformance-views.sh (tools/export_fixture_views.py --rdfc10-dir)" },
+      { "path": "tests/fixtures/jsonld", "family": "jsonld11", "wired": true, "note": "removed; derived from the pinned corpus by scripts/fetch-conformance-views.sh (tools/export_fixture_views.py --jsonld-dir; jsonld11 + jsonld12)" },
       { "path": "tests/fixtures/c14n", "family": "xml-c14n", "wired": true, "note": "removed; derived from the pinned corpus by scripts/fetch-conformance-views.sh" },
       { "path": "tests/fixtures/conformance.json", "family": "canon-cross-runtime", "wired": true, "note": "removed; derived from the pinned corpus by scripts/fetch-conformance-views.sh (tools/export_legacy_views.py)" },
       { "path": "tests/fixtures/html_conformance.json", "family": "html-canonical", "wired": true, "note": "removed; derived from the pinned corpus by scripts/fetch-conformance-views.sh (tools/export_legacy_views.py)" },

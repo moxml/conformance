@@ -15,14 +15,14 @@ consumer (`moxml/canon`, `moxml/canon-rs`, `moxml/canon-py`,
 | generated parity page (`dist/parity-matrix.adoc`) | `tools/generate_parity_matrix.py` | canon: `docs/_references/parity-matrix.adoc` (rendered from the fetched manifest by `rake parity:report`) |
 | pin snippets | `dist/pins.json` (`corpus.ref`, per-pin `snippet`) | copy the snippet into the consumer fetch script |
 
-Current consumer pins (2027-01-01):
+Current consumer pins (2027-01-02):
 
 | Consumer | Fetch script(s) | Pins |
 | --- | --- | --- |
 | `moxml/canon` | `scripts/fetch-parity-matrix.sh`, `scripts/fetch-conformance-views.sh`, `scripts/fetch-conformance-corpus.sh` | `CONFORMANCE_REF`, `PARITY_MATRIX_SHA256`, view/corpus digests |
-| `moxml/canon-rs` | `scripts/fetch-parity-matrix.sh`, `scripts/fetch-conformance-views.sh` | `CONFORMANCE_REF`, `PARITY_MATRIX_SHA256`, view digests |
-| `moxml/canon-py` | `scripts/fetch-conformance.sh` | `CONFORMANCE_REF`, `PARITY_MATRIX_SHA256`, view digests |
-| `moxml/canon-ts` | `scripts/fetch-wasm.sh` | `CONFORMANCE_REF`, `PARITY_MATRIX_SHA256`, view digests (plus `CANON_RS_RELEASE`/wasm sha from `dist/pins.json`) |
+| `moxml/canon-rs` | `scripts/fetch-parity-matrix.sh`, `scripts/fetch-conformance-views.sh`, `scripts/fetch-conformance-corpus.sh` | `CONFORMANCE_REF`, `PARITY_MATRIX_SHA256`, view/corpus digests |
+| `moxml/canon-py` | `scripts/fetch-conformance.sh`, `scripts/fetch-conformance-corpus.sh` | `CONFORMANCE_REF`, `PARITY_MATRIX_SHA256`, view/corpus digests |
+| `moxml/canon-ts` | `scripts/fetch-wasm.sh`, `scripts/fetch-conformance-corpus.sh` | `CONFORMANCE_REF`, `PARITY_MATRIX_SHA256`, view/corpus digests (plus `CANON_RS_RELEASE`/wasm sha from `dist/pins.json`) |
 
 The consumers' `CONFORMANCE_REF` values are checked against
 `dist/pins.json` `corpus.ref` by `tools/check_conformance_pins.py

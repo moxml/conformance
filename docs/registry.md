@@ -144,7 +144,7 @@ error. The scheduled `skew` workflow (`.github/workflows/skew.yml`) runs
 the GitHub check, the parity drift check and the released-state check
 daily.
 
-## Registry state at the 2027-01-02 sync
+## Registry state at the 2027-01-02 sync (second refresh)
 
 `registry/versions.json` records the current source version of every
 package and the actually published release read from rubygems.org,
@@ -152,19 +152,21 @@ crates.io, npm and PyPI (`tools/update_registry_releases.py --check` is
 clean):
 
 * published at the source version (`released_status: current`):
-  `canon-ruby` 0.3.160, `canon-rs` 0.1.13, `canon-py` 0.1.4,
-  `canon-ts` 0.1.0, `moxml-ts` 0.1.20, `leptris-rs` 1.10.39,
-  `yeptris-ruby` 0.6.127.0, `yeptris-py` 0.6.127.0 and the teptris
-  bindings;
+  `canon-ruby` 0.3.161, `canon-rs` 0.1.13, `canon-py` 0.1.4,
+  `moxml-rs` 0.1.29, `moxml-py` 0.1.12, `moxml-ts` 0.1.20,
+  `leptris-rs` 1.10.40, `teptris-rs` 0.4.12, `teptris-py` 0.3.44.0,
+  `yeptris-ruby` 0.6.127.0 and `yeptris-py` 0.6.127.0;
 * source ahead of the published release (`released_status: behind`):
-  `moxml-rs` (source 0.1.29, published 0.1.28), `moxml-py`
-  (source 0.1.12, published 0.1.11), `leptris-ruby` and `leptris-py`
-  (source 1.10.37.0, published 1.10.35.0), `leptris-ts`
-  (source 0.1.143, published 0.1.142), `yeptris-rs` (source 0.6.130,
-  published 0.6.129) and `yeptris-ts` (source 0.6.128, published
-  0.6.127);
-* `leptris-c` (source 1.10.37), `yeptris-c`, `teptris-c`, `canon-c` and
-  `canon-wasi` are `source-only`; `reptirs` has no manifest yet.
+  `canon-ts` (source 0.1.1, published 0.1.0; release PR in flight),
+  `leptris-ruby` and `leptris-py` (source 1.10.37.0, published
+  1.10.35.0), `leptris-ts` (source 0.1.143, published 0.1.142),
+  `yeptris-rs` (source 0.6.131, published 0.6.130), `yeptris-ts`
+  (source 0.6.128, published 0.6.127), `teptris-ruby` (source 0.3.44.0,
+  published 0.3.43.0) and `teptris-ts` (source 0.3.53, published
+  0.3.52);
+* `leptris-c` (source 1.10.37), `yeptris-c`, `teptris-c` (source
+  0.3.44), `canon-c` and `canon-wasi` are `source-only`; `reptirs` has
+  no manifest yet.
 
 The canon-py and canon-ts dependency pins resolve to canon-rs 0.1.13, and
 `tools/check_skew.py --github` reports zero findings. The scheduled skew

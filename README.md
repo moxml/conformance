@@ -732,7 +732,15 @@ report against the pinned corpus:
 
 The reference implementation (Ruby `canon` via
 `tools/adapters/canon_ruby.rb`) runs this gate in this repository's CI on
-every push and pull request.
+every push and pull request. The consumer repositories carry their own
+`moxml-conformance-adapter/1` adapters and pinned-corpus
+`conformance-report.yml` workflows emitting the report artifact:
+`moxml/canon-rs` (`src/bin/canon-conformance-adapter.rs`),
+`moxml/canon-py` (`scripts/conformance_adapter.py`) and `moxml/canon-ts`
+(`scripts/conformance-adapter.mjs`); canon-rs, canon-py and canon-ts gate
+their release/publish workflows on the same report, while the
+Cimas-generated Ruby canon release workflow relies on the
+`conformance-report` check running on release PRs.
 
 ## Adding vectors
 
