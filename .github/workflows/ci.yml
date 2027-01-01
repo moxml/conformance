@@ -98,8 +98,13 @@ jobs:
         with:
           ruby-version: "3.4"
           bundler-cache: false
-      - name: Install the pinned reference canon gem
-        run: gem install canon -v 0.3.157 --no-document
+      # canon's gemspec deliberately does not depend on teptris (optional
+      # TOML engine); install the published teptris gem so the reference
+      # run covers the TOML and TOML hazard vectors as well.
+      - name: Install the pinned reference canon gem and teptris
+        run: |
+          gem install canon -v 0.3.157 --no-document
+          gem install teptris -v 0.3.43.0 --no-document
       - name: Run the corpus through the canon adapter
         run: |
           python3 tools/conformance_runner.py run \
