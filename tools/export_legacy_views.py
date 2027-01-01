@@ -10,6 +10,8 @@ moxml/canon-ts fetch script) can derive untracked copies from a pinned
 corpus checkout instead of vendoring them:
 
     python3 tools/export_legacy_views.py --corpus . --out-dir tests/fixtures
+    python3 tools/export_legacy_views.py --corpus . --out-dir tests/fixtures \
+        --c14n-dir tests/fixtures/c14n
 
 The output is deterministic: rows are keyed by the original ledger names
 carried in each case's provenance, digest fields are SHA-256 of the
@@ -389,6 +391,28 @@ def build_views(root: Path):
     return conformance_out, html_out
 
 
+def build_c14n_views(root: Path) -> dict[str, bytes]:
+    """Reconstruct the W3C C14N example fixtures carried by canon and
+    canon-rs (spec/fixtures/c14n, tests/fixtures/c14n).
+
+    * example-3.1 input is the corpus W3C C14N 1.1 vector input; its
+      canonical file is the corpus specification-bytes output plus the
+      fixture's trailing newline;
+    * example-3.3 input is the corpus W3C C14N 1.1 vector input; its
+      canonical file is the canon W1.1 comparison-form output.
+    """
+    cases = load_cases(root)
+    pi = cases["xml-c14n/w3c-example-3-1-pis-comments"]
+    start_end = cases["xml-c14n/w3c-example-3-3-start-end-tags"]
+    comparison = cases["xml-c14n/canon-comparison-start-end-tags"]
+    return {
+        "example-3.1-pis-comments.input.xml": pi.inputs["input"],
+        "example-3.1-pis-comments.canonical.xml": pi.output + b"\n",
+        "example-3.3-start-end-tags.input.xml": start_end.inputs["input"],
+        "example-3.3-start-end-tags.canonical.xml": comparison.output,
+    }
+
+
 def dump_json(data) -> bytes:
     return (json.dumps(data, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
 
@@ -397,6 +421,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--corpus", default=str(REPO_ROOT))
     parser.add_argument("--out-dir", required=True)
+    parser.add_argument("--c14n-dir",
+                        help="also write the W3C C14N example fixtures here")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args(argv)
     root = Path(args.corpus).resolve()
@@ -406,12 +432,19 @@ def main(argv: list[str] | None = None) -> int:
         "conformance.json": dump_json(conformance),
         "html_conformance.json": dump_json(html),
     }
+    c14n_dir = Path(args.c14n_dir) if args.c14n_dir else None
+    c14n_outputs = build_c14n_views(root) if c14n_dir else {}
     if args.check:
         stale = []
         for name, payload in outputs.items():
             path = out_dir / name
             if not path.is_file() or path.read_bytes() != payload:
                 stale.append(str(path))
+        if c14n_dir:
+            for name, payload in c14n_outputs.items():
+                path = c14n_dir / name
+                if not path.is_file() or path.read_bytes() != payload:
+                    stale.append(str(path))
         if stale:
             for path in stale:
                 print(f"STALE: {path}", file=sys.stderr)
@@ -422,6 +455,11 @@ def main(argv: list[str] | None = None) -> int:
     for name, payload in outputs.items():
         (out_dir / name).write_bytes(payload)
         print(f"wrote {out_dir / name}")
+    if c14n_dir:
+        c14n_dir.mkdir(parents=True, exist_ok=True)
+        for name, payload in c14n_outputs.items():
+            (c14n_dir / name).write_bytes(payload)
+            print(f"wrote {c14n_dir / name}")
     return 0
 
 
