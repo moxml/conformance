@@ -1,0 +1,41 @@
+name: Skew
+
+# Daily cross-repo skew and release-state check (moxml/conformance#3):
+#  * registry/versions.json validates and the generated parity/pin
+#    artifacts are current;
+#  * every package's source manifests and enforced dependency pins in the
+#    organisation's repositories agree with the registry (check_skew.py
+#    --github), so a stale pin such as canon-py -> canon-rs or the canon-ts
+#    wasm release turns this workflow red;
+#  * every distributed package's released_version/released_status matches
+#    the public registries (update_registry_releases.py --check), so a
+#    publish that never updated the registry surfaces here.
+#
+# This is a scheduled alarm, not a pull-request gate: findings reflect the
+# state of other repositories' main branches.
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  skew:
+    name: Version and pin skew against GitHub main
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install jsonschema
+        run: python3 -m pip install jsonschema
+      - name: Registry validates and generated artifacts are current
+        run: python3 tools/generate_parity_matrix.py --check --require-schema
+      - name: Cross-repo version and dependency-pin skew
+        run: python3 tools/check_skew.py --github --throttle 0.2
+      - name: Released versions match the public registries
+        run: python3 tools/update_registry_releases.py --check

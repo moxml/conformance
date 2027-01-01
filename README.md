@@ -21,8 +21,15 @@ corpus.json                      corpus index: version, families, counts
 manifests/<family>.json          one vector manifest per family
 vectors/<family>/<case>/         raw input and expected bytes, one dir per case
 registry/
+  versions.json                  version registry (moxml/conformance#3)
+  parity-matrix.json             canonical API parity source
   standards-horizon.json         standards-horizon registry (moxml/conformance#4)
   standards-horizon.coverage.json generated coverage report (do not edit)
+dist/
+  parity-matrix.json             generated parity manifest (do not edit)
+  parity-matrix.adoc             generated parity page (do not edit)
+  pins.json                      generated dependency-pin snippets (do not edit)
+docs/registry.md                 version registry / parity / skew update flow
 docs/standards-horizon.md        generated standards-horizon page (do not edit)
 docs/standards-horizon-review.md quarterly review process
 schema/
@@ -30,13 +37,18 @@ schema/
   vector-manifest.schema.json    JSON Schema (draft 2020-12) for manifests
   conformance-report.schema.json JSON Schema (draft 2020-12) for reports
   standards-horizon.schema.json  JSON Schema (draft 2020-12) for the horizon registry
+  versions.schema.json           JSON Schema (draft 2020-12) for versions.json
 tools/
   conformance_runner.py          reference runner (stdlib-only Python 3.9+)
   verify_report.py               report verification and release-gate check
   generate_horizon_coverage.py   horizon coverage/docs generator + cross-check
+  generate_parity_matrix.py      parity matrix and pin-snippet generator
+  check_skew.py                  cross-repo version and pin skew check
+  update_registry_releases.py    refresh released state from package registries
   adapters/canon_ruby.rb         reference adapter over the Ruby canon gem
-  tests/                         runner and registry unit tests (unittest)
+  tests/                         runner, registry and skew unit tests (unittest)
 .github/workflows/ci.yml         schema validation, unit tests, reference run
+.github/workflows/skew.yml       scheduled cross-repo skew and release checks
 .github/workflows/release.yml    tag-triggered corpus release
 ```
 
@@ -62,6 +74,27 @@ only). `jsonschema` is installed in CI and recommended locally for schema
 validation.
 
 ## Registries
+
+### Version registry and parity matrix (`registry/versions.json`)
+
+`registry/versions.json` (`moxml-versions/1`, schema
+`schema/versions.schema.json`) is the single source of truth for every
+package in the program — engines and bindings, moxml runtimes and canon
+runtimes — with repo, language, package name, current source version,
+released status, corpus tag, manifest probes and the enforced dependency
+pins. `registry/parity-matrix.json` is the canonical API parity source.
+
+`tools/generate_parity_matrix.py` validates both, injects runtime
+versions from the registry and regenerates `dist/parity-matrix.json`,
+`dist/parity-matrix.adoc` and `dist/pins.json`; CI fails on drift.
+`tools/check_skew.py` compares package manifests, lockfiles and
+dependency pins (exact-current pins such as canon-py → canon-rs and the
+canon-ts wasm release, plus Cargo/Ruby ranges) against the registry and
+fails on mismatch or a stale pin. `tools/update_registry_releases.py`
+refreshes the published-release state from rubygems/crates.io/npm/PyPI.
+The scheduled `skew` workflow runs the GitHub skew check, the generated
+artifact drift check and the released-state check. The update flow and
+pin-bump procedure are documented in `docs/registry.md`.
 
 ### Standards horizon (`registry/standards-horizon.json`)
 

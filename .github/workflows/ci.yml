@@ -52,6 +52,23 @@ jobs:
           PYTHONPATH: tools
         run: python3 -m unittest discover -s tools/tests -p 'test_horizon.py' -v
 
+  registry:
+    name: Version registry, parity matrix and pin drift
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install jsonschema
+        run: python3 -m pip install jsonschema
+      - name: Validate the registry and check generated artifacts are current
+        run: python3 tools/generate_parity_matrix.py --check --require-schema
+      - name: Registry, parity and skew unit tests
+        env:
+          PYTHONPATH: tools
+        run: python3 -m unittest discover -s tools/tests -p 'test_registry.py' -v
+
   runner:
     name: Runner unit tests
     runs-on: ubuntu-latest
