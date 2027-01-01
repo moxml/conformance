@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/moxml/conformance/main/schema/corpus-index.schema.json",
+  "title": "moxml conformance corpus index",
+  "description": "The top-level index of a moxml conformance corpus release (corpus.json).",
+  "type": "object",
+  "required": ["schema", "version", "title", "families"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "moxml-conformance-corpus/1" },
+    "version": { "$ref": "#/$defs/semver" },
+    "title": { "type": "string", "minLength": 1 },
+    "description": { "type": "string" },
+    "license": { "type": "string", "minLength": 1 },
+    "families": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "manifest",
+          "case_count",
+          "hazard_count",
+          "operations"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "#/$defs/slug" },
+          "title": { "type": "string", "minLength": 1 },
+          "manifest": {
+            "type": "string",
+            "pattern": "^manifests/[a-z0-9][a-z0-9-]*\\.json$"
+          },
+          "case_count": { "type": "integer", "minimum": 1 },
+          "hazard_count": { "type": "integer", "minimum": 0 },
+          "operations": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "$ref": "#/$defs/operation" }
+          },
+          "spec": { "type": "string" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "semver": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "operation": {
+      "enum": [
+        "canonicalize",
+        "digest",
+        "verify",
+        "preimage",
+        "diff",
+        "merge",
+        "parse",
+        "serialize",
+        "validate"
+      ]
+    }
+  }
+}

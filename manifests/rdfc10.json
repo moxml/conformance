@@ -1,0 +1,266 @@
+{
+  "schema": "moxml-conformance-manifest/1",
+  "family": "rdfc10",
+  "corpus_version": "0.1.0",
+  "title": "W3C RDF Dataset Canonicalization 1.0 (RDFC-1.0)",
+  "spec": {
+    "standard": "W3C RDF Dataset Canonicalization 1.0 (RDFC-1.0)",
+    "section": "§4 (RDFC-1.0 algorithm)",
+    "url": "https://www.w3.org/TR/rdf-canon/"
+  },
+  "provenance": {
+    "source": "W3C rdf-canon RDFC-1.0 test suite and the RDFC-1.0 Recommendation examples",
+    "url": "https://github.com/w3c/rdf-canon",
+    "commit": "5ffaaa13c0e19a2a2f9e60d0ecd9efaf3edab633"
+  },
+  "license": "W3C-Test-Suite-License OR W3C-3-Clause-BSD",
+  "cases": [
+    {
+      "id": "rdfc10/digest-test003",
+      "operation": "digest",
+      "spec": {
+        "standard": "W3C RDF Dataset Canonicalization 1.0 (RDFC-1.0)",
+        "section": "SHA-256 of the canonical N-Quads form",
+        "url": "https://www.w3.org/TR/rdf-canon/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/rdfc10/digest-test003/input.nq",
+          "sha256": "c79a92bb74bd179033d2cc93068f7984933e081b07fc2313ed22f98b4dea14a4",
+          "bytes": 88,
+          "media_type": "application/n-quads",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/rdfc10/digest-test003/expected.sha256",
+          "sha256": "89bc778dc94d2c2031f8ee87cee261c57945e9e9d03bdce6b793b26078c7ae11",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/nquads",
+        "operation/digest",
+        "spec/rdfc-1.0"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon contract vector (conformance.json rdfc_canonical/test003 digest)"
+      },
+      "options": {
+        "format": "nquads"
+      },
+      "compare": "digest"
+    },
+    {
+      "id": "rdfc10/spec-example-unique-hashes",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "W3C RDF Dataset Canonicalization 1.0 (RDFC-1.0)",
+        "section": "§4.4.2 Example 2 (unique hashes)",
+        "url": "https://www.w3.org/TR/rdf-canon/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/rdfc10/spec-example-unique-hashes/input.nq",
+          "sha256": "ad209d4b3adf6505a5aeba1a61c34ef1c0ff1d915e7f28e8dd84f82839550274",
+          "bytes": 220,
+          "media_type": "application/n-quads",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/rdfc10/spec-example-unique-hashes/expected.nq",
+          "sha256": "197dce9a2a3f3c4bb4591910b3762146423c1a4f6901e3789490d1f28fd5e796",
+          "bytes": 232,
+          "media_type": "application/n-quads",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/nquads",
+        "operation/canonicalize",
+        "spec/rdfc-1.0"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "W3C RDFC-1.0 Recommendation §4.4.2 Example 2; canon contract vector"
+      },
+      "options": {
+        "format": "nquads"
+      }
+    },
+    {
+      "id": "rdfc10/test003",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "W3C RDF Dataset Canonicalization 1.0 (RDFC-1.0)",
+        "section": "§4 (RDFC-1.0 algorithm)",
+        "url": "https://www.w3.org/TR/rdf-canon/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/rdfc10/test003/input.nq",
+          "sha256": "c79a92bb74bd179033d2cc93068f7984933e081b07fc2313ed22f98b4dea14a4",
+          "bytes": 88,
+          "media_type": "application/n-quads",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/rdfc10/test003/expected.nq",
+          "sha256": "30184874c972fe137cd54a93b2bfd5d44ce1d4f3cc3783213928ec68a3004bc3",
+          "bytes": 91,
+          "media_type": "application/n-quads",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/nquads",
+        "operation/canonicalize",
+        "spec/rdfc-1.0"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "W3C rdf-canon RDFC-1.0 test suite (tests/rdfc10)",
+        "url": "https://github.com/w3c/rdf-canon",
+        "commit": "5ffaaa13c0e19a2a2f9e60d0ecd9efaf3edab633"
+      },
+      "options": {
+        "format": "nquads"
+      },
+      "license": "W3C-Test-Suite-License OR W3C-3-Clause-BSD"
+    },
+    {
+      "id": "rdfc10/test020",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "W3C RDF Dataset Canonicalization 1.0 (RDFC-1.0)",
+        "section": "§4 (RDFC-1.0 algorithm)",
+        "url": "https://www.w3.org/TR/rdf-canon/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/rdfc10/test020/input.nq",
+          "sha256": "fdc56ad22cbe5f590da7b7bd537d57b3bbc072f0aebb35c04a9d620344062cfb",
+          "bytes": 224,
+          "media_type": "application/n-quads",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/rdfc10/test020/expected.nq",
+          "sha256": "c8136cd87e6ef2a278f2f3e017f5aabff154ab5d6a4793b4564bafb1728e71fb",
+          "bytes": 242,
+          "media_type": "application/n-quads",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/nquads",
+        "operation/canonicalize",
+        "spec/rdfc-1.0"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "W3C rdf-canon RDFC-1.0 test suite (tests/rdfc10)",
+        "url": "https://github.com/w3c/rdf-canon",
+        "commit": "5ffaaa13c0e19a2a2f9e60d0ecd9efaf3edab633"
+      },
+      "options": {
+        "format": "nquads"
+      },
+      "license": "W3C-Test-Suite-License OR W3C-3-Clause-BSD"
+    },
+    {
+      "id": "rdfc10/test057",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "W3C RDF Dataset Canonicalization 1.0 (RDFC-1.0)",
+        "section": "§4 (RDFC-1.0 algorithm)",
+        "url": "https://www.w3.org/TR/rdf-canon/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/rdfc10/test057/input.nq",
+          "sha256": "358cb762f73966d0bbadb647dfd603089ddc655d66f10a2d9cbfbe66dfcf04bd",
+          "bytes": 132,
+          "media_type": "application/n-quads",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/rdfc10/test057/expected.nq",
+          "sha256": "4cc80e65a8eaf59af000f6d40b00016a59d9327c49675217071b287f11746f72",
+          "bytes": 146,
+          "media_type": "application/n-quads",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/nquads",
+        "operation/canonicalize",
+        "spec/rdfc-1.0"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "W3C rdf-canon RDFC-1.0 test suite (tests/rdfc10)",
+        "url": "https://github.com/w3c/rdf-canon",
+        "commit": "5ffaaa13c0e19a2a2f9e60d0ecd9efaf3edab633"
+      },
+      "options": {
+        "format": "nquads"
+      },
+      "license": "W3C-Test-Suite-License OR W3C-3-Clause-BSD"
+    },
+    {
+      "id": "rdfc10/test076",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "W3C RDF Dataset Canonicalization 1.0 (RDFC-1.0)",
+        "section": "§4 (RDFC-1.0 algorithm)",
+        "url": "https://www.w3.org/TR/rdf-canon/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/rdfc10/test076/input.nq",
+          "sha256": "de336446a46da909ae88380d05917a9957d21f4f631ab721c40cfe526cd2791f",
+          "bytes": 172,
+          "media_type": "application/n-quads",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/rdfc10/test076/expected.nq",
+          "sha256": "f028fc4a38aec866b7fadc8de3df1bb07f86816445d68eb94b805af6db3c0ab5",
+          "bytes": 86,
+          "media_type": "application/n-quads",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/nquads",
+        "operation/canonicalize",
+        "spec/rdfc-1.0"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "W3C rdf-canon RDFC-1.0 test suite (tests/rdfc10)",
+        "url": "https://github.com/w3c/rdf-canon",
+        "commit": "5ffaaa13c0e19a2a2f9e60d0ecd9efaf3edab633"
+      },
+      "options": {
+        "format": "nquads"
+      },
+      "license": "W3C-Test-Suite-License OR W3C-3-Clause-BSD"
+    }
+  ]
+}

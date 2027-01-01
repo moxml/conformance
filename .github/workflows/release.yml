@@ -1,0 +1,86 @@
+name: Release corpus
+
+# Tag-triggered corpus release (moxml/conformance#1 versioning contract).
+# The owner creates the v<version> tag; this workflow re-validates the
+# tagged tree, checks that the tag matches corpus.json's version, and
+# publishes a GitHub release carrying the corpus digest and family table.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Validate and publish the corpus release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install jsonschema
+        run: python3 -m pip install jsonschema
+      - name: Validate the tagged corpus
+        run: python3 tools/conformance_runner.py validate --require-schema
+      - name: The tag matches corpus.json version
+        run: |
+          version="$(python3 -c 'import json; print(json.load(open("corpus.json"))["version"])')"
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "tag $GITHUB_REF_NAME does not match corpus version v$version" >&2
+            exit 1
+          fi
+      - name: Write the release notes
+        run: |
+          python3 - <<'PY'
+          import json
+          import subprocess
+          from pathlib import Path
+
+          corpus = json.loads(Path("corpus.json").read_text(encoding="utf-8"))
+          digest = subprocess.run(
+              ["python3", "tools/conformance_runner.py", "digest"],
+              check=True, capture_output=True, text=True,
+          ).stdout.strip()
+          lines = [
+              f"# moxml conformance corpus v{corpus['version']}",
+              "",
+              f"- corpus version: `{corpus['version']}`",
+              f"- corpus digest: `{digest}`",
+              f"- families: {len(corpus['families'])}",
+              f"- cases: {sum(f['case_count'] for f in corpus['families'])}"
+              f" (hazard: {sum(f['hazard_count'] for f in corpus['families'])})",
+              "",
+              "| Family | Cases | Hazard | Operations |",
+              "| --- | --- | --- | --- |",
+          ]
+          for family in corpus["families"]:
+              ops = ", ".join(family["operations"])
+              lines.append(
+                  f"| `{family['id']}` | {family['case_count']} | "
+                  f"{family['hazard_count']} | {ops} |"
+              )
+          lines += [
+              "",
+              "Pin this corpus with:",
+              "",
+              "```bash",
+              f"CORPUS_REF=v{corpus['version']}",
+              "CORPUS_SHA256=<sha256 of "
+              f"https://github.com/moxml/conformance/archive/refs/tags/v{corpus['version']}.tar.gz>",
+              "```",
+              "",
+              "The corpus digest is recomputed by `tools/conformance_runner.py digest`;",
+              "reports carry it in `corpus.digest`.",
+          ]
+          Path("NOTES.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+          PY
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            --title "moxml conformance corpus $GITHUB_REF_NAME" \
+            --notes-file NOTES.md

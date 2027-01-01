@@ -1,0 +1,400 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Reference adapter for the moxml conformance runner, wrapping the Ruby
+# canon gem (moxml/canon). Speaks moxml-conformance-adapter/1 over
+# newline-delimited JSON-RPC 2.0 on stdin/stdout.
+#
+# Usage:
+#   ruby tools/adapters/canon_ruby.rb
+#
+# The adapter reports the canon gem version it loaded; install the gem first
+# (`gem install canon --no-document`).
+
+require "json"
+require "base64"
+require "digest"
+
+begin
+  require "canon"
+rescue LoadError
+  warn "canon gem is not installed (gem install canon --no-document)"
+  exit 1
+end
+
+module ConformanceCanonAdapter
+  PROTOCOL = "moxml-conformance-adapter/1"
+
+  # canonical limit_type -> corpus limit code (moxml/conformance#5 vocabulary).
+  LIMIT_CODES = {
+    file_size: "CANON_MAX_FILE_SIZE",
+    node_count: "CANON_MAX_NODE_COUNT",
+    document_depth: "CANON_MAX_DEPTH",
+    entity_expansion: "CANON_MAX_ENTITY_EXPANSION",
+    diff_lines: "CANON_MAX_DIFF_LINES",
+    cbor_depth: "CANON_MAX_CBOR_DEPTH",
+    cbor_nodes: "CANON_MAX_CBOR_NODES",
+    toml_depth: "CANON_MAX_TOML_DEPTH",
+    toml_nodes: "CANON_MAX_TOML_NODES",
+    rdfc_quads: "CANON_MAX_RDFC_QUADS",
+    rdfc_depth: "CANON_MAX_RDFC_DEPTH",
+    jsonld_depth: "CANON_MAX_JSONLD_DEPTH",
+    jsonld_nodes: "CANON_MAX_JSONLD_NODES",
+    jsonld_quads: "CANON_MAX_JSONLD_QUADS",
+    jsonld_context_depth: "CANON_MAX_JSONLD_CONTEXT_DEPTH",
+    multidoc_documents: "CANON_MAX_MULTIDOC_DOCUMENTS",
+    jsonl_lines: "CANON_MAX_JSONL_LINES",
+    jsonl_record_bytes: "CANON_MAX_JSONL_RECORD_BYTES",
+  }.freeze
+
+  OPERATIONS = %w[
+    canonicalize digest preimage verify diff merge parse serialize validate
+  ].freeze
+
+  FORMATS = %w[
+    json xml html yaml toml cbor nquads jsonld jws jwk cose c2pa a2a scitt
+  ].freeze
+
+  SPECS = %w[
+    rfc8785 oster-ts-1000 c14n-1.0 c14n-1.1 exc-c14n c14n-subset rdfc-1.0
+    rfc8949 jsonld-1.1 rfc7515 rfc7638 rfc9052 c2pa-2.2 a2a-1.0 scitt
+    data-integrity
+  ].freeze
+
+  # Capabilities this adapter declares. Only operations/formats the adapter
+  # actually implements are listed: the runner skips cases whose required
+  # capability is absent.
+  CAPABILITIES = (
+    OPERATIONS.map { |op| "operation/#{op}" } +
+    FORMATS.map { |format| "format/#{format}" } +
+    SPECS.map { |spec| "spec/#{spec}" }
+  ).freeze
+
+  module_function
+
+  def respond(id, result)
+    $stdout.write(JSON.generate({ "jsonrpc" => "2.0", "id" => id, "result" => result }))
+    $stdout.write("\n")
+    $stdout.flush
+  end
+
+  def respond_error(id, code, message)
+    payload = {
+      "jsonrpc" => "2.0", "id" => id,
+      "error" => { "code" => code, "message" => message }
+    }
+    $stdout.write(JSON.generate(payload))
+    $stdout.write("\n")
+    $stdout.flush
+  end
+
+  def utf8(bytes)
+    bytes.dup.force_encoding(Encoding::UTF_8)
+  end
+
+  def jcs_refusal_code(message)
+    case message
+    when /duplicate key/ then "duplicate_key"
+    when /surrogate/ then "lone_surrogate"
+    when /finite/ then "non_finite"
+    when /IEEE 754 double range|exact integer|integer/ then "integer_out_of_range"
+    when /UTF-8|Unicode|encoding/ then "invalid_utf8"
+    when /strict JSON|unexpected|syntax/ then "malformed_json"
+    else "malformed_json"
+    end
+  end
+
+  def cbor_error_code(error)
+    case error
+    when Canon::CborDuplicateKeyError then "duplicate_key"
+    when Canon::CborParseError
+      error.message =~ /UTF-8|utf8|invalid/i ? "invalid_utf8" : "malformed_cbor"
+    when Canon::CborEncodeError then "malformed_cbor"
+    else "malformed_cbor"
+    end
+  end
+
+  def error_payload(error)
+    case error
+    when Canon::SizeLimitExceededError
+      code = LIMIT_CODES[error.limit_type] ||
+             "CANON_LIMIT_#{error.limit_type.to_s.upcase}"
+      return {
+        "status" => "error",
+        "error" => {
+          "code" => code,
+          "limit_type" => error.limit_type.to_s,
+          "message" => error.message,
+        },
+      }
+    when Canon::AgentPayload::Error
+      return {
+        "status" => "error",
+        "error" => {
+          "code" => error.reason.to_s,
+          "message" => error.message,
+        },
+      }
+    when Canon::Json::JCS::Error
+      return {
+        "status" => "error",
+        "error" => {
+          "code" => jcs_refusal_code(error.message),
+          "message" => error.message,
+        },
+      }
+    when Canon::CborDuplicateKeyError, Canon::CborParseError,
+         Canon::CborEncodeError, Canon::CborNotDeterministicError
+      return {
+        "status" => "error",
+        "error" => {
+          "code" => cbor_error_code(error),
+          "message" => error.message,
+        },
+      }
+    when Canon::RdfcError
+      return {
+        "status" => "error",
+        "error" => { "code" => "rdfc_work_budget", "message" => error.message },
+      }
+    when Canon::JsonLdError, Canon::JsonLdRemoteContextError
+      return {
+        "status" => "error",
+        "error" => { "code" => "jsonld_error", "message" => error.message },
+      }
+    when Canon::TomlError
+      return {
+        "status" => "error",
+        "error" => { "code" => "malformed_toml", "message" => error.message },
+      }
+    end
+    {
+      "status" => "error",
+      "error" => {
+        "code" => "implementation_error",
+        "message" => "#{error.class}: #{error.message}",
+      },
+    }
+  end
+
+  def ok_output(bytes, media_type = nil)
+    result = { "status" => "ok", "output_b64" => Base64.strict_encode64(bytes) }
+    result["media_type"] = media_type if media_type
+    result
+  end
+
+  # --- JSON-LD options ------------------------------------------------------
+
+  def jsonld_kwargs(case_params)
+    options = case_params["options"] || {}
+    inputs = case_params["inputs"] || {}
+    kwargs = {}
+    kwargs[:base] = options["base"] if options["base"]
+    if options["rdfDirection"] == "i18n-datatype"
+      kwargs[:rdf_direction] = :i18n_datatype
+    elsif options["rdfDirection"] == "compound-literal"
+      kwargs[:rdf_direction] = :compound_literal
+    end
+    contexts = {}
+    inputs.each do |name, input|
+      next unless name.start_with?("context:")
+
+      contexts[name.delete_prefix("context:")] = utf8(Base64.decode64(input["data_b64"]))
+    end
+    kwargs[:contexts] = contexts unless contexts.empty?
+    if inputs["expand_context"]
+      kwargs[:expand_context] = utf8(Base64.decode64(inputs["expand_context"]["data_b64"]))
+    end
+    kwargs
+  end
+
+  # --- canonicalize ---------------------------------------------------------
+
+  def canonicalize(case_params)
+    options = case_params["options"] || {}
+    inputs = case_params["inputs"] || {}
+    input = Base64.decode64(inputs.fetch("input")["data_b64"])
+    format = options["format"]
+    case format
+    when "json"
+      case options["lane"]
+      when "jcs"
+        if options["input_kind"] == "ieee754-double-bits"
+          value = input.unpack1("G")
+          return ok_output(Canon::Json::JCS.serialize(value).b, "application/json")
+        end
+        return ok_output(Canon::AgentPayload.jcs_preimage(input).b, "application/json")
+      when "formatter"
+        return ok_output(Canon.format_json(utf8(input)).b, "application/json")
+      else
+        return ok_output(Canon::Json::JCS.canonicalize(input).b, "application/json")
+      end
+    when "xml"
+      with_comments = options["with_comments"] ? true : false
+      case options["mode"]
+      when "exclusive"
+        prefixes = options["inclusive_ns_prefixes"] || []
+        output = Canon::Xml::ExclusiveC14n.canonicalize(
+          utf8(input), with_comments: with_comments,
+                       inclusive_ns_prefixes: prefixes,
+                       xpath: options["xpath"]
+        )
+        return ok_output(output.b, "application/xml")
+      when "subset"
+        output = Canon::Xml::C14n.canonicalize_subset(
+          utf8(input), options.fetch("xpath"), with_comments: with_comments
+        )
+        return ok_output(output.b, "application/xml")
+      else
+        output = Canon::Xml::C14n.canonicalize(
+          utf8(input), with_comments: with_comments
+        )
+        return ok_output(output.b, "application/xml")
+      end
+    when "cbor"
+      return ok_output(Canon::Cbor.canonical_form(input), "application/cbor")
+    when "nquads"
+      return ok_output(Canon::Rdfc.canonicalize(utf8(input)).b, "application/n-quads")
+    when "jsonld"
+      kwargs = jsonld_kwargs(case_params)
+      return ok_output(
+        Canon::Jsonld.canonical_rdf(utf8(input), **kwargs).b, "application/n-quads"
+      )
+    when "html"
+      return ok_output(Canon.format_html(utf8(input)).b, "text/html")
+    when "yaml"
+      return ok_output(Canon.format_yaml(utf8(input)).b, "application/yaml")
+    when "toml"
+      return ok_output(Canon.toml_canonical_form(utf8(input)).b, "application/toml")
+    end
+    { "status" => "unsupported", "reason" => "canonicalize format #{format.inspect}" }
+  end
+
+  # --- digest ---------------------------------------------------------------
+
+  def digest(case_params)
+    options = case_params["options"] || {}
+    inputs = case_params["inputs"] || {}
+    input = Base64.decode64(inputs.fetch("input")["data_b64"])
+    case options["kind"]
+    when "jwk_thumbprint"
+      jwk = JSON.parse(utf8(input))
+      return ok_output(Canon::AgentPayload.jwk_thumbprint(jwk).b, "text/plain")
+    when "jcs_digest"
+      return ok_output(Canon::AgentPayload.digest(input).b, "text/plain")
+    end
+    case options["format"]
+    when "json"
+      if options["lane"] == "jcs"
+        canonical = Canon::AgentPayload.jcs_preimage(input)
+        return ok_output(Digest::SHA256.hexdigest(canonical).b, "text/plain")
+      end
+      return ok_output(Canon.digest_json(utf8(input)).b, "text/plain")
+    when "xml"
+      return ok_output(Canon.digest_xml(utf8(input)).b, "text/plain")
+    when "cbor"
+      return ok_output(Canon::Cbor.canonical_digest(input).b, "text/plain")
+    when "nquads"
+      return ok_output(Canon::Rdfc.canonical_digest(utf8(input)).b, "text/plain")
+    when "jsonld"
+      kwargs = jsonld_kwargs(case_params)
+      return ok_output(
+        Canon::Jsonld.canonical_digest(utf8(input), **kwargs).b, "text/plain"
+      )
+    when "html"
+      return ok_output(Canon.digest_html(utf8(input)).b, "text/plain")
+    when "yaml"
+      return ok_output(Canon.digest_yaml(utf8(input)).b, "text/plain")
+    when "toml"
+      return ok_output(Canon.toml_canonical_digest(utf8(input)).b, "text/plain")
+    end
+    { "status" => "unsupported", "reason" => "digest format #{options['format'].inspect}" }
+  end
+
+  # --- preimage -------------------------------------------------------------
+
+  def preimage(case_params)
+    options = case_params["options"] || {}
+    inputs = case_params["inputs"] || {}
+    case options["kind"]
+    when "jcs"
+      input = Base64.decode64(inputs.fetch("input")["data_b64"])
+      return ok_output(Canon::AgentPayload.jcs_preimage(input).b, "application/json")
+    when "jwk_thumbprint_preimage"
+      jwk = JSON.parse(utf8(Base64.decode64(inputs.fetch("input")["data_b64"])))
+      return ok_output(
+        Canon::AgentPayload.jwk_thumbprint_preimage(jwk).b, "application/json"
+      )
+    when "jws_signing_input"
+      header = JSON.parse(utf8(Base64.decode64(inputs.fetch("header")["data_b64"])))
+      payload_bytes = Base64.decode64(inputs.fetch("payload")["data_b64"])
+      payload = if options["payload_kind"] == "raw"
+                  payload_bytes
+                else
+                  Canon::AgentPayload.jcs_preimage(payload_bytes)
+                end
+      return ok_output(
+        Canon::AgentPayload.jws_signing_input(header, payload).b, "text/plain"
+      )
+    when "cbor"
+      input = Base64.decode64(inputs.fetch("input")["data_b64"])
+      return ok_output(Canon::AgentPayload.cbor_canonical_form(input), "application/cbor")
+    end
+    { "status" => "unsupported", "reason" => "preimage kind #{options['kind'].inspect}" }
+  end
+
+  # --- dispatch -------------------------------------------------------------
+
+  def execute(case_params)
+    case case_params["operation"]
+    when "canonicalize" then canonicalize(case_params)
+    when "digest" then digest(case_params)
+    when "preimage" then preimage(case_params)
+    else
+      { "status" => "unsupported", "reason" => "operation #{case_params['operation'].inspect}" }
+    end
+  rescue StandardError => e
+    error_payload(e)
+  end
+end
+
+ConformanceCanonAdapter::OPERATIONS.each do |_op|
+  # keep constants referenced
+end
+
+$stdin.each_line do |line|
+  line = line.strip
+  next if line.empty?
+
+  request = begin
+    JSON.parse(line)
+  rescue JSON::ParserError => e
+    ConformanceCanonAdapter.respond_error(nil, -32_700, "parse error: #{e.message}")
+    next
+  end
+  id = request["id"]
+  method = request["method"]
+  params = request["params"] || {}
+
+  case method
+  when "initialize"
+    ConformanceCanonAdapter.respond(id, {
+      "protocol" => ConformanceCanonAdapter::PROTOCOL,
+      "implementation" => {
+        "name" => "canon",
+        "version" => Canon::VERSION,
+        "language" => "ruby",
+        "homepage" => "https://github.com/moxml/canon",
+      },
+      "capabilities" => ConformanceCanonAdapter::CAPABILITIES,
+    })
+  when "execute"
+    case_params = params["case"] || {}
+    ConformanceCanonAdapter.respond(id, ConformanceCanonAdapter.execute(case_params))
+  when "shutdown"
+    ConformanceCanonAdapter.respond(id, nil)
+    break
+  else
+    ConformanceCanonAdapter.respond_error(id, -32_601, "unknown method #{method.inspect}")
+  end
+end

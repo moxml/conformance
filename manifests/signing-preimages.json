@@ -1,0 +1,488 @@
+{
+  "schema": "moxml-conformance-manifest/1",
+  "family": "signing-preimages",
+  "corpus_version": "0.1.0",
+  "title": "Signing preimages (Data Integrity, A2A, JWS/JWK, COSE, SCITT, C2PA)",
+  "spec": {
+    "standard": "RFC 8785, RFC 7515 §5.1, RFC 7638, RFC 9052, RFC 8949 §4.2.1, C2PA 2.2 §10.1, A2A 1.0, SCITT",
+    "section": "signing input / preimage construction",
+    "url": "https://www.rfc-editor.org/rfc/rfc8785"
+  },
+  "provenance": {
+    "source": "agent-payload conformance vectors shared by moxml/canon and moxml/canon-rs (moxml/canon#480)",
+    "note": "synthetic agent-interop payloads; expected digests and canonical bytes computed by the shipped implementations and cross-verified"
+  },
+  "license": "BSD-2-Clause",
+  "cases": [
+    {
+      "id": "signing-preimages/a2a-agent-card-jws-signing-input",
+      "operation": "preimage",
+      "spec": {
+        "standard": "RFC 7515 (JWS)",
+        "section": "§5.1 (Signing Input): BASE64URL(UTF8(JCS(header))) || '.' || BASE64URL(JCS(payload))",
+        "url": "https://www.rfc-editor.org/rfc/rfc7515#section-5.1"
+      },
+      "inputs": {
+        "header": {
+          "path": "vectors/signing-preimages/a2a-agent-card-jws-signing-input/header.json",
+          "sha256": "55071abb19a6e05d9241a643fa91f6870732669fc075447091bbeef777ae6361",
+          "bytes": 90,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "payload": {
+          "path": "vectors/signing-preimages/a2a-agent-card-jws-signing-input/payload.json",
+          "sha256": "96971fa5711f5befcfabefc43bc4c9499493223f21ed162859b35caab0c69e86",
+          "bytes": 1323,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/a2a-agent-card-jws-signing-input/expected.txt",
+          "sha256": "a2633e0042332c4735104196c5a9ff01b5c388a28055048c8f8aee7399fc1de3",
+          "bytes": 1476,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/json",
+        "format/jws",
+        "operation/preimage",
+        "spec/oster-ts-1000",
+        "spec/rfc7515",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (a2a-agent-card-signing-input, synthetic)"
+      },
+      "options": {
+        "kind": "jws_signing_input",
+        "payload_kind": "json"
+      }
+    },
+    {
+      "id": "signing-preimages/a2a-agent-card-preimage",
+      "operation": "preimage",
+      "spec": {
+        "standard": "A2A 1.0 Agent Card + RFC 8785 JCS",
+        "section": "unsigned Agent Card JCS preimage",
+        "url": "https://www.rfc-editor.org/rfc/rfc8785"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/a2a-agent-card-preimage/input.json",
+          "sha256": "96971fa5711f5befcfabefc43bc4c9499493223f21ed162859b35caab0c69e86",
+          "bytes": 1323,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/a2a-agent-card-preimage/expected.json",
+          "sha256": "02fa740a73caf9896648c671585bb5a8089930a8dfb9058463dc54a36053f76c",
+          "bytes": 1016,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/json",
+        "operation/preimage",
+        "spec/a2a-1.0",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (a2a-agent-card, synthetic)",
+        "note": "synthetic payload authored for moxml/canon#480"
+      },
+      "options": {
+        "kind": "jcs"
+      }
+    },
+    {
+      "id": "signing-preimages/a2a-agent-card-preimage-digest",
+      "operation": "digest",
+      "spec": {
+        "standard": "A2A 1.0 Agent Card + RFC 8785 JCS",
+        "section": "SHA-256 of the JCS preimage",
+        "url": "https://www.rfc-editor.org/rfc/rfc8785"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/a2a-agent-card-preimage-digest/input.json",
+          "sha256": "96971fa5711f5befcfabefc43bc4c9499493223f21ed162859b35caab0c69e86",
+          "bytes": 1323,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/a2a-agent-card-preimage-digest/expected.sha256",
+          "sha256": "1a34d4023b4af8793cf49766c87f6f32af1a0f3651d3347c988b904aecfebd85",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/json",
+        "operation/digest",
+        "spec/a2a-1.0",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (a2a-agent-card synthetic digest)"
+      },
+      "options": {
+        "kind": "jcs_digest"
+      },
+      "compare": "digest"
+    },
+    {
+      "id": "signing-preimages/c2pa-claim-synthetic",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "C2PA 2.2 + RFC 8949",
+        "section": "§10.1 (deterministic CBOR claim encoding, synthetic claim map)",
+        "url": "https://c2pa.org/specifications/specifications/2.2/index.html"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/c2pa-claim-synthetic/input.cbor",
+          "sha256": "1ad4bb97f7e267c24e97ddb97c906420cc3e40de7e1c19b8ea3b386c6420d09b",
+          "bytes": 233,
+          "media_type": "application/cbor",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/c2pa-claim-synthetic/expected.cbor",
+          "sha256": "757596c1a2aff36bb9909c26b1170b4b86dd0e2d0b273b8c80e996cf671326ae",
+          "bytes": 229,
+          "media_type": "application/cbor",
+          "encoding": "base64"
+        }
+      },
+      "capabilities": [
+        "format/cbor",
+        "operation/canonicalize",
+        "spec/c2pa-2.2",
+        "spec/rfc8949"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (c2pa-claim-synthetic, synthetic)",
+        "note": "C2PA 2.2 §10.1 deterministic claim encoding (synthetic claim map; integer labels illustrative)"
+      },
+      "options": {
+        "format": "cbor"
+      }
+    },
+    {
+      "id": "signing-preimages/cose-protected-header-es256",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 9052 (COSE) + RFC 8949",
+        "section": "§3.1 (protected header); RFC 8949 §4.2.1 deterministic CBOR",
+        "url": "https://www.rfc-editor.org/rfc/rfc9052#section-3.1"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/cose-protected-header-es256/input.cbor",
+          "sha256": "bdbfa94cfaa253f4b56ba204ec8fc2f8faf5c0253fb1758b0444d18b90be308f",
+          "bytes": 25,
+          "media_type": "application/cbor",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/cose-protected-header-es256/expected.cbor",
+          "sha256": "82955dea474780c97b18f8eab698d483f9ee75d7a4ed88f2c5865297c8b11d36",
+          "bytes": 21,
+          "media_type": "application/cbor",
+          "encoding": "base64"
+        }
+      },
+      "capabilities": [
+        "format/cbor",
+        "operation/canonicalize",
+        "spec/rfc8949",
+        "spec/rfc9052"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (cose-protected-header-es256, synthetic)",
+        "note": "COSE protected header map {1: -7, 3: \"application/json\"} (RFC 9052 §3.1 arithmetic labels)"
+      },
+      "options": {
+        "format": "cbor"
+      }
+    },
+    {
+      "id": "signing-preimages/cose-sig-structure-es256",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 9052 (COSE) + RFC 8949",
+        "section": "§4.4 (Sig_structure); RFC 8949 §4.2.1 deterministic CBOR",
+        "url": "https://www.rfc-editor.org/rfc/rfc9052#section-4.4"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/cose-sig-structure-es256/input.cbor",
+          "sha256": "0491fb332ecf218acf64e807cf7520ab67c964bb6ea6eda3dbde90dface0daed",
+          "bytes": 77,
+          "media_type": "application/cbor",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/cose-sig-structure-es256/expected.cbor",
+          "sha256": "0491fb332ecf218acf64e807cf7520ab67c964bb6ea6eda3dbde90dface0daed",
+          "bytes": 77,
+          "media_type": "application/cbor",
+          "encoding": "base64"
+        }
+      },
+      "capabilities": [
+        "format/cbor",
+        "operation/canonicalize",
+        "spec/rfc8949",
+        "spec/rfc9052"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (cose-sig-structure-es256, synthetic)",
+        "note": "RFC 9052 §4.4 Sig_structure: [\"Signature1\", protected, external_aad, payload]"
+      },
+      "options": {
+        "format": "cbor"
+      }
+    },
+    {
+      "id": "signing-preimages/raw-octet-payload-jws-signing-input",
+      "operation": "preimage",
+      "spec": {
+        "standard": "RFC 7515 (JWS)",
+        "section": "§5.1 (Signing Input) with raw octet payload",
+        "url": "https://www.rfc-editor.org/rfc/rfc7515#section-5.1"
+      },
+      "inputs": {
+        "header": {
+          "path": "vectors/signing-preimages/raw-octet-payload-jws-signing-input/header.json",
+          "sha256": "064fc1cf2302cf606195a90305b2a6e76d8a517e2b3c4400664f2f5196d6db64",
+          "bytes": 59,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "payload": {
+          "path": "vectors/signing-preimages/raw-octet-payload-jws-signing-input/payload.bin",
+          "sha256": "ab9a343bb9a0ca2756eb0d902e057a05b6e1324ddfc2c0ffbeae4518cba7fcc1",
+          "bytes": 71,
+          "media_type": "text/plain",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/raw-octet-payload-jws-signing-input/expected.txt",
+          "sha256": "8b8b2cde37bdbf71a7f1e50742aef98863834c893c8909f2f6989fde13ba15de",
+          "bytes": 175,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/json",
+        "format/jws",
+        "operation/preimage",
+        "spec/oster-ts-1000",
+        "spec/rfc7515",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (raw-octet-payload-signing-input, synthetic)"
+      },
+      "options": {
+        "kind": "jws_signing_input",
+        "payload_kind": "raw"
+      }
+    },
+    {
+      "id": "signing-preimages/rfc7638-rsa-thumbprint",
+      "operation": "digest",
+      "spec": {
+        "standard": "RFC 7638 (JWK Thumbprint)",
+        "section": "§3 step 2 (SHA-256 of the required-members JSON, base64url without padding)",
+        "url": "https://www.rfc-editor.org/rfc/rfc7638#section-3"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/rfc7638-rsa-thumbprint/input.json",
+          "sha256": "469bb2bcd506880e93e19e9708dabd5d3fa059b097ffc47e15feebe6b6b7b1fe",
+          "bytes": 407,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/rfc7638-rsa-thumbprint/expected.txt",
+          "sha256": "2fc34706e91a2916e8b08d521dc4e1739e7b0396ad92b8cdc23f37ff83683d4a",
+          "bytes": 43,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/jwk",
+        "operation/digest",
+        "spec/rfc7638",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (rfc7638-3.1-rsa thumbprint)"
+      },
+      "options": {
+        "kind": "jwk_thumbprint"
+      }
+    },
+    {
+      "id": "signing-preimages/rfc7638-rsa-thumbprint-preimage",
+      "operation": "preimage",
+      "spec": {
+        "standard": "RFC 7638 (JWK Thumbprint)",
+        "section": "§3 step 1 (canonical JSON of the required members)",
+        "url": "https://www.rfc-editor.org/rfc/rfc7638#section-3"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/rfc7638-rsa-thumbprint-preimage/input.json",
+          "sha256": "469bb2bcd506880e93e19e9708dabd5d3fa059b097ffc47e15feebe6b6b7b1fe",
+          "bytes": 407,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/rfc7638-rsa-thumbprint-preimage/expected.json",
+          "sha256": "3736cbb1787cb8309c77ee8c3705c5e16ffb9e859715901f1e4c59b11182f57b",
+          "bytes": 373,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/jwk",
+        "operation/preimage",
+        "spec/rfc7638",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (rfc7638-3.1-rsa, RFC 7638 §3.1 example)"
+      },
+      "options": {
+        "kind": "jwk_thumbprint_preimage"
+      }
+    },
+    {
+      "id": "signing-preimages/scitt-signed-statement-preimage",
+      "operation": "preimage",
+      "spec": {
+        "standard": "SCITT signed-statement payload binding + RFC 8785 JCS",
+        "section": "signed-statement JCS payload binding",
+        "url": "https://www.rfc-editor.org/rfc/rfc8785"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/scitt-signed-statement-preimage/input.json",
+          "sha256": "55a77b444b52c2434437c9517ec1401d9d42e0cd39e7fef45558d3a2711196a8",
+          "bytes": 539,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/scitt-signed-statement-preimage/expected.json",
+          "sha256": "fd5b3ec09c2c6a157e437a4d07d38b334163ba941439affbaa80d4038da0be2b",
+          "bytes": 468,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/json",
+        "operation/preimage",
+        "spec/oster-ts-1000",
+        "spec/rfc8785",
+        "spec/scitt"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (scitt-signed-statement, synthetic)",
+        "note": "synthetic payload authored for moxml/canon#480"
+      },
+      "options": {
+        "kind": "jcs"
+      }
+    },
+    {
+      "id": "signing-preimages/x402-payment-receipt-preimage",
+      "operation": "preimage",
+      "spec": {
+        "standard": "x402 receipt + RFC 8785 JCS",
+        "section": "payment receipt JCS preimage",
+        "url": "https://www.rfc-editor.org/rfc/rfc8785"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/signing-preimages/x402-payment-receipt-preimage/input.json",
+          "sha256": "3ccf51765a8be797e5b959ffbd89dd35a70454012aa0f91150c97b64f89fa7bb",
+          "bytes": 550,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/signing-preimages/x402-payment-receipt-preimage/expected.json",
+          "sha256": "9caddf4868e922c2ba3e25e33ad69e0bc1132044e30aea94358a960123307a06",
+          "bytes": 497,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/json",
+        "operation/preimage",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "agent-payload conformance vectors (x402-payment-receipt, synthetic)",
+        "note": "synthetic payload authored for moxml/canon#480"
+      },
+      "options": {
+        "kind": "jcs"
+      }
+    }
+  ]
+}

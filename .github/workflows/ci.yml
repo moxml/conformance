@@ -1,0 +1,93 @@
+name: CI
+
+# The conformance corpus gate (moxml/conformance#1):
+#  * corpus — corpus.json and every manifest validate against the JSON
+#    Schemas, vector hashes/bytes match, no orphan vector files;
+#  * runner — the runner unit tests (adapter protocol, skip/fail/timeout,
+#    report digest determinism, validation failures);
+#  * reference — the reference implementation (the pinned released Ruby
+#    canon gem, through tools/adapters/canon_ruby.rb) runs the whole corpus
+#    and the report passes the release-gate contract.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  corpus:
+    name: Corpus schema and integrity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install jsonschema
+        run: python3 -m pip install jsonschema
+      - name: Validate corpus.json, manifests, vectors and hashes
+        run: python3 tools/conformance_runner.py validate --require-schema
+
+  runner:
+    name: Runner unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install jsonschema
+        run: python3 -m pip install jsonschema
+      - name: Run the runner unit tests
+        env:
+          PYTHONPATH: tools
+        run: python3 -m unittest discover -s tools/tests -v
+
+  reference:
+    name: Reference run (canon gem, Ruby)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install jsonschema
+        run: python3 -m pip install jsonschema
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+          bundler-cache: false
+      - name: Install the pinned reference canon gem
+        run: gem install canon -v 0.3.157 --no-document
+      - name: Run the corpus through the canon adapter
+        run: |
+          python3 tools/conformance_runner.py run \
+            --adapter "ruby tools/adapters/canon_ruby.rb" \
+            --corpus-commit "$GITHUB_SHA" \
+            --out conformance-report.json
+      - name: Verify the report and apply the release gate
+        run: |
+          python3 tools/verify_report.py conformance-report.json --corpus . --strict
+          python3 - <<'PY'
+          import json
+          import jsonschema
+
+          report = json.load(open("conformance-report.json", encoding="utf-8"))
+          with open("schema/conformance-report.schema.json", encoding="utf-8") as handle:
+              schema = json.load(handle)
+          jsonschema.Draft202012Validator(schema).validate(report)
+          print("report validates against schema/conformance-report.schema.json")
+          PY
+      - name: Upload the conformance report
+        uses: actions/upload-artifact@v4
+        with:
+          name: conformance-report
+          path: conformance-report.json
+          if-no-files-found: error

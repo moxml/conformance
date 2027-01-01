@@ -1,0 +1,1 @@
+{"typ":"JOSE","kid":"https://agent.example.com/.well-known/jwks.json#key-1","alg":"ES256"}

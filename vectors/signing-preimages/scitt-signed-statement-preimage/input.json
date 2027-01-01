@@ -1,0 +1,16 @@
+{
+  "issuedAt": "2027-01-01T00:00:01Z",
+  "payload": {
+    "created": "2027-01-01T00:00:00Z",
+    "digest": {
+      "value": "6c01792fee239ce11f1bbb95289d4dbf964941f03e60e1f4daf0b4aaf1ba81e3",
+      "alg": "sha-256"
+    },
+    "artifact": "canon-rs-0.1.11.tar.gz"
+  },
+  "payload_binding": "jcs",
+  "subject": "https://registry.example/artifacts/sha256:6c01792fee239ce11f1bbb95289d4dbf964941f03e60e1f4daf0b4aaf1ba81e3",
+  "issuer": "https://issuer.example",
+  "type": "SignedStatement",
+  "@context": "https://scitt.example/v1/statement"
+}
