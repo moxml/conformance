@@ -103,7 +103,7 @@ jobs:
       # run covers the TOML and TOML hazard vectors as well.
       - name: Install the pinned reference canon gem and teptris
         run: |
-          gem install canon -v 0.3.157 --no-document
+          gem install canon -v 0.3.158 --no-document
           gem install teptris -v 0.3.43.0 --no-document
       - name: Run the corpus through the canon adapter
         run: |

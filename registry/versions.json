@@ -33,8 +33,8 @@
       "repo": "leptris/leptris-rs",
       "package": { "registry": "crates.io", "name": "leptris" },
       "version": "1.10.37",
-      "released_status": "behind",
-      "released_version": "1.10.36",
+      "released_status": "current",
+      "released_version": "1.10.37",
       "corpus_tag": null,
       "manifests": [{ "path": "Cargo.toml", "field": "cargo-package-version" }]
     },
@@ -298,9 +298,9 @@
       "language": "ruby",
       "repo": "moxml/canon",
       "package": { "registry": "rubygems", "name": "canon" },
-      "version": "0.3.157",
+      "version": "0.3.158",
       "released_status": "current",
-      "released_version": "0.3.157",
+      "released_version": "0.3.158",
       "corpus_tag": "v0.1.0",
       "manifests": [{ "path": "lib/canon/version.rb", "field": "ruby-version-constant" }]
     },
