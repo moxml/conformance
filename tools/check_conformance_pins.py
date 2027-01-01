@@ -33,13 +33,21 @@ CONSUMERS = {
     "moxml/canon": [
         "scripts/fetch-parity-matrix.sh",
         "scripts/fetch-conformance-views.sh",
+        "scripts/fetch-conformance-corpus.sh",
     ],
     "moxml/canon-rs": [
         "scripts/fetch-parity-matrix.sh",
         "scripts/fetch-conformance-views.sh",
+        "scripts/fetch-conformance-corpus.sh",
     ],
-    "moxml/canon-py": ["scripts/fetch-conformance.sh"],
-    "moxml/canon-ts": ["scripts/fetch-wasm.sh"],
+    "moxml/canon-py": [
+        "scripts/fetch-conformance.sh",
+        "scripts/fetch-conformance-corpus.sh",
+    ],
+    "moxml/canon-ts": [
+        "scripts/fetch-wasm.sh",
+        "scripts/fetch-conformance-corpus.sh",
+    ],
 }
 
 PIN_RE = re.compile(

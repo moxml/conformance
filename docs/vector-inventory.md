@@ -148,7 +148,10 @@ Adopted (tracked copies removed; derived from the pinned corpus by each
 consumer's fetch script; guard rules `wired: true`):
 
 * `moxml/canon` — `spec/fixtures/c14n` via `scripts/fetch-conformance-views.sh`
+  and `spec/fixtures/{jcs_vectors/vectors.json,agent_payload/vectors.json,rdfc10,jsonld}`
+  rendered by `tools/export_fixture_views.py` from the same pinned corpus
 * `moxml/canon-rs` — `tests/fixtures/{conformance.json,html_conformance.json,c14n}`
+  and `tests/fixtures/{jcs_vectors/vectors.json,agent_payload/vectors.json,rdfc10,jsonld}`
   via `scripts/fetch-conformance-views.sh`
 * `moxml/canon-py` — `tests/data/{conformance.json,html_conformance.json}`
   via `scripts/fetch-conformance.sh`
@@ -156,26 +159,23 @@ consumer's fetch script; guard rules `wired: true`):
   and `test/parity-matrix.json` fetched/derived by `scripts/fetch-wasm.sh`
 * generated parity-matrix copies removed earlier in canon-rs, canon-py and canon-ts.
 
-Remaining pending vendored copies (8 rules, adoption still open; fixture
-views are ready from `tools/export_fixture_views.py`):
-`jcs_vectors/vectors.json` and `agent_payload/vectors.json`, the `rdfc10`
-and `jsonld` suites in both `moxml/canon` and `moxml/canon-rs`. The
-upstream `toml-test` external suite stays in both repositories and is not
-a corpus vector (removed from the guard rule list).
+No vendored-fixture rules remain pending: all 17 rules in
+`tools/vendored_vectors.json` are `wired: true`. The upstream `toml-test`
+external suite stays in both canon and canon-rs and is not a corpus
+vector; the canon-only `agent_payload/{a2a,durga}` vectors are tracked
+below.
 
 ## Remaining work (tracked on moxml/conformance#2)
 
-1. Finish consumer adoption for the remaining 8 vendored suites
-   (`jcs_vectors`, `agent_payload`, `rdfc10`, `jsonld` in canon and
-   canon-rs): the corpus-side fixture views are implemented in
-   `tools/export_fixture_views.py`; consumer PRs wire the fetch scripts,
-   delete the tracked copies and flip the `wired: true` flags.
-2. Emit a `moxml-conformance-report/1` artifact per consumer and gate
-   releases on a pinned corpus run: needs runtime conformance adapters
-   (Rust, Python, TypeScript; Ruby canon has the report workflow); the
-   corpus ships only the Ruby reference adapter and the non-canon
-   lxml/preproduced kit adapters.
-3. Migrate canon-only `agent_payload/a2a/signed_receipts_vectors.json`
+1. Runtime corpus reports: canon-rs, canon-py and canon-ts now ship
+   `moxml-conformance-adapter/1` adapters, pinned-corpus
+   `conformance-report.yml` workflows emitting the
+   `moxml-conformance-report/1` artifact, and release gates in their
+   publish workflows (canon-rs `release.yml`, canon-py `release.yml`,
+   canon-ts `publish.yml`). Ruby canon has the report workflow
+   (`conformance-report.yml`); its `release.yml` is Cimas-generated, so
+   the report check must be required on release PRs in branch protection.
+2. Migrate canon-only `agent_payload/a2a/signed_receipts_vectors.json`
    and `agent_payload/durga/delegation_vectors.json` (moxml/canon#524).
 
 All `conformance.json` and `html_conformance.json` sections are in the

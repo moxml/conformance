@@ -29,6 +29,8 @@ class PinCheckerTest(unittest.TestCase):
             def read(self, repo, path):
                 if repo == "moxml/canon-ts":
                     return 'CONFORMANCE_REF="${CONFORMANCE_REF:-0000000000000000000000000000000000000000}"\n'
+                if repo == "moxml/canon-py" and path == "scripts/fetch-conformance-corpus.sh":
+                    return 'CONFORMANCE_REF="${CONFORMANCE_REF:-0000000000000000000000000000000000000000}"\n'
                 if repo == "moxml/canon":
                     return "#!/usr/bin/env bash\n"
                 return 'CORPUS_REF="${CORPUS_REF:-abcdef1234567890abcdef1234567890abcdef12}"\n'
@@ -37,6 +39,8 @@ class PinCheckerTest(unittest.TestCase):
         self.assertIn(("moxml/canon-ts", "scripts/fetch-wasm.sh", "pin"), details)
         self.assertIn(("moxml/canon", "scripts/fetch-parity-matrix.sh", "pin"), details)
         self.assertIn(("moxml/canon", "scripts/fetch-conformance-views.sh", "pin"), details)
+        self.assertIn(("moxml/canon", "scripts/fetch-conformance-corpus.sh", "pin"), details)
+        self.assertIn(("moxml/canon-py", "scripts/fetch-conformance-corpus.sh", "pin"), details)
 
     def test_missing_file_is_skipped(self):
         class Source:

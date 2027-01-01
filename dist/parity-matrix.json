@@ -1291,7 +1291,7 @@
       "name": "Ruby canon",
       "package": "canon",
       "repo": "moxml/canon",
-      "version": "0.3.160"
+      "version": "0.3.161"
     },
     "rust": {
       "check": "tests/parity_surface.rs",
