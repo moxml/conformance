@@ -7,7 +7,7 @@
     "version": "0.1.0",
     "tag": "v0.1.0",
     "tag_status": "pending-owner-release",
-    "fallback_commit": "e4b9895e5ff141adb0cdfefe66f39f139f126d13",
+    "fallback_commit": "2675f7f9797ecdb214548ffad895b87fc228bf19",
     "note": "The v0.1.0 tag is owner-gated; consumers pin fallback_commit until the tag is created. The corpus digest covers corpus.json, manifests/ and vectors/ only, so tooling-only commits do not change it."
   },
   "packages": [
