@@ -1,0 +1,1547 @@
+{
+  "schema": "moxml-conformance-manifest/1",
+  "family": "hazard",
+  "corpus_version": "0.1.0",
+  "title": "Adversarial and hazard vectors (poison graphs, depth bombs, entity expansion, zip bombs, size limits)",
+  "description": "Bounded-resource conformance vectors (moxml/conformance#5): every case states the expected deterministic structured error naming the limit (or the non-resolution output for external entities), with bounded time and memory expectations. Hazard cases are capability-gated by hazard/<class> tokens so partial implementations report skips rather than false passes.",
+  "spec": {
+    "standard": "canon hazard limits (moxml/canon#449) + referenced standards",
+    "section": "entity expansion, external entities, nesting depth, node count, file size, alias expansion, TOML/CBOR/RDFC/JSON-LD limits, ZIP package limits, streaming buffer"
+  },
+  "provenance": {
+    "source": "moxml/conformance hazard vectors (moxml/conformance#5), derived from the canon hazard audit (moxml/canon#449) and the named standards",
+    "note": "Expected errors are the canonical limit names mapped across engine/moxml/canon in the README; see the limit-name mapping table."
+  },
+  "license": "BSD-2-Clause",
+  "cases": [
+    {
+      "id": "hazard/cbor-depth-bomb",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8949 (CBOR) + canon CBOR hazard limits",
+        "section": "MAX_DEPTH 128 / MAX_NODES 1,000,000",
+        "url": "https://www.rfc-editor.org/rfc/rfc8949.html"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/hazard/cbor-depth-bomb/input.cbor",
+          "sha256": "2b0fdd6bcd256fb4894939f4f3837d50a7faa24b441d6ad5824a56622ae752e0",
+          "bytes": 201,
+          "media_type": "application/cbor",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "limit",
+          "code": "CANON_MAX_CBOR_DEPTH",
+          "limit_type": "cbor_depth"
+        }
+      },
+      "options": {
+        "format": "cbor"
+      },
+      "capabilities": [
+        "format/cbor",
+        "hazard/cbor",
+        "hazard/depth",
+        "operation/canonicalize",
+        "spec/rfc8949"
+      ],
+      "hazard": true,
+      "limits": {
+        "max_memory_bytes": 268435456,
+        "max_seconds": 10
+      },
+      "provenance": {
+        "source": "deep CBOR array probe (canon CBOR MAX_DEPTH = 128)"
+      }
+    },
+    {
+      "id": "hazard/cbor-duplicate-map-key",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8949 (CBOR) + canon CBOR hazard limits",
+        "section": "MAX_DEPTH 128 / MAX_NODES 1,000,000",
+        "url": "https://www.rfc-editor.org/rfc/rfc8949.html"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/hazard/cbor-duplicate-map-key/input.cbor",
+          "sha256": "c54bc636361c1c2b3c5ae000daaff6ed420ec5d31fc4e54af4426b0ba8da0191",
+          "bytes": 5,
+          "media_type": "application/cbor",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "duplicate_key"
+        }
+      },
+      "options": {
+        "format": "cbor"
+      },
+      "capabilities": [
+        "format/cbor",
+        "hazard/cbor",
+        "hazard/duplicate-keys",
+        "operation/canonicalize",
+        "spec/rfc8949"
+      ],
+      "hazard": true,
+      "limits": {
+        "max_memory_bytes": 268435456,
+        "max_seconds": 10
+      },
+      "provenance": {
+        "source": "RFC 8949 §4.2.1 duplicate map key probe"
+      }
+    },
+    {
+      "id": "hazard/cbor-node-count-bomb",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8949 (CBOR) + canon CBOR hazard limits",
+        "section": "MAX_DEPTH 128 / MAX_NODES 1,000,000",
+        "url": "https://www.rfc-editor.org/rfc/rfc8949.html"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/hazard/cbor-node-count-bomb/input.cbor",
+          "sha256": "0392e8aa55b5a903075e165a3a9f18d1eaebb5dff4d35fd9e3776b61e18b6043",
+          "bytes": 1000006,
+          "media_type": "application/cbor",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "limit",
+          "code": "CANON_MAX_CBOR_NODES",
+          "limit_type": "cbor_nodes"
+        }
+      },
+      "options": {
+        "format": "cbor"
+      },
+      "capabilities": [
+        "format/cbor",
+        "hazard/cbor",
+        "hazard/node-count",
+        "operation/canonicalize",
+        "spec/rfc8949"
+      ],
+      "hazard": true,
+      "limits": {
+        "max_memory_bytes": 268435456,
+        "max_seconds": 45
+      },
+      "provenance": {
+        "source": "CBOR item count probe (canon CBOR MAX_NODES = 1,000,000)"
+      }
+    },
+    {
+      "id": "hazard/html-depth-bomb",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "HTML canonical form (canon) + hazard limits",
+        "section": "source nesting scan / node count"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/hazard/html-depth-bomb/input.html",
+          "sha256": "fbc931fc905941710a078927f7a60db476cf012de2af38adcf9647cf1d7ade65",
+          "bytes": 13227,
+          "media_type": "text/html",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "limit",
+          "code": "CANON_MAX_DEPTH",
+          "limit_type": "document_depth"
+        }
+      },
+      "options": {
+        "format": "html"
+      },
+      "capabilities": [
+        "format/html",
+        "hazard/depth",
+        "operation/canonicalize"
+      ],
+      "hazard": true,
+      "limits": {
+        "max_memory_bytes": 268435456,
+        "max_seconds": 10
+      },
+      "provenance": {
+        "source": "deep HTML nesting probe (canon source nesting scanner)"
+      }
+    },
+    {
+      "id": "hazard/html-node-count-bomb",
+      "operation": "parse",
+      "spec": {
+        "standard": "HTML canonical form (canon) + hazard limits",
+        "section": "source nesting scan / node count"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/hazard/html-node-count-bomb/input.html",
+          "sha256": "d59709d2f6aebcdb4284a0dff7c04c253e5c968b8a22e055204d479c0d676d33",
+          "bytes": 88026,
+          "media_type": "text/html",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "limit",
+          "code": "CANON_MAX_NODE_COUNT",
+          "limit_type": "node_count"
+        }
+      },
+      "options": {
+        "format": "html"
+      },
+      "capabilities": [
+        "format/html",
+        "hazard/node-count",
+        "operation/parse"
+      ],
+      "hazard": true,
+      "limits": {
+        "max_memory_bytes": 268435456,
+        "max_seconds": 15
+      },
+      "provenance": {
+        "source": "HTML node count probe (canon HTML node limit)"
+      }
+    },
+    {
+      "id": "hazard/json-depth-bomb",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "§3.1–§3.2 (strict input)",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/hazard/json-depth-bomb/input.json",
+          "sha256": "86c2bf882fec7f21027dd3adfc02c7c73873de5e41fd4d9ed6fce6094a19bc82",
+          "bytes": 2001,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "limit",
+          "code": "CANON_MAX_DEPTH",
+          "limit_type": "document_depth"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs"
+      },
+      "capabilities": [
+        "format/json",
+        "hazard/depth",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": true,
+      "limits": {
+        "max_memory_bytes": 268435456,
+        "max_seconds": 10
+      },
+      "provenance": {
+        "source": "deep JSON nesting probe (canon hazard audit moxml/canon#449)"
+      },
+      "notes": "The JSON engine accepts at most 999 container levels."
+    },
+    {
+      "id": "hazard/json-duplicate-key",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "§3.1–§3.2 (strict input)",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/hazard/json-duplicate-key/input.json",
+          "sha256": "1c53ee0df7b12fd4d65b976120c7fa6b847dc41dffd7f0331c3237a1ceab1756",
+          "bytes": 13,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "duplicate_key"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs"
+      },
+      "capabilities": [
+        "format/json",
+        "hazard/duplicate-keys",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": true,
+      "limits": {
+        "max_memory_bytes": 268435456,
+        "max_seconds": 10
+      },
+      "provenance": {
+        "source": "I-JSON / RFC 8785 strict input hazard probe (moxml/canon#449)"
+      }
+    },
+    {
+      "id": "hazard/json-huge-integer",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "§3.1–§3.2 (strict input)",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/hazard/json-huge-integer/input.json",
+          "sha256": "ee825a6b803b8c559f4ee311b23736dbc4b315351ce4b34ff75df0228b589b44",
+          "bytes": 18,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "integer_out_of_range"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs"
+      },
+      "capabilities": [
+        "format/json",
+        "hazard/integer-range",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": true,
+      "limits": {
+        "max_memory_bytes": 268435456,
+        "max_seconds": 10
+      },
+      "provenance": {
+        "source": "I-JSON / RFC 8785 strict input hazard probe (moxml/canon#449)"
+      }
+    },
+    {
+      "id": "hazard/json-invalid-utf8",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "§3.1–§3.2 (strict input)",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/hazard/json-invalid-utf8/input.json",
+          "sha256": "789f2496db4009e2b9fbea2591c5167813e95493620226e4729b6a9a923a5402",
+          "bytes": 9,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "invalid_utf8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs"
+      },
+      "capabilities": [
+        "format/json",
+        "hazard/utf8",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": true,
+      "limits": {
+        "max_memory_bytes": 268435456,
+        "max_seconds": 10
+      },
+      "provenance": {
+        "source": "I-JSON / RFC 8785 strict input hazard probe (moxml/canon#449)"
+      }
+    },
+    {
+      "id": "hazard/json-lone-surrogate",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "§3.1–§3.2 (strict input)",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/hazard/json-lone-surrogate/input.json",
+          "sha256": "d6b17f36548f28d623847997546200dd6e58c682c7cba09be743ca7926d7fe7e",
+          "bytes": 14,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "lone_surrogate"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs"
+      },
+      "capabilities": [
+        "format/json",
+        "hazard/utf8",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": true,
+      "limits": {
+        "max_memory_bytes": 268435456,
+        "max_seconds": 10
+      },
+      "provenance": {
+        "source": "I-JSON / RFC 8785 strict input hazard probe (moxml/canon#449)"
+      }
+    },
+    {
+      "id": "hazard/json-nan-overflow",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "§3.1–§3.2 (strict input)",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/hazard/json-nan-overflow/input.json",
+          "sha256": "a844476cdcca918383dd7ed3ef8bf750b95bbe7abc750e6c39f85b03eca87b7a",
+          "bytes": 7,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "non_finite"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs"
+      },
+      "capabilities": [
+        "format/json",
+        "hazard/non-finite",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": true,
+      "limits": {
+        "max_memory_bytes": 268435456,
+        "max_seconds": 10
+      },
+      "provenance": {
+        "source": "I-JSON / RFC 8785 strict input hazard probe (moxml/canon#449)"
+      }
+    },
+    {
+      "id": "hazard/json-node-count-bomb",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon contract (JSON input limits)",
+        "section": "max_node_count"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/hazard/json-node-count-bomb/input.json",
+          "sha256": "eb45b258e582810cf9ce379759c862bd84ab884c728a925b9841c2d956399ce6",
+          "bytes": 22001,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "limit",
+          "code": "CANON_MAX_NODE_COUNT",
+          "limit_type": "node_count"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "formatter"
+      },
+      "capabilities": [
+        "format/json",
+        "hazard/node-count",
+        "operation/canonicalize"
+      ],
+      "hazard": true,
+      "limits": {
+        "max_memory_bytes": 268435456,
+        "max_seconds": 15
+      },
+      "provenance": {
+        "source": "canon hazard audit moxml/canon#449 (max_node_count = 10,000)"
+      }
+    },
+    {
+      "id": "hazard/jsonld-depth-bomb",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "W3C JSON-LD 1.1 + canon JSON-LD hazard limits",
+        "section": "MAX_DEPTH 128 / MAX_NODES 1,000,000 / MAX_QUADS 1,000,000 / MAX_CONTEXT_DEPTH 16",
+        "url": "https://www.w3.org/TR/json-ld11-api/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/hazard/jsonld-depth-bomb/input.jsonld",
+          "sha256": "e485003caa703860c619c6b551ec7c25cd24cfc51f3540e12626bf55fb59686a",
+          "bytes": 403,
+          "media_type": "application/ld+json",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "limit",
+          "code": "CANON_MAX_JSONLD_DEPTH",
+          "limit_type": "jsonld_depth"
+        }
+      },
+      "options": {
+        "format": "jsonld"
+      },
+      "capabilities": [
+        "format/jsonld",
+        "hazard/jsonld-depth",
+        "operation/canonicalize",
+        "spec/jsonld-1.1"
+      ],
+      "hazard": true,
+      "limits": {
+        "max_memory_bytes": 268435456,
+        "max_seconds": 10
+      },
+      "provenance": {
+        "source": "deep JSON-LD nesting probe (canon JSON-LD MAX_DEPTH = 128)"
+      }
+    },
+    {
+      "id": "hazard/package-overlapping-entries",
+      "operation": "parse",
+      "spec": {
+        "standard": "ZIP package container (OOXML/ODF/EPUB) + canon package hazard limits",
+        "section": "MAX_PART_COUNT 10,000 / MAX_UNCOMPRESSED_SIZE 64 MiB / MAX_COMPRESSION_RATIO 200",
+        "url": "https://www.w3.org/TR/epub-33/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/hazard/package-overlapping-entries/input.zip",
+          "sha256": "903c052a2bb085cd024da546f5a84f5a1be3f7e7dee64ba4826bb879f9846f26",
+          "bytes": 378,
+          "media_type": "application/zip",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "duplicate_entry"
+        }
+      },
+      "options": {
+        "format": "package"
+      },
+      "capabilities": [
+        "format/package",
+        "hazard/package-unsafe-entry",
+        "operation/parse"
+      ],
+      "hazard": true,
+      "limits": {
+        "max_memory_bytes": 268435456,
+        "max_seconds": 10
+      },
+      "provenance": {
+        "source": "ZIP overlapping/duplicate entry probe (word/document.xml twice)"
+      }
+    },
+    {
+      "id": "hazard/package-part-count-bomb",
+      "operation": "parse",
+      "spec": {
+        "standard": "ZIP package container (OOXML/ODF/EPUB) + canon package hazard limits",
+        "section": "MAX_PART_COUNT 10,000 / MAX_UNCOMPRESSED_SIZE 64 MiB / MAX_COMPRESSION_RATIO 200",
+        "url": "https://www.w3.org/TR/epub-33/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/hazard/package-part-count-bomb/input.zip",
+          "sha256": "83d4e8e7e9efd937b71646466258ff42e0544218b9a9a0a037114534952e40b1",
+          "bytes": 1017926,
+          "media_type": "application/zip",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "limit",
+          "code": "CANON_MAX_PACKAGE_PART_COUNT",
+          "limit_type": "package_part_count"
+        }
+      },
+      "options": {
+        "format": "package"
+      },
+      "capabilities": [
+        "format/package",
+        "hazard/package-zip-bomb",
+        "operation/parse"
+      ],
+      "hazard": true,
+      "limits": {
+        "max_memory_bytes": 268435456,
+        "max_seconds": 15
+      },
+      "provenance": {
+        "source": "ZIP part-count bomb (10,001 entries; MAX_PART_COUNT = 10,000)"
+      }
+    },
+    {
+      "id": "hazard/package-path-traversal",
+      "operation": "parse",
+      "spec": {
+        "standard": "ZIP package container (OOXML/ODF/EPUB) + canon package hazard limits",
+        "section": "MAX_PART_COUNT 10,000 / MAX_UNCOMPRESSED_SIZE 64 MiB / MAX_COMPRESSION_RATIO 200",
+        "url": "https://www.w3.org/TR/epub-33/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/hazard/package-path-traversal/input.zip",
+          "sha256": "e6d19176019f8f0f140689bbd10d67942ca6b80ec377ebbc5c3a3b275b76a9c5",
+          "bytes": 250,
+          "media_type": "application/zip",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "unsafe_entry"
+        }
+      },
+      "options": {
+        "format": "package"
+      },
+      "capabilities": [
+        "format/package",
+        "hazard/package-unsafe-entry",
+        "operation/parse"
+      ],
+      "hazard": true,
+      "limits": {
+        "max_memory_bytes": 268435456,
+        "max_seconds": 10
+      },
+      "provenance": {
+        "source": "ZIP path traversal probe (entry ../evil.xml)"
+      }
+    },
+    {
+      "id": "hazard/package-uncompressed-size-bomb",
+      "operation": "parse",
+      "spec": {
+        "standard": "ZIP package container (OOXML/ODF/EPUB) + canon package hazard limits",
+        "section": "MAX_PART_COUNT 10,000 / MAX_UNCOMPRESSED_SIZE 64 MiB / MAX_COMPRESSION_RATIO 200",
+        "url": "https://www.w3.org/TR/epub-33/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/hazard/package-uncompressed-size-bomb/input.zip",
+          "sha256": "302ded23f209d26f1d06126f3bf1a7ff287c2227897217d7285749d8a4b6a257",
+          "bytes": 328,
+          "media_type": "application/zip",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "limit",
+          "code": "CANON_MAX_PACKAGE_UNCOMPRESSED_SIZE",
+          "limit_type": "package_uncompressed_size"
+        }
+      },
+      "options": {
+        "format": "package"
+      },
+      "capabilities": [
+        "format/package",
+        "hazard/package-zip-bomb",
+        "operation/parse"
+      ],
+      "hazard": true,
+      "limits": {
+        "max_memory_bytes": 268435456,
+        "max_seconds": 15
+      },
+      "provenance": {
+        "source": "ZIP declared-uncompressed-size bomb (central directory declares 80,000,100 bytes > 64 MiB)"
+      },
+      "notes": "The limit is enforced on the declared central-directory sizes before any entry is inflated."
+    },
+    {
+      "id": "hazard/package-zip-bomb-ratio",
+      "operation": "parse",
+      "spec": {
+        "standard": "ZIP package container (OOXML/ODF/EPUB) + canon package hazard limits",
+        "section": "MAX_PART_COUNT 10,000 / MAX_UNCOMPRESSED_SIZE 64 MiB / MAX_COMPRESSION_RATIO 200",
+        "url": "https://www.w3.org/TR/epub-33/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/hazard/package-zip-bomb-ratio/input.zip",
+          "sha256": "ca30d4ba5e181ee4e5503719648978f766596c8bac1dceb6bae9630ba8b70eab",
+          "bytes": 2305,
+          "media_type": "application/zip",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "limit",
+          "code": "CANON_MAX_PACKAGE_COMPRESSION_RATIO",
+          "limit_type": "package_compression_ratio"
+        }
+      },
+      "options": {
+        "format": "package"
+      },
+      "capabilities": [
+        "format/package",
+        "hazard/package-zip-bomb",
+        "operation/parse"
+      ],
+      "hazard": true,
+      "limits": {
+        "max_memory_bytes": 268435456,
+        "max_seconds": 15
+      },
+      "provenance": {
+        "source": "ZIP compression-ratio bomb (2 MiB of zeros deflated; ratio ~1021 > 200)"
+      }
+    },
+    {
+      "id": "hazard/rdfc-collision-blowup",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "W3C RDF Dataset Canonicalization 1.0 (RDFC-1.0)",
+        "section": "§4 (Hash N-Degree Quads work budget; recursion depth)",
+        "url": "https://www.w3.org/TR/rdf-canon/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/hazard/rdfc-collision-blowup/input.nq",
+          "sha256": "bef2f74b085aff4f295991af38aaa2849dc4100bc10309d925540d594934b831",
+          "bytes": 396,
+          "media_type": "application/n-quads",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "limit",
+          "code": "CANON_MAX_RDFC_ITERATIONS",
+          "limit_type": "rdfc_work_budget"
+        }
+      },
+      "options": {
+        "format": "nquads"
+      },
+      "capabilities": [
+        "format/nquads",
+        "hazard/rdfc-work-budget",
+        "operation/canonicalize",
+        "spec/rdfc-1.0"
+      ],
+      "hazard": true,
+      "limits": {
+        "max_memory_bytes": 268435456,
+        "max_seconds": 15
+      },
+      "provenance": {
+        "source": "hash-collision blowup probe: K4,4 bipartite blank-node graph (all first-degree hashes collide)"
+      },
+      "notes": "All a_i and all b_j share first-degree hashes; Hash N-Degree Quads permutations exhaust the work budget in bounded time."
+    },
+    {
+      "id": "hazard/rdfc-deep-blank-node-chain",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "W3C RDF Dataset Canonicalization 1.0 (RDFC-1.0)",
+        "section": "§4 (Hash N-Degree Quads work budget; recursion depth)",
+        "url": "https://www.w3.org/TR/rdf-canon/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/hazard/rdfc-deep-blank-node-chain/input.nq",
+          "sha256": "c8cc86d0152da1dc6dcbaba0a43cc82c1de433e0d8f0aecbb31b195136fe83c0",
+          "bytes": 13822,
+          "media_type": "application/n-quads",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "limit",
+          "code": "CANON_MAX_RDFC_DEPTH",
+          "limit_type": "rdfc_depth"
+        }
+      },
+      "options": {
+        "format": "nquads"
+      },
+      "capabilities": [
+        "format/nquads",
+        "hazard/rdfc-depth",
+        "operation/canonicalize",
+        "spec/rdfc-1.0"
+      ],
+      "hazard": true,
+      "limits": {
+        "max_memory_bytes": 268435456,
+        "max_seconds": 15
+      },
+      "provenance": {
+        "source": "deep blank-node chain probe (canon RDFC MAX_RECURSION_DEPTH = 512)"
+      }
+    },
+    {
+      "id": "hazard/rdfc-poison-clique",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "W3C RDF Dataset Canonicalization 1.0 (RDFC-1.0)",
+        "section": "§4 (Hash N-Degree Quads work budget; recursion depth)",
+        "url": "https://www.w3.org/TR/rdf-canon/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/hazard/rdfc-poison-clique/input.nq",
+          "sha256": "1770da65f66592883fa2fb5e6f852577c39c55f64f988ee654921b0c62d2815e",
+          "bytes": 3400,
+          "media_type": "application/n-quads",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "limit",
+          "code": "CANON_MAX_RDFC_ITERATIONS",
+          "limit_type": "rdfc_work_budget"
+        }
+      },
+      "options": {
+        "format": "nquads"
+      },
+      "capabilities": [
+        "format/nquads",
+        "hazard/rdfc-poison",
+        "operation/canonicalize",
+        "spec/rdfc-1.0"
+      ],
+      "hazard": true,
+      "limits": {
+        "max_memory_bytes": 268435456,
+        "max_seconds": 15
+      },
+      "provenance": {
+        "source": "W3C rdf-canon RDFC-1.0 test suite test074 (poison - Clique Graph)",
+        "url": "https://github.com/w3c/rdf-canon",
+        "commit": "5ffaaa13c0e19a2a2f9e60d0ecd9efaf3edab633"
+      },
+      "license": "W3C-Test-Suite-License OR W3C-3-Clause-BSD"
+    },
+    {
+      "id": "hazard/stream-max-buffer-bytes",
+      "operation": "parse",
+      "spec": {
+        "standard": "moxml streaming pipeline",
+        "section": "PipelineConfig.max_buffer_bytes (1 MiB default)",
+        "url": "https://github.com/moxml/moxml-rs/blob/main/src/pipeline.rs"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/hazard/stream-max-buffer-bytes/input.xml",
+          "sha256": "fef575219da6907ba6bacaad1d4e9ef28ba2d6acf9bc387ec884ed90610cab8a",
+          "bytes": 1048584,
+          "media_type": "application/xml",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "limit",
+          "code": "MOXML_MAX_BUFFER_BYTES",
+          "limit_type": "stream_buffer"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "lane": "stream"
+      },
+      "capabilities": [
+        "format/xml",
+        "hazard/stream-buffer",
+        "operation/parse"
+      ],
+      "hazard": true,
+      "limits": {
+        "max_memory_bytes": 268435456,
+        "max_seconds": 10
+      },
+      "provenance": {
+        "source": "streaming buffer cap probe (moxml-rs PipelineConfig.max_buffer_bytes = 1 MiB)"
+      },
+      "notes": "Tracked blocker: canon's streaming lanes have no max_buffer_bytes knob; the vector is skipped until a streaming adapter (moxml-rs pipeline) declares hazard/stream-buffer."
+    },
+    {
+      "id": "hazard/toml-depth-bomb",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "TOML 1.1 + canon TOML hazard limits",
+        "section": "max_depth / duplicate keys",
+        "url": "https://toml.io/en/v1.1.0"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/hazard/toml-depth-bomb/input.toml",
+          "sha256": "6cb38b90a210274bfdeb2eaa58cbe8ed9307d35373780c0588a0bc50c9ce2864",
+          "bytes": 12006,
+          "media_type": "application/toml",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "limit",
+          "code": "CANON_MAX_TOML_DEPTH",
+          "limit_type": "toml_depth"
+        }
+      },
+      "options": {
+        "format": "toml"
+      },
+      "capabilities": [
+        "format/toml",
+        "hazard/depth",
+        "operation/canonicalize"
+      ],
+      "hazard": true,
+      "limits": {
+        "max_memory_bytes": 268435456,
+        "max_seconds": 10
+      },
+      "provenance": {
+        "source": "deep TOML inline-table probe (canon TOML MAX_DEPTH = 512)"
+      }
+    },
+    {
+      "id": "hazard/toml-duplicate-key",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "TOML 1.1 + canon TOML hazard limits",
+        "section": "max_depth / duplicate keys",
+        "url": "https://toml.io/en/v1.1.0"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/hazard/toml-duplicate-key/input.toml",
+          "sha256": "77325de64b12330fa9169711d7672f0789c6f0a02cd2348c5ef71d648fd04a0a",
+          "bytes": 12,
+          "media_type": "application/toml",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "duplicate_key"
+        }
+      },
+      "options": {
+        "format": "toml"
+      },
+      "capabilities": [
+        "format/toml",
+        "hazard/duplicate-keys",
+        "operation/canonicalize"
+      ],
+      "hazard": true,
+      "limits": {
+        "max_memory_bytes": 268435456,
+        "max_seconds": 10
+      },
+      "provenance": {
+        "source": "TOML duplicate key probe (TOML 1.1 key uniqueness)"
+      }
+    },
+    {
+      "id": "hazard/xml-attribute-entity-bomb",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "W3C Canonical XML 1.1",
+        "section": "§2.4 / §3 (entity and DTD handling)",
+        "url": "https://www.w3.org/TR/xml-c14n11/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/hazard/xml-attribute-entity-bomb/input.xml",
+          "sha256": "e90c96bec71593eca672a7750454c9b008df97c03f85b893b938e508673656d9",
+          "bytes": 701,
+          "media_type": "application/xml",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "limit",
+          "code": "CANON_MAX_ENTITY_EXPANSION",
+          "limit_type": "entity_expansion"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "mode": "c14n"
+      },
+      "capabilities": [
+        "format/xml",
+        "hazard/entity-expansion",
+        "operation/canonicalize",
+        "spec/c14n-1.1"
+      ],
+      "hazard": true,
+      "limits": {
+        "max_memory_bytes": 268435456,
+        "max_seconds": 10
+      },
+      "provenance": {
+        "source": "billion-laughs entity expansion (OWASP / canon hazard audit moxml/canon#449)"
+      },
+      "notes": "Internal entity expansion is bounded before expansion; expected structured limit error, no hang."
+    },
+    {
+      "id": "hazard/xml-billion-laughs",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "W3C Canonical XML 1.1",
+        "section": "§2.4 / §3 (entity and DTD handling)",
+        "url": "https://www.w3.org/TR/xml-c14n11/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/hazard/xml-billion-laughs/input.xml",
+          "sha256": "8f6eff00aa803677aa4f079c83d0c006b9bf3557d14b96ffd47c4a5543f3045d",
+          "bytes": 695,
+          "media_type": "application/xml",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "limit",
+          "code": "CANON_MAX_ENTITY_EXPANSION",
+          "limit_type": "entity_expansion"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "mode": "c14n"
+      },
+      "capabilities": [
+        "format/xml",
+        "hazard/entity-expansion",
+        "operation/canonicalize",
+        "spec/c14n-1.1"
+      ],
+      "hazard": true,
+      "limits": {
+        "max_memory_bytes": 268435456,
+        "max_seconds": 10
+      },
+      "provenance": {
+        "source": "billion-laughs entity expansion (OWASP / canon hazard audit moxml/canon#449)"
+      },
+      "notes": "Internal entity expansion is bounded before expansion; expected structured limit error, no hang."
+    },
+    {
+      "id": "hazard/xml-depth-bomb",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "W3C Canonical XML 1.1",
+        "section": "§2.4 / §3 (entity and DTD handling)",
+        "url": "https://www.w3.org/TR/xml-c14n11/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/hazard/xml-depth-bomb/input.xml",
+          "sha256": "2ab48e0a2726b758db047e73e69da934d84e9cbb9ab27b2e5454ace29cab49e8",
+          "bytes": 2101,
+          "media_type": "application/xml",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "limit",
+          "code": "CANON_MAX_DEPTH",
+          "limit_type": "document_depth"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "mode": "c14n"
+      },
+      "capabilities": [
+        "format/xml",
+        "hazard/depth",
+        "operation/canonicalize",
+        "spec/c14n-1.1"
+      ],
+      "hazard": true,
+      "limits": {
+        "max_memory_bytes": 268435456,
+        "max_seconds": 10
+      },
+      "provenance": {
+        "source": "deep XML nesting probe (canon hazard audit moxml/canon#449)"
+      },
+      "notes": "XML engines cap nesting at 256 levels (leptris LEPTRIS_SAX_MAX_DEPTH / LEPTRIS_IL_MAX_DEPTH); canon clamps max_depth to the engine cap."
+    },
+    {
+      "id": "hazard/xml-external-dtd",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "W3C Canonical XML 1.1",
+        "section": "§2.4 / §3 (entity and DTD handling)",
+        "url": "https://www.w3.org/TR/xml-c14n11/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/hazard/xml-external-dtd/input.xml",
+          "sha256": "34e8f3650e73ccad6e80d2bc336b01f480cb7c955280f332cf0013eec6a351e9",
+          "bytes": 85,
+          "media_type": "application/xml",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/hazard/xml-external-dtd/expected.xml",
+          "sha256": "84530c7cd7d85e387a532baf2f0cc3eaa7a5a936332b5af790098c764be7bd5b",
+          "bytes": 9,
+          "media_type": "application/xml",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "mode": "c14n"
+      },
+      "capabilities": [
+        "format/xml",
+        "hazard/external-entities",
+        "operation/canonicalize",
+        "spec/c14n-1.1"
+      ],
+      "hazard": true,
+      "limits": {
+        "max_memory_bytes": 268435456,
+        "max_seconds": 10
+      },
+      "provenance": {
+        "source": "external DTD subset probe (canon hazard audit moxml/canon#449)"
+      },
+      "normalization": "external DTD subsets are never loaded; the DOCTYPE is not fetched"
+    },
+    {
+      "id": "hazard/xml-external-entity",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "W3C Canonical XML 1.1",
+        "section": "§2.4 / §3 (entity and DTD handling)",
+        "url": "https://www.w3.org/TR/xml-c14n11/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/hazard/xml-external-entity/input.xml",
+          "sha256": "f11ab24bef8ab16997c354f0d0c7e3bb61a558a0fab1d05876ff077b539bee59",
+          "bytes": 91,
+          "media_type": "application/xml",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/hazard/xml-external-entity/expected.xml",
+          "sha256": "771d7286fa91d51736b67f9031875df3404c9b7878e9e138fa287549a8b75776",
+          "bytes": 16,
+          "media_type": "application/xml",
+          "encoding": "base64"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "mode": "c14n"
+      },
+      "capabilities": [
+        "format/xml",
+        "hazard/external-entities",
+        "operation/canonicalize",
+        "spec/c14n-1.1"
+      ],
+      "hazard": true,
+      "limits": {
+        "max_memory_bytes": 268435456,
+        "max_seconds": 15
+      },
+      "provenance": {
+        "source": "XXE external entity probe (canon hazard audit moxml/canon#449)"
+      },
+      "normalization": "external entities are never resolved; the reference stays literal and is escaped as text",
+      "notes": "The output must not contain /etc/passwd content: the SYSTEM entity stays unresolved."
+    },
+    {
+      "id": "hazard/xml-invalid-utf8",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "W3C Canonical XML 1.1",
+        "section": "§2.4 / §3 (entity and DTD handling)",
+        "url": "https://www.w3.org/TR/xml-c14n11/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/hazard/xml-invalid-utf8/input.xml",
+          "sha256": "76333d4cb1dd65f040628ab46ce2a8862d299f6bcc2439406051a03f6a1c930d",
+          "bytes": 9,
+          "media_type": "application/xml",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "invalid_utf8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "mode": "c14n"
+      },
+      "capabilities": [
+        "format/xml",
+        "hazard/utf8",
+        "operation/canonicalize",
+        "spec/c14n-1.1"
+      ],
+      "hazard": true,
+      "limits": {
+        "max_memory_bytes": 268435456,
+        "max_seconds": 10
+      },
+      "provenance": {
+        "source": "malformed UTF-8 XML probe"
+      }
+    },
+    {
+      "id": "hazard/xml-size-limit",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "W3C Canonical XML 1.1",
+        "section": "§2.4 / §3 (entity and DTD handling)",
+        "url": "https://www.w3.org/TR/xml-c14n11/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/hazard/xml-size-limit/input.xml",
+          "sha256": "4e565b525389abdf82529f3cc26bdc306a6a63852181e3c0aaf918c67ecef7dc",
+          "bytes": 5242888,
+          "media_type": "application/xml",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "limit",
+          "code": "CANON_MAX_FILE_SIZE",
+          "limit_type": "file_size"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "mode": "c14n"
+      },
+      "capabilities": [
+        "format/xml",
+        "hazard/size",
+        "operation/canonicalize",
+        "spec/c14n-1.1"
+      ],
+      "hazard": true,
+      "limits": {
+        "max_memory_bytes": 268435456,
+        "max_seconds": 20
+      },
+      "provenance": {
+        "source": "oversized document probe (CANON_MAX_FILE_SIZE = 5,242,880 bytes)"
+      },
+      "notes": "Input is 5,242,889 bytes, one byte class past the 5 MiB default cap."
+    },
+    {
+      "id": "hazard/yaml-alias-bomb",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "YAML 1.2 + canon alias expansion guard",
+        "section": "max_node_count / max_depth",
+        "url": "https://yaml.org/spec/1.2.2/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/hazard/yaml-alias-bomb/input.yaml",
+          "sha256": "2a4ef0cc455766042fae2e8e052a46091ece130960e7effa2d1b8e2e98fee7ee",
+          "bytes": 556,
+          "media_type": "application/yaml",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "limit",
+          "code": "CANON_MAX_NODE_COUNT",
+          "limit_type": "node_count"
+        }
+      },
+      "options": {
+        "format": "yaml"
+      },
+      "capabilities": [
+        "format/yaml",
+        "hazard/node-count",
+        "hazard/yaml-alias",
+        "operation/canonicalize"
+      ],
+      "hazard": true,
+      "limits": {
+        "max_memory_bytes": 268435456,
+        "max_seconds": 10
+      },
+      "provenance": {
+        "source": "YAML anchor/alias bomb probe (canon hazard audit moxml/canon#449)"
+      },
+      "notes": "The alias-expanded node graph is counted against max_node_count."
+    },
+    {
+      "id": "hazard/yaml-cyclic-alias",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "YAML 1.2 + canon alias expansion guard",
+        "section": "max_node_count / max_depth",
+        "url": "https://yaml.org/spec/1.2.2/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/hazard/yaml-cyclic-alias/input.yaml",
+          "sha256": "ece46337bc8fa6ae616ec1fda33e30ae9d3be6b066e26f87fc669cbb3d7c4056",
+          "bytes": 13,
+          "media_type": "application/yaml",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "limit",
+          "code": "CANON_MAX_DEPTH",
+          "limit_type": "document_depth"
+        }
+      },
+      "options": {
+        "format": "yaml"
+      },
+      "capabilities": [
+        "format/yaml",
+        "hazard/depth",
+        "hazard/yaml-alias",
+        "operation/canonicalize"
+      ],
+      "hazard": true,
+      "limits": {
+        "max_memory_bytes": 268435456,
+        "max_seconds": 10
+      },
+      "provenance": {
+        "source": "cyclic YAML anchor probe (canon hazard audit moxml/canon#449)"
+      }
+    },
+    {
+      "id": "hazard/yaml-depth-bomb",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "YAML 1.2 + canon alias expansion guard",
+        "section": "max_node_count / max_depth",
+        "url": "https://yaml.org/spec/1.2.2/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/hazard/yaml-depth-bomb/input.yaml",
+          "sha256": "964b6414ee2fc777c17854848cae098e6df978c277a5eb77f00560ad784aacb1",
+          "bytes": 1215492,
+          "media_type": "application/yaml",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "limit",
+          "code": "CANON_MAX_DEPTH",
+          "limit_type": "document_depth"
+        }
+      },
+      "options": {
+        "format": "yaml"
+      },
+      "capabilities": [
+        "format/yaml",
+        "hazard/depth",
+        "operation/canonicalize"
+      ],
+      "hazard": true,
+      "limits": {
+        "max_memory_bytes": 268435456,
+        "max_seconds": 10
+      },
+      "provenance": {
+        "source": "deep YAML nesting probe (canon hazard audit moxml/canon#449)"
+      }
+    },
+    {
+      "id": "hazard/yaml-multidoc-bomb",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "YAML 1.2 multi-document streams",
+        "section": "max_documents",
+        "url": "https://yaml.org/spec/1.2.2/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/hazard/yaml-multidoc-bomb/input.yaml",
+          "sha256": "83bd3dd1a6ff55ea80854cd696f7210ccc958c39e7f7bd24cf076eae4296537f",
+          "bytes": 4000004,
+          "media_type": "application/yaml",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "limit",
+          "code": "CANON_MAX_MULTIDOC_DOCUMENTS",
+          "limit_type": "multidoc_documents"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "lane": "multidoc"
+      },
+      "capabilities": [
+        "format/yaml",
+        "hazard/multidoc",
+        "operation/canonicalize"
+      ],
+      "hazard": true,
+      "limits": {
+        "max_memory_bytes": 268435456,
+        "max_seconds": 30
+      },
+      "provenance": {
+        "source": "YAML multi-document stream bomb (1,000,001 documents; canon MAX_DOCUMENTS = 1,000,000)"
+      }
+    },
+    {
+      "id": "hazard/yaml-node-count-bomb",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "YAML 1.2 + canon alias expansion guard",
+        "section": "max_node_count / max_depth",
+        "url": "https://yaml.org/spec/1.2.2/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/hazard/yaml-node-count-bomb/input.yaml",
+          "sha256": "3556ee3a0384b003129b2091370fadd313999c8cf51845ac76a32ea1663a42bc",
+          "bytes": 87890,
+          "media_type": "application/yaml",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "limit",
+          "code": "CANON_MAX_NODE_COUNT",
+          "limit_type": "node_count"
+        }
+      },
+      "options": {
+        "format": "yaml"
+      },
+      "capabilities": [
+        "format/yaml",
+        "hazard/node-count",
+        "operation/canonicalize"
+      ],
+      "hazard": true,
+      "limits": {
+        "max_memory_bytes": 268435456,
+        "max_seconds": 15
+      },
+      "provenance": {
+        "source": "YAML node count probe (canon hazard audit moxml/canon#449)"
+      }
+    }
+  ]
+}
