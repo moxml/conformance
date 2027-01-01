@@ -119,12 +119,12 @@ fails the conformance skew workflow.
 ## Remaining work (tracked on moxml/conformance#2)
 
 1. Migrate the remaining `patch` section of `conformance.json`
-   (`patch_generate`, `patch_apply`, `merge_apply`, `merge_generate`;
-   118 rows); patch needs dedicated `patch`/`merge-patch` operation
-   vocabulary in the manifest schema and adapter handlers (`patch`
-   generation/application), while the `verify` and `diff` handlers are
-   already in the reference adapter and cover `equivalence`, `diffs` and
-   `semantic-diff`.
+   (`patch_generate` 33, `patch_apply` 37, `merge_apply` 12,
+   `merge_generate` 7; 89 rows); patch needs dedicated
+   `patch`/`merge-patch` operation vocabulary in the manifest schema and
+   adapter handlers (`patch` generation/application), while the `verify`
+   and `diff` handlers are already in the reference adapter and cover
+   `equivalence`, `diffs` and `semantic-diff`.
 2. Wire each consumer to fetch the pinned corpus and derive its test data
    (`tools/check_no_vendored_vectors.py --enforce`), then delete the local
    copies listed above and flip the `wired` flags.
