@@ -12,7 +12,7 @@ Single source: `registry/standards-horizon.json` (moxml/conformance#4). Coverage
 - Next review due: 2027-04-01
 - Owner: moxml conformance maintainers
 - Process: `docs/standards-horizon-review.md`
-- Corpus: version 0.1.0, digest `sha256:9e8bb2ca1a3dd87b3ba45b919b61fac5efaf9cec3ef25fdde10ed366d8237a9e`
+- Corpus: version 0.1.0, digest `sha256:31cf3f0902ce084d399e091bd2d46b4616a4cfc5b1ead471256d16e4275b2198`
 
 ## Coverage summary
 

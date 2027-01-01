@@ -2,10 +2,10 @@
   "schema": "moxml-conformance-manifest/1",
   "family": "xml-c14n",
   "corpus_version": "0.1.0",
-  "title": "W3C XML Canonicalization 1.0/1.1, Exclusive C14N and subset canonicalization",
+  "title": "W3C XML Canonicalization 1.0/1.1, Exclusive C14N, subset canonicalization and canon W1.1 comparison form",
   "spec": {
-    "standard": "W3C Canonical XML 1.1 / Exclusive XML Canonicalization 1.0",
-    "section": "§2–§4; Exclusive C14N §3",
+    "standard": "W3C Canonical XML 1.1 / Exclusive XML Canonicalization 1.0 / canon XML canonical form (W1.1)",
+    "section": "W3C C14N §2–§4; Exclusive C14N §3; canon W1.1 comparison-and-digest form",
     "url": "https://www.w3.org/TR/xml-c14n11/"
   },
   "provenance": {
@@ -53,6 +53,49 @@
         "format": "xml",
         "mode": "c14n",
         "with_comments": false
+      }
+    },
+    {
+      "id": "xml-c14n/canon-comparison-start-end-tags",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon XML canonical form (W1.1)",
+        "section": "§1 comparison-and-digest canonical form (blank-run normalization; DTD ATTLIST defaults off by default)",
+        "url": "https://github.com/moxml/canon/blob/main/docs/_references/xml-canonical-form.adoc"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/xml-c14n/canon-comparison-start-end-tags/input.xml",
+          "sha256": "499aa7b6fccf4827e69eaf059b1f3daa321021f45170b570635cf93eb50d17e6",
+          "bytes": 571,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/xml-c14n/canon-comparison-start-end-tags/expected.xml",
+          "sha256": "a0124555a29ba42e6459a55bc392ecf32b0e3c40f3a1506c3c84988d6a60c395",
+          "bytes": 372,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "mode": "c14n",
+        "with_comments": false
+      },
+      "capabilities": [
+        "format/xml",
+        "operation/canonicalize",
+        "spec/canon-c14n-w1.1"
+      ],
+      "hazard": false,
+      "normalization": "canon's comparison-and-digest canonical form drops inter-element indentation blank runs (libxml2 XML_PARSE_NOBLANKS / libleptris DROP_WS_TEXT) and does not materialize DTD ATTLIST default attributes by default. The W3C C14N 1.1 §3.3 canonical form is the separate w3c-example-3-3-start-end-tags vector (W3C specification bytes).",
+      "provenance": {
+        "source": "moxml/canon spec/fixtures/c14n example-3.3-start-end-tags rendered through canon's comparison canonical form",
+        "note": "canon docs/_references/xml-canonical-form.adoc §1"
       }
     },
     {
@@ -209,6 +252,7 @@
       "capabilities": [
         "format/xml",
         "operation/canonicalize",
+        "selection/xpath-subset",
         "spec/exc-c14n"
       ],
       "hazard": false,
@@ -338,6 +382,7 @@
       "capabilities": [
         "format/xml",
         "operation/canonicalize",
+        "selection/xpath-subset",
         "spec/c14n-subset"
       ],
       "hazard": false,
@@ -380,6 +425,7 @@
       "capabilities": [
         "format/xml",
         "operation/canonicalize",
+        "selection/xpath-subset",
         "spec/c14n-subset"
       ],
       "hazard": false,
@@ -398,7 +444,7 @@
       "operation": "canonicalize",
       "spec": {
         "standard": "W3C Canonical XML 1.0 / 1.1",
-        "section": "§3.1 (PIs and comments)",
+        "section": "§3.1 (PIs and comments) — W3C specification bytes",
         "url": "https://www.w3.org/TR/xml-c14n11/"
       },
       "inputs": {
@@ -422,6 +468,7 @@
       "capabilities": [
         "format/xml",
         "operation/canonicalize",
+        "profile/spec-bytes",
         "spec/c14n-1.0",
         "spec/c14n-1.1"
       ],
@@ -435,14 +482,15 @@
         "mode": "c14n",
         "with_comments": false
       },
-      "license": "W3C-Test-Suite-License OR W3C-3-Clause-BSD"
+      "license": "W3C-Test-Suite-License OR W3C-3-Clause-BSD",
+      "normalization": "W3C specification bytes: comments removed, PI data and whitespace preserved, document-level PIs in document order. Implementation must claim profile/spec-bytes."
     },
     {
       "id": "xml-c14n/w3c-example-3-3-start-end-tags",
       "operation": "canonicalize",
       "spec": {
         "standard": "W3C Canonical XML 1.0 / 1.1",
-        "section": "§3.3 (start/end tags)",
+        "section": "§3.3 (start/end tags) — W3C specification bytes",
         "url": "https://www.w3.org/TR/xml-c14n11/"
       },
       "inputs": {
@@ -457,8 +505,8 @@
       "expected": {
         "output": {
           "path": "vectors/xml-c14n/w3c-example-3-3-start-end-tags/expected.xml",
-          "sha256": "a0124555a29ba42e6459a55bc392ecf32b0e3c40f3a1506c3c84988d6a60c395",
-          "bytes": 372,
+          "sha256": "6d1a7eb245e25525f5e231e94dcf7abd49d18b1734f3865c5e91259ff9b57a43",
+          "bytes": 463,
           "media_type": "application/xml",
           "encoding": "utf-8"
         }
@@ -466,20 +514,22 @@
       "capabilities": [
         "format/xml",
         "operation/canonicalize",
+        "profile/spec-bytes",
         "spec/c14n-1.0",
         "spec/c14n-1.1"
       ],
       "hazard": false,
       "provenance": {
-        "source": "W3C Canonical XML test example (moxml/canon spec/fixtures/c14n)",
-        "note": "W3C Canonical XML example 3.1/3.3 (example-3.3-start-end-tags); expected canonical form without the fixture's trailing newline"
+        "source": "W3C Canonical XML 1.1 §3.3 example (specification canonical form; verified byte-for-byte against libxml2 2.9.13 xmllint --c14n and the REC text)",
+        "url": "https://www.w3.org/TR/xml-c14n11/#Example-3.3"
       },
       "options": {
         "format": "xml",
         "mode": "c14n",
         "with_comments": false
       },
-      "license": "W3C-Test-Suite-License OR W3C-3-Clause-BSD"
+      "license": "W3C-Test-Suite-License OR W3C-3-Clause-BSD",
+      "normalization": "W3C specification bytes: inter-element whitespace is retained and DTD ATTLIST default attributes are applied (e9 attr=\"default\"). Implementation must claim profile/spec-bytes."
     },
     {
       "id": "xml-c14n/xml-attributes",

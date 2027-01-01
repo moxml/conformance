@@ -19,15 +19,15 @@
     },
     {
       "id": "xml-c14n",
-      "title": "W3C XML Canonicalization 1.0/1.1, Exclusive C14N and subset canonicalization",
+      "title": "W3C XML Canonicalization 1.0/1.1, Exclusive C14N, subset canonicalization and canon W1.1 comparison form",
       "manifest": "manifests/xml-c14n.json",
-      "case_count": 12,
+      "case_count": 13,
       "hazard_count": 0,
       "operations": [
         "canonicalize",
         "digest"
       ],
-      "spec": "W3C Canonical XML 1.1 / Exclusive XML Canonicalization 1.0"
+      "spec": "W3C Canonical XML 1.1 / Exclusive XML Canonicalization 1.0 / canon XML canonical form (W1.1)"
     },
     {
       "id": "rdfc10",
