@@ -121,17 +121,42 @@ Consumers that still need the legacy `conformance.json` /
 `html_conformance.json` JSON views can derive them from the pinned corpus
 with `tools/export_legacy_views.py --corpus CORPUS --out-dir DIR` (the
 exporter reconstructs the ledger rows from manifests and vectors; the
-output equals the original canon-rs ledger files byte-for-byte in content,
-so consumer test suites run unchanged against untracked fetched views).
+output is deep-equal to the original canon-rs ledger files, so consumer
+test suites run unchanged against untracked fetched views). The exporter
+can also reconstruct the W3C C14N example fixtures (`--c14n-dir`).
+
+Adopted (tracked copies removed; derived from the pinned corpus by each
+consumer's fetch script; guard rules `wired: true`):
+
+* `moxml/canon` — `spec/fixtures/c14n` via `scripts/fetch-conformance-views.sh`
+* `moxml/canon-rs` — `tests/fixtures/{conformance.json,html_conformance.json,c14n}`
+  via `scripts/fetch-conformance-views.sh`
+* `moxml/canon-py` — `tests/data/{conformance.json,html_conformance.json}`
+  via `scripts/fetch-conformance.sh`
+* `moxml/canon-ts` — client-side `test/data/{conformance.json,html_conformance.json}`
+  and `test/parity-matrix.json` fetched/derived by `scripts/fetch-wasm.sh`
+* generated parity-matrix copies removed earlier in canon-rs, canon-py and canon-ts.
+
+Remaining pending vendored copies (8 rules, adoption still open):
+`jcs_vectors/vectors.json` and `agent_payload/vectors.json`, the `rdfc10`
+and `jsonld` suites in both `moxml/canon` and `moxml/canon-rs`. The
+upstream `toml-test` external suite stays in both repositories and is not
+a corpus vector (removed from the guard rule list).
 
 ## Remaining work (tracked on moxml/conformance#2)
 
-1. Wire each consumer to fetch the pinned corpus and derive its test data
-   (`tools/check_no_vendored_vectors.py --enforce`), then delete the local
-   copies listed above and flip the `wired` flags.
-2. Add the per-consumer pin-bump CI lane described in
-   `docs/pin-bump.md`.
+1. Finish consumer adoption for the remaining 8 vendored suites
+   (`jcs_vectors`, `agent_payload`, `rdfc10`, `jsonld` in canon and
+   canon-rs): corpus-derived fixture views plus deletion and `wired: true`
+   flag flips (the ledger views, C14N fixtures and parity matrices are
+   adopted).
+2. Emit a `moxml-conformance-report/1` artifact per consumer and gate
+   releases on a pinned corpus run: needs runtime conformance adapters
+   (Ruby, Rust, Python, TypeScript); the corpus ships only the Ruby
+   reference adapter and the non-canon lxml/preproduced kit adapters.
+3. Add the per-consumer pin-bump CI lane described in
+   `docs/pin-bump.md` (the pins themselves were refreshed to the synced
+   conformance ref in each consumer PR).
 
-All `conformance.json` and `html_conformance.json` sections are now in the
-corpus: the ledger migration is complete (17 families, 947 cases); only
-the consumer adoption above and the pin-bump lane remain.
+All `conformance.json` and `html_conformance.json` sections are in the
+corpus: the ledger migration is complete (17 families, 947 cases).
