@@ -1,33 +1,31 @@
 {
   "schema": "moxml-vendored-vectors/1",
-  "description": "Corpus vector families that are (or were) vendored in consumer repositories (moxml/conformance#2). tools/check_no_vendored_vectors.py audits this list; wired=true rules fail the audit/skew check when a tracked copy reappears.",
+  "description": "Corpus vector families that are (or were) vendored in consumer repositories (moxml/conformance#2). tools/check_no_vendored_vectors.py audits this list; wired=true rules fail the audit/skew check when a tracked copy reappears. External upstream suites (e.g. toml-test) are not corpus vectors and are not listed here; they stay in the consumers.",
   "repos": {
     "moxml/canon": [
-      { "path": "spec/fixtures/jcs_vectors/vectors.json", "family": "jcs", "wired": false, "note": "migrated to corpus jcs family" },
-      { "path": "spec/fixtures/agent_payload/vectors.json", "family": "signing-preimages", "wired": false, "note": "migrated to corpus signing-preimages family" },
-      { "path": "spec/fixtures/rdfc10", "family": "rdfc10", "wired": false, "note": "migrated to corpus rdfc10 family" },
-      { "path": "spec/fixtures/jsonld", "family": "jsonld11", "wired": false, "note": "migrated to corpus jsonld11 and jsonld12 families" },
-      { "path": "spec/fixtures/c14n", "family": "xml-c14n", "wired": false, "note": "migrated to corpus xml-c14n family" },
-      { "path": "spec/fixtures/toml", "family": "toml", "wired": false, "note": "external toml-test suite; the corpus toml family carries the canonical rows" }
+      { "path": "spec/fixtures/jcs_vectors/vectors.json", "family": "jcs", "wired": false, "note": "migrated to corpus jcs family; adoption pending" },
+      { "path": "spec/fixtures/agent_payload/vectors.json", "family": "signing-preimages", "wired": false, "note": "migrated to corpus signing-preimages family; adoption pending" },
+      { "path": "spec/fixtures/rdfc10", "family": "rdfc10", "wired": false, "note": "migrated to corpus rdfc10 family; adoption pending" },
+      { "path": "spec/fixtures/jsonld", "family": "jsonld11", "wired": false, "note": "migrated to corpus jsonld11 and jsonld12 families; adoption pending" },
+      { "path": "spec/fixtures/c14n", "family": "xml-c14n", "wired": true, "note": "removed; derived from the pinned corpus by scripts/fetch-conformance-views.sh" }
     ],
     "moxml/canon-rs": [
-      { "path": "tests/fixtures/jcs_vectors/vectors.json", "family": "jcs", "wired": false, "note": "migrated to corpus jcs family" },
-      { "path": "tests/fixtures/agent_payload/vectors.json", "family": "signing-preimages", "wired": false, "note": "migrated to corpus signing-preimages family" },
-      { "path": "tests/fixtures/rdfc10", "family": "rdfc10", "wired": false, "note": "migrated to corpus rdfc10 family" },
-      { "path": "tests/fixtures/jsonld", "family": "jsonld11", "wired": false, "note": "migrated to corpus jsonld11 family" },
-      { "path": "tests/fixtures/c14n", "family": "xml-c14n", "wired": false, "note": "migrated to corpus xml-c14n family" },
-      { "path": "tests/fixtures/toml", "family": "toml", "wired": false, "note": "external toml-test suite; the corpus toml family carries the canonical rows" },
-      { "path": "tests/fixtures/conformance.json", "family": "canon-cross-runtime", "wired": false, "note": "migrated (all sections); local copy removal pending the adoption PR" },
-      { "path": "tests/fixtures/html_conformance.json", "family": "html-canonical", "wired": false, "note": "migrated to html-canonical and equivalence; local copy removal pending the adoption PR" },
-      { "path": "tests/fixtures/parity_matrix.json", "family": "parity-matrix", "wired": false, "note": "removed by the canon-rs parity PR (moxml/conformance#3)" }
+      { "path": "tests/fixtures/jcs_vectors/vectors.json", "family": "jcs", "wired": false, "note": "migrated to corpus jcs family; adoption pending" },
+      { "path": "tests/fixtures/agent_payload/vectors.json", "family": "signing-preimages", "wired": false, "note": "migrated to corpus signing-preimages family; adoption pending" },
+      { "path": "tests/fixtures/rdfc10", "family": "rdfc10", "wired": false, "note": "migrated to corpus rdfc10 family; adoption pending" },
+      { "path": "tests/fixtures/jsonld", "family": "jsonld11", "wired": false, "note": "migrated to corpus jsonld11 family; adoption pending" },
+      { "path": "tests/fixtures/c14n", "family": "xml-c14n", "wired": true, "note": "removed; derived from the pinned corpus by scripts/fetch-conformance-views.sh" },
+      { "path": "tests/fixtures/conformance.json", "family": "canon-cross-runtime", "wired": true, "note": "removed; derived from the pinned corpus by scripts/fetch-conformance-views.sh (tools/export_legacy_views.py)" },
+      { "path": "tests/fixtures/html_conformance.json", "family": "html-canonical", "wired": true, "note": "removed; derived from the pinned corpus by scripts/fetch-conformance-views.sh (tools/export_legacy_views.py)" },
+      { "path": "tests/fixtures/parity_matrix.json", "family": "parity-matrix", "wired": true, "note": "removed by the canon-rs parity PR (moxml/conformance#3)" }
     ],
     "moxml/canon-py": [
-      { "path": "tests/data/conformance.json", "family": "canon-cross-runtime", "wired": false, "note": "migrated (all sections); local copy removal pending the adoption PR" },
-      { "path": "tests/data/html_conformance.json", "family": "html-canonical", "wired": false, "note": "migrated to html-canonical and equivalence; local copy removal pending the adoption PR" },
-      { "path": "tests/data/parity_matrix.json", "family": "parity-matrix", "wired": false, "note": "removed by the canon-py parity PR (moxml/conformance#3)" }
+      { "path": "tests/data/conformance.json", "family": "canon-cross-runtime", "wired": true, "note": "removed; derived from the pinned corpus by scripts/fetch-conformance.sh (tools/export_legacy_views.py)" },
+      { "path": "tests/data/html_conformance.json", "family": "html-canonical", "wired": true, "note": "removed; derived from the pinned corpus by scripts/fetch-conformance.sh (tools/export_legacy_views.py)" },
+      { "path": "tests/data/parity_matrix.json", "family": "parity-matrix", "wired": true, "note": "removed by the canon-py parity PR (moxml/conformance#3)" }
     ],
     "moxml/canon-ts": [
-      { "path": "test/parity-matrix.json", "family": "parity-matrix", "wired": false, "note": "removed by the canon-ts parity PR (moxml/conformance#3)" }
+      { "path": "test/parity-matrix.json", "family": "parity-matrix", "wired": true, "note": "removed by the canon-ts parity PR (moxml/conformance#3)" }
     ]
   }
 }
