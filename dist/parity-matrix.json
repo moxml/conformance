@@ -775,6 +775,8 @@
             "wasm:cbor_canonical_form",
             "wasm:cbor_diff",
             "wasm:cbor_equivalent",
+            "wasm:cborld_decode",
+            "wasm:cborld_encode",
             "wasm:cose_protected_header_encode",
             "wasm:cose_sig_structure",
             "wasm:cose_sign1_create",
@@ -879,6 +881,8 @@
             "c_abi:canon_cbor_canonical_form",
             "c_abi:canon_cbor_diff",
             "c_abi:canon_cbor_equivalent",
+            "c_abi:canon_cborld_decode",
+            "c_abi:canon_cborld_encode",
             "c_abi:canon_cose_protected_header_encode",
             "c_abi:canon_cose_sig_structure",
             "c_abi:canon_cose_sign1_create",
@@ -1042,6 +1046,51 @@
         }
       },
       "summary": "JSON-LD 1.1 expansion to RDF, RDFC-1.0 canonical N-Quads and the CBOR-LD 1.0 readiness hook"
+    },
+    {
+      "id": "cborld",
+      "name": "CBOR-LD 1.0 encode/decode",
+      "runtimes": {
+        "python": {
+          "note": "no CBOR-LD wrapper on the Python surface yet",
+          "ref": "moxml/canon#528",
+          "status": "planned"
+        },
+        "ruby": {
+          "status": "shipped",
+          "symbols": [
+            "Canon::Cborld.encode",
+            "Canon::Cborld.decode",
+            "Canon::Cborld.decode_json"
+          ]
+        },
+        "rust": {
+          "status": "shipped",
+          "symbols": [
+            "cborld_encode",
+            "cborld_decode",
+            "cborld_decode_json",
+            "cborld::encode",
+            "cborld::decode",
+            "cborld::decode_json",
+            "cborld::encode_with_loader",
+            "cborld::decode_with_loader",
+            "cborld::decode_json_with_loader",
+            "jsonld::cbor_ld::encode",
+            "jsonld::cbor_ld::decode",
+            "wasm:cborld_encode",
+            "wasm:cborld_decode",
+            "c_abi:canon_cborld_encode",
+            "c_abi:canon_cborld_decode"
+          ]
+        },
+        "typescript": {
+          "note": "the wasm face exports cborld_encode and cborld_decode; no TypeScript wrapper yet",
+          "ref": "moxml/canon#528",
+          "status": "planned"
+        }
+      },
+      "summary": "CBOR-LD 1.0 encode/decode over JSON-LD with registry entries, offline contexts and the URL/XSD/multibase codecs"
     },
     {
       "id": "agent_payload",
