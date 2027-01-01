@@ -25,10 +25,14 @@ registry/
   parity-matrix.json             canonical API parity source
   standards-horizon.json         standards-horizon registry (moxml/conformance#4)
   standards-horizon.coverage.json generated coverage report (do not edit)
+kit/adapters/
+  lxml_c14n_adapter.py           non-canon reference adapter (lxml/libxml2 C14N)
+  preproduced_adapter.py         pre-produced outputs adapter
 dist/
   parity-matrix.json             generated parity manifest (do not edit)
   parity-matrix.adoc             generated parity page (do not edit)
   pins.json                      generated dependency-pin snippets (do not edit)
+docs/external-kit.md             external conformance kit manual + claim procedure
 docs/registry.md                 version registry / parity / skew update flow
 docs/standards-horizon.md        generated standards-horizon page (do not edit)
 docs/standards-horizon-review.md quarterly review process
@@ -36,6 +40,7 @@ schema/
   corpus-index.schema.json       JSON Schema (draft 2020-12) for corpus.json
   vector-manifest.schema.json    JSON Schema (draft 2020-12) for manifests
   conformance-report.schema.json JSON Schema (draft 2020-12) for reports
+  compatibility-claim.schema.json JSON Schema (draft 2020-12) for claims
   standards-horizon.schema.json  JSON Schema (draft 2020-12) for the horizon registry
   versions.schema.json           JSON Schema (draft 2020-12) for versions.json
 tools/
@@ -43,6 +48,8 @@ tools/
   verify_report.py               report verification and release-gate check
   generate_horizon_coverage.py   horizon coverage/docs generator + cross-check
   generate_parity_matrix.py      parity matrix and pin-snippet generator
+  build_kit.py                   builds dist/kit (standalone runner zipapp, schemas, adapters)
+  make_claim.py                  compatibility claim + badge from a conformance report
   check_skew.py                  cross-repo version and pin skew check
   update_registry_releases.py    refresh released state from package registries
   adapters/canon_ruby.rb         reference adapter over the Ruby canon gem
@@ -593,6 +600,38 @@ workflow), and bumping it is driven by the version registry
 (moxml/conformance#3). Consumers must not vendor normative vector copies
 into their own repositories; a CI check in each consumer ensures no
 duplicated fixture copy reappears (moxml/conformance#2).
+
+## External conformance kit
+
+`kit/` + `docs/external-kit.md` (moxml/conformance#6) let any
+implementation in any language run the corpus and make a truthful,
+machine-checkable compatibility claim, without depending on canon:
+
+* **Standalone runner** — `tools/build_kit.py` packages the runner
+  (stdlib-only Python 3.9+) as `dist/kit/conformance-runner.pyz`, together
+  with the report and claim schemas and the reference adapters, and bundles
+  them in `conformance-kit-<version>.tar.gz` (attached to corpus releases by
+  `release.yml`). The runner consumes the same protocol and emits the same
+  `moxml-conformance-report/1`.
+* **Adapters** — `tools/adapters/canon_ruby.rb` (reference, Ruby canon gem),
+  `kit/adapters/lxml_c14n_adapter.py` (non-canon: lxml/libxml2 C14N
+  1.0/1.1, Exclusive C14N, SHA-256 digest) and
+  `kit/adapters/preproduced_adapter.py` (scores pre-produced per-case
+  outputs). Adapters declare the capabilities they hold; unclaimed
+  capabilities are reported as skips.
+* **Compatibility claims** — `tools/make_claim.py` turns a report into a
+  `moxml-compatibility-claim/1` claim and SVG badge:
+  * level 1 `corpus-tested` — zero failures, capability skips allowed;
+    claim string `corpus-tested <passed>/<total> <corpus-tag>`;
+  * level 2 `family-conformant` — every case of each claimed family
+    passed; claim string `canon-conformant <family> <corpus-tag>`;
+  * level 3 `full-corpus-conformant` — every case of every family passed
+    with zero skips; claim string `canon-conformant corpus <corpus-tag>`.
+  Claims are bound to the corpus tag + digest, the implementation identity +
+  artifact digest, the declared capabilities and the report digest.
+* **Manual** — `docs/external-kit.md` documents the procedure, the level
+  rules, the binding, the badge and the reference examples. The site reads
+  this page and the published claims (moxml/moxml.github.io#78).
 
 ## Release-gate contract
 

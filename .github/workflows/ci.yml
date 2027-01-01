@@ -69,6 +69,53 @@ jobs:
           PYTHONPATH: tools
         run: python3 -m unittest discover -s tools/tests -p 'test_registry.py' -v
 
+  kit:
+    name: External conformance kit (standalone runner, lxml adapter, claims)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install jsonschema and lxml
+        run: python3 -m pip install jsonschema lxml
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+          bundler-cache: false
+      - name: Install the pinned reference canon gem
+        run: gem install canon -v 0.3.157 --no-document
+      - name: Build the kit artifacts
+        run: python3 tools/build_kit.py
+      - name: Standalone runner + non-canon lxml adapter
+        run: |
+          python3 dist/kit/conformance-runner.pyz --corpus . run \
+            --adapter "python3 kit/adapters/lxml_c14n_adapter.py" \
+            --family xml-c14n --out lxml-report.json
+          python3 tools/verify_report.py lxml-report.json --corpus .
+          python3 tools/make_claim.py lxml-report.json --level 1 --corpus . \
+            --out lxml-claim.json --badge lxml-badge.svg
+      - name: Family-conformant claim with the reference canon adapter
+        run: |
+          python3 dist/kit/conformance-runner.pyz --corpus . run \
+            --adapter "ruby tools/adapters/canon_ruby.rb" \
+            --family jcs --out canon-jcs-report.json
+          python3 tools/make_claim.py canon-jcs-report.json --level 2 --family jcs \
+            --corpus . --out canon-jcs-claim.json --badge canon-jcs-badge.svg
+      - name: Upload the kit, reports, claims and badges
+        uses: actions/upload-artifact@v4
+        with:
+          name: conformance-kit
+          path: |
+            dist/kit/
+            lxml-report.json
+            lxml-claim.json
+            lxml-badge.svg
+            canon-jcs-report.json
+            canon-jcs-claim.json
+            canon-jcs-badge.svg
+          if-no-files-found: error
+
   runner:
     name: Runner unit tests
     runs-on: ubuntu-latest

@@ -25,6 +25,8 @@ jobs:
         run: python3 -m pip install jsonschema
       - name: Validate the tagged corpus
         run: python3 tools/conformance_runner.py validate --require-schema
+      - name: Build the external kit artifacts
+        run: python3 tools/build_kit.py
       - name: The tag matches corpus.json version
         run: |
           version="$(python3 -c 'import json; print(json.load(open("corpus.json"))["version"])')"
@@ -74,6 +76,13 @@ jobs:
               "",
               "The corpus digest is recomputed by `tools/conformance_runner.py digest`;",
               "reports carry it in `corpus.digest`.",
+              "",
+              "Release assets: the standalone conformance runner "
+              "(`conformance-runner.pyz`, stdlib-only Python 3.9+, no canon "
+              "dependency), the report and compatibility-claim JSON Schemas, "
+              "and `conformance-kit-<version>.tar.gz` (runner, schemas, "
+              "manual and reference adapters). See `docs/external-kit.md` in "
+              "the corpus for the compatibility claim procedure.",
           ]
           Path("NOTES.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
           PY
@@ -83,4 +92,8 @@ jobs:
         run: |
           gh release create "$GITHUB_REF_NAME" \
             --title "moxml conformance corpus $GITHUB_REF_NAME" \
-            --notes-file NOTES.md
+            --notes-file NOTES.md \
+            dist/kit/conformance-runner.pyz \
+            dist/kit/conformance-report.schema.json \
+            dist/kit/compatibility-claim.schema.json \
+            dist/kit/conformance-kit-*.tar.gz
