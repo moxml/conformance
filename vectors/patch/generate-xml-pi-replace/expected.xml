@@ -1,0 +1,3 @@
+<diff>
+  <replace sel="r/processing-instruction('pi')"><?pi two?></replace>
+</diff>

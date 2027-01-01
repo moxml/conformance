@@ -1,0 +1,4322 @@
+{
+  "schema": "moxml-conformance-manifest/1",
+  "family": "patch",
+  "corpus_version": "0.1.0",
+  "title": "Document patch and merge-patch generation and application (JSON, YAML, XML)",
+  "description": "Cross-runtime patch vectors migrated from the canon conformance ledger (moxml/conformance#2): RFC 6902 JSON Patch over JSON/YAML (patch_generate 33, patch_apply 37), RFC 5261 XML Patch (included in those counts) and RFC 7396 JSON Merge Patch (merge_apply 12, merge_generate 7); 89 rows.",
+  "spec": {
+    "standard": "RFC 6902 / RFC 7396 / RFC 5261",
+    "section": "patch and merge-patch generation and application over canon canonical forms",
+    "url": "https://www.rfc-editor.org/rfc/rfc6902"
+  },
+  "provenance": {
+    "source": "canon cross-runtime contract vectors (conformance.json patch: patch_generate, patch_apply, merge_apply, merge_generate)",
+    "note": "Patch outputs for JSON/YAML are compared as JSON; XML patch results are canon W1.1 canonical bytes; refusals are patch_error or unrepresentable with the ledger message substring."
+  },
+  "license": "BSD-2-Clause",
+  "cases": [
+    {
+      "id": "patch/apply-json-all-operations",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 6902 JSON Patch",
+        "section": "patch generation and application over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc6902"
+      },
+      "inputs": {
+        "document": {
+          "path": "vectors/patch/apply-json-all-operations/input-document.json",
+          "sha256": "015abd7f5cc57a2dd94b7590f04ad8084273905ee33ec5cebeae62276a97f862",
+          "bytes": 7,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "patch": {
+          "path": "vectors/patch/apply-json-all-operations/input-patch.json",
+          "sha256": "d20c81587fd60b0b7a7051780a8f0b7eddf4a5362a8d48570b3bc16b2526ac3b",
+          "bytes": 252,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "kind": "apply"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/patch",
+        "spec/canon-json-formatter",
+        "spec/rfc6902"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_apply/json-all-operations)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/apply-json-all-operations/expected.json",
+          "sha256": "279936e0d9853499fc0d4bd8c54e2dd8a37fae2bb9f458cf493a2d676bf971f9",
+          "bytes": 24,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      }
+    },
+    {
+      "id": "patch/apply-json-append-token",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 6902 JSON Patch",
+        "section": "patch generation and application over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc6902"
+      },
+      "inputs": {
+        "document": {
+          "path": "vectors/patch/apply-json-append-token/input-document.json",
+          "sha256": "49a64717d5d4cb19952e6eac2946415cf6879adacf9908e7d872332d32c6e684",
+          "bytes": 5,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "patch": {
+          "path": "vectors/patch/apply-json-append-token/input-patch.json",
+          "sha256": "4436b7a86fe7ae1a0dd59684f7dc431b9f275ecaf4e4d0bfbc007e7d5de05a95",
+          "bytes": 41,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "kind": "apply"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/patch",
+        "spec/canon-json-formatter",
+        "spec/rfc6902"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_apply/json-append-token)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/apply-json-append-token/expected.json",
+          "sha256": "ee72f3be878d91cad8432a95515038c2649e8f04ff3e72f9188712694a8d785f",
+          "bytes": 17,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      }
+    },
+    {
+      "id": "patch/apply-json-copy-nested",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 6902 JSON Patch",
+        "section": "patch generation and application over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc6902"
+      },
+      "inputs": {
+        "document": {
+          "path": "vectors/patch/apply-json-copy-nested/input-document.json",
+          "sha256": "815ce69073bf37a71afee34156192e1d9921dfc365dc653a02516902c3a5e2e7",
+          "bytes": 13,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "patch": {
+          "path": "vectors/patch/apply-json-copy-nested/input-patch.json",
+          "sha256": "3870faed123ea73a8e155bf4422cc477a3b9662398480e552e309dccada050f2",
+          "bytes": 44,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "kind": "apply"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/patch",
+        "spec/canon-json-formatter",
+        "spec/rfc6902"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_apply/json-copy-nested)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/apply-json-copy-nested/expected.json",
+          "sha256": "13ace21955d74745195918b3aa62f91a6f8bc9cfed5ad21c8fc4861082ff211d",
+          "bytes": 52,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      }
+    },
+    {
+      "id": "patch/apply-json-empty-patch",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 6902 JSON Patch",
+        "section": "patch generation and application over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc6902"
+      },
+      "inputs": {
+        "document": {
+          "path": "vectors/patch/apply-json-empty-patch/input-document.json",
+          "sha256": "3fb75453225c732a76b7899ea2096dda1455189c89817239732182f73fe5a09f",
+          "bytes": 13,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "patch": {
+          "path": "vectors/patch/apply-json-empty-patch/input-patch.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "bytes": 2,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "kind": "apply"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/patch",
+        "spec/canon-json-formatter",
+        "spec/rfc6902"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_apply/json-empty-patch)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/apply-json-empty-patch/expected.json",
+          "sha256": "c81ded0f93b4c797225630516d7e3e02ada5e65cd20b7e91736767d4496793d3",
+          "bytes": 22,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      }
+    },
+    {
+      "id": "patch/apply-json-index-out-of-range",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 6902 JSON Patch",
+        "section": "patch generation and application over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc6902"
+      },
+      "inputs": {
+        "document": {
+          "path": "vectors/patch/apply-json-index-out-of-range/input-document.json",
+          "sha256": "080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22",
+          "bytes": 3,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "patch": {
+          "path": "vectors/patch/apply-json-index-out-of-range/input-patch.json",
+          "sha256": "743c738ff6c205373927750c958601f6dab2e5e5bf3b65599a99e5e7e8b99e12",
+          "bytes": 32,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "kind": "apply"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/patch",
+        "spec/canon-json-formatter",
+        "spec/rfc6902"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_apply/json-index-out-of-range)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "patch_error",
+          "message_contains": "out of range"
+        }
+      }
+    },
+    {
+      "id": "patch/apply-json-invalid-pointer",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 6902 JSON Patch",
+        "section": "patch generation and application over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc6902"
+      },
+      "inputs": {
+        "document": {
+          "path": "vectors/patch/apply-json-invalid-pointer/input-document.json",
+          "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "bytes": 2,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "patch": {
+          "path": "vectors/patch/apply-json-invalid-pointer/input-patch.json",
+          "sha256": "69c9e5a34ccc4a6f402b7c3bef59fb931fad470cb4e4070ae51835cbfe9c1bc4",
+          "bytes": 40,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "kind": "apply"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/patch",
+        "spec/canon-json-formatter",
+        "spec/rfc6902"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_apply/json-invalid-pointer)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "patch_error",
+          "message_contains": "must start with"
+        }
+      }
+    },
+    {
+      "id": "patch/apply-json-missing-path",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 6902 JSON Patch",
+        "section": "patch generation and application over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc6902"
+      },
+      "inputs": {
+        "document": {
+          "path": "vectors/patch/apply-json-missing-path/input-document.json",
+          "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "bytes": 2,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "patch": {
+          "path": "vectors/patch/apply-json-missing-path/input-patch.json",
+          "sha256": "23607745773a1d0c5e2c1cf23d82cd82441317d532be693e96cb6185eb898630",
+          "bytes": 15,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "kind": "apply"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/patch",
+        "spec/canon-json-formatter",
+        "spec/rfc6902"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_apply/json-missing-path)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "patch_error",
+          "message_contains": "missing path"
+        }
+      }
+    },
+    {
+      "id": "patch/apply-json-move-array",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 6902 JSON Patch",
+        "section": "patch generation and application over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc6902"
+      },
+      "inputs": {
+        "document": {
+          "path": "vectors/patch/apply-json-move-array/input-document.json",
+          "sha256": "c99d44cd4ad479e23649a4a48fbbb50b5e30779b4a905cb984d467ac62b91604",
+          "bytes": 22,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "patch": {
+          "path": "vectors/patch/apply-json-move-array/input-patch.json",
+          "sha256": "9f30e301e80c988ef83f2991cd53ee461f760ed8d345940c3a2193cd4c43eed0",
+          "bytes": 54,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "kind": "apply"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/patch",
+        "spec/canon-json-formatter",
+        "spec/rfc6902"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_apply/json-move-array)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/apply-json-move-array/expected.json",
+          "sha256": "f736235940035a422b48e8e7f198340d4db6348d5b26fe835600a09b677735ed",
+          "bytes": 45,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      }
+    },
+    {
+      "id": "patch/apply-json-nested-replace",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 6902 JSON Patch",
+        "section": "patch generation and application over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc6902"
+      },
+      "inputs": {
+        "document": {
+          "path": "vectors/patch/apply-json-nested-replace/input-document.json",
+          "sha256": "345cbac42064615b5c54e4b502193eb847ce94a9c62ad47a463fe43d99226e3c",
+          "bytes": 19,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "patch": {
+          "path": "vectors/patch/apply-json-nested-replace/input-patch.json",
+          "sha256": "dbfd7f21e064d28ab569a3bdb345de5bf3df697ab418c1c4aa1985ecdde73b0c",
+          "bytes": 49,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "kind": "apply"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/patch",
+        "spec/canon-json-formatter",
+        "spec/rfc6902"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_apply/json-nested-replace)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/apply-json-nested-replace/expected.json",
+          "sha256": "7fc9c09420ce24af4d6bd6dd40b2cf160d7292831b950d303c5db448aa10d8f8",
+          "bytes": 59,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      }
+    },
+    {
+      "id": "patch/apply-json-not-array",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 6902 JSON Patch",
+        "section": "patch generation and application over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc6902"
+      },
+      "inputs": {
+        "document": {
+          "path": "vectors/patch/apply-json-not-array/input-document.json",
+          "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "bytes": 2,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "patch": {
+          "path": "vectors/patch/apply-json-not-array/input-patch.json",
+          "sha256": "79e3722678579d5d19d3e95033b04738ad7b7ff4054a693062aca4a560c128b6",
+          "bytes": 13,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "kind": "apply"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/patch",
+        "spec/canon-json-formatter",
+        "spec/rfc6902"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_apply/json-not-array)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "patch_error",
+          "message_contains": "array of operations"
+        }
+      }
+    },
+    {
+      "id": "patch/apply-json-pointer-unresolved",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 6902 JSON Patch",
+        "section": "patch generation and application over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc6902"
+      },
+      "inputs": {
+        "document": {
+          "path": "vectors/patch/apply-json-pointer-unresolved/input-document.json",
+          "sha256": "015abd7f5cc57a2dd94b7590f04ad8084273905ee33ec5cebeae62276a97f862",
+          "bytes": 7,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "patch": {
+          "path": "vectors/patch/apply-json-pointer-unresolved/input-patch.json",
+          "sha256": "40e88097d5a7a9c051f9799c662e14a8c21cf7f3c8aa55870d8ce91d26a0a586",
+          "bytes": 48,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "kind": "apply"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/patch",
+        "spec/canon-json-formatter",
+        "spec/rfc6902"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_apply/json-pointer-unresolved)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "patch_error",
+          "message_contains": "/nope"
+        }
+      }
+    },
+    {
+      "id": "patch/apply-json-replace-root",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 6902 JSON Patch",
+        "section": "patch generation and application over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc6902"
+      },
+      "inputs": {
+        "document": {
+          "path": "vectors/patch/apply-json-replace-root/input-document.json",
+          "sha256": "015abd7f5cc57a2dd94b7590f04ad8084273905ee33ec5cebeae62276a97f862",
+          "bytes": 7,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "patch": {
+          "path": "vectors/patch/apply-json-replace-root/input-patch.json",
+          "sha256": "69f4f2e9627583ec653165e59afe900f69bd2d93af873ceb407056c9bcdb3e58",
+          "bytes": 48,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "kind": "apply"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/patch",
+        "spec/canon-json-formatter",
+        "spec/rfc6902"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_apply/json-replace-root)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/apply-json-replace-root/expected.json",
+          "sha256": "17f5ce5ea0f8711b6b20414da84373fb56176c3a3112c86c94529d3e29dacac3",
+          "bytes": 12,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      }
+    },
+    {
+      "id": "patch/apply-json-test-failed",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 6902 JSON Patch",
+        "section": "patch generation and application over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc6902"
+      },
+      "inputs": {
+        "document": {
+          "path": "vectors/patch/apply-json-test-failed/input-document.json",
+          "sha256": "015abd7f5cc57a2dd94b7590f04ad8084273905ee33ec5cebeae62276a97f862",
+          "bytes": 7,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "patch": {
+          "path": "vectors/patch/apply-json-test-failed/input-patch.json",
+          "sha256": "865087123fdc123c277d81359c1c1eee6950b6fecedc7faab0ea5a3ec1088ff0",
+          "bytes": 42,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "kind": "apply"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/patch",
+        "spec/canon-json-formatter",
+        "spec/rfc6902"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_apply/json-test-failed)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "patch_error",
+          "message_contains": "test operation failed"
+        }
+      }
+    },
+    {
+      "id": "patch/apply-json-unknown-op",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 6902 JSON Patch",
+        "section": "patch generation and application over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc6902"
+      },
+      "inputs": {
+        "document": {
+          "path": "vectors/patch/apply-json-unknown-op/input-document.json",
+          "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "bytes": 2,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "patch": {
+          "path": "vectors/patch/apply-json-unknown-op/input-patch.json",
+          "sha256": "0fde1c408ff3557d14c075716fc789b5db3a7054bf31c74091539425a035e6c3",
+          "bytes": 27,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "kind": "apply"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/patch",
+        "spec/canon-json-formatter",
+        "spec/rfc6902"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_apply/json-unknown-op)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "patch_error",
+          "message_contains": "unknown op"
+        }
+      }
+    },
+    {
+      "id": "patch/apply-xml-add-namespaced-attr",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 5261 XML Patch",
+        "section": "XML patch generation and application (results in canon W1.1 form)",
+        "url": "https://www.rfc-editor.org/rfc/rfc5261"
+      },
+      "inputs": {
+        "document": {
+          "path": "vectors/patch/apply-xml-add-namespaced-attr/input-document.xml",
+          "sha256": "5382511e672645156e2889ebc21c72a0e59377fcbe774abaa703e0a42b3d2006",
+          "bytes": 4,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "patch": {
+          "path": "vectors/patch/apply-xml-add-namespaced-attr/input-patch.xml",
+          "sha256": "e8d17d0c0da832a76c7b8ab9aa51243f1b355cd19c40df3c398d5959abd0750c",
+          "bytes": 61,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "kind": "apply"
+      },
+      "capabilities": [
+        "format/xml",
+        "operation/patch",
+        "spec/canon-c14n-w1.1",
+        "spec/rfc5261"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_apply/xml-add-namespaced-attr)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/apply-xml-add-namespaced-attr/expected.xml",
+          "sha256": "55ac605c49223782188b13cdb1ec9fb0fabd4e64353c143cc7487ef5ab065ea2",
+          "bytes": 31,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      }
+    },
+    {
+      "id": "patch/apply-xml-apply-positions",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 5261 XML Patch",
+        "section": "XML patch generation and application (results in canon W1.1 form)",
+        "url": "https://www.rfc-editor.org/rfc/rfc5261"
+      },
+      "inputs": {
+        "document": {
+          "path": "vectors/patch/apply-xml-apply-positions/input-document.xml",
+          "sha256": "e82a5b7887d21c6c38361b31349bd6e3b019af58f1b1e2a7ffb3449a750c894f",
+          "bytes": 11,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "patch": {
+          "path": "vectors/patch/apply-xml-apply-positions/input-patch.xml",
+          "sha256": "47cf6ede8283fd559c30d6e0106325bd8b98a1b14f07ba78f86256611236db92",
+          "bytes": 136,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "kind": "apply"
+      },
+      "capabilities": [
+        "format/xml",
+        "operation/patch",
+        "spec/canon-c14n-w1.1",
+        "spec/rfc5261"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_apply/xml-apply-positions)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/apply-xml-apply-positions/expected.xml",
+          "sha256": "ae6a635533282720dad00d68549e47e8898f9f804029b6801396656283b7b7af",
+          "bytes": 35,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      }
+    },
+    {
+      "id": "patch/apply-xml-apply-sequence",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 5261 XML Patch",
+        "section": "XML patch generation and application (results in canon W1.1 form)",
+        "url": "https://www.rfc-editor.org/rfc/rfc5261"
+      },
+      "inputs": {
+        "document": {
+          "path": "vectors/patch/apply-xml-apply-sequence/input-document.xml",
+          "sha256": "097d18c27485d98694eebdbb35b504c97dd3c34ebab92e99c554bfb6d4d7a71b",
+          "bytes": 27,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "patch": {
+          "path": "vectors/patch/apply-xml-apply-sequence/input-patch.xml",
+          "sha256": "97e7ad3d9eff73293a8dcb6ca60f6335992daab0bb8fa1dabebd21edb1cf89d0",
+          "bytes": 152,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "kind": "apply"
+      },
+      "capabilities": [
+        "format/xml",
+        "operation/patch",
+        "spec/canon-c14n-w1.1",
+        "spec/rfc5261"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_apply/xml-apply-sequence)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/apply-xml-apply-sequence/expected.xml",
+          "sha256": "f21451d184224ea6c6f99d6ab9c98eec893104c858b1a3933f014d8ff6c83fce",
+          "bytes": 34,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      }
+    },
+    {
+      "id": "patch/apply-xml-empty-diff",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 5261 XML Patch",
+        "section": "XML patch generation and application (results in canon W1.1 form)",
+        "url": "https://www.rfc-editor.org/rfc/rfc5261"
+      },
+      "inputs": {
+        "document": {
+          "path": "vectors/patch/apply-xml-empty-diff/input-document.xml",
+          "sha256": "174a87ec2eb10660682a5b3d5dfabde39ba23b949878eef7b02c03da0a7143d0",
+          "bytes": 27,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "patch": {
+          "path": "vectors/patch/apply-xml-empty-diff/input-patch.xml",
+          "sha256": "78f72820109c45080fa6f01427f8021fab4dcba73ab10ed9551ff817ea691fbf",
+          "bytes": 7,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "kind": "apply"
+      },
+      "capabilities": [
+        "format/xml",
+        "operation/patch",
+        "spec/canon-c14n-w1.1",
+        "spec/rfc5261"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_apply/xml-empty-diff)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/apply-xml-empty-diff/expected.xml",
+          "sha256": "174a87ec2eb10660682a5b3d5dfabde39ba23b949878eef7b02c03da0a7143d0",
+          "bytes": 27,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      }
+    },
+    {
+      "id": "patch/apply-xml-not-diff-root",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 5261 XML Patch",
+        "section": "XML patch generation and application (results in canon W1.1 form)",
+        "url": "https://www.rfc-editor.org/rfc/rfc5261"
+      },
+      "inputs": {
+        "document": {
+          "path": "vectors/patch/apply-xml-not-diff-root/input-document.xml",
+          "sha256": "630890f1ac4752b019e13c1f559d9f8f8e4be89e9f74f43dde4da95843030219",
+          "bytes": 6,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "patch": {
+          "path": "vectors/patch/apply-xml-not-diff-root/input-patch.xml",
+          "sha256": "4b58e428a2a74234c9206db8abc789d637efbdb49d84f5bdcc4257d064d0da23",
+          "bytes": 8,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "kind": "apply"
+      },
+      "capabilities": [
+        "format/xml",
+        "operation/patch",
+        "spec/canon-c14n-w1.1",
+        "spec/rfc5261"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_apply/xml-not-diff-root)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "patch_error",
+          "message_contains": "must have a <diff> root"
+        }
+      }
+    },
+    {
+      "id": "patch/apply-xml-remove-equals-text-merge",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 5261 XML Patch",
+        "section": "XML patch generation and application (results in canon W1.1 form)",
+        "url": "https://www.rfc-editor.org/rfc/rfc5261"
+      },
+      "inputs": {
+        "document": {
+          "path": "vectors/patch/apply-xml-remove-equals-text-merge/input-document.xml",
+          "sha256": "65b8d6dae78e4be2a3aeebdfb893a9acba4be11def64ef28d37dc835b3535028",
+          "bytes": 13,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "patch": {
+          "path": "vectors/patch/apply-xml-remove-equals-text-merge/input-patch.xml",
+          "sha256": "54a794893c64cce057d2dc43dc33679e3ec687fe294350f53805647ee4982761",
+          "bytes": 32,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "kind": "apply"
+      },
+      "capabilities": [
+        "format/xml",
+        "operation/patch",
+        "spec/canon-c14n-w1.1",
+        "spec/rfc5261"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_apply/xml-remove-equals-text-merge)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/apply-xml-remove-equals-text-merge/expected.xml",
+          "sha256": "ae81e5813ebbb56cd324a0defb0c26e09cf55098ccc11f8e90752a8319edf62f",
+          "bytes": 9,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      }
+    },
+    {
+      "id": "patch/apply-xml-remove-root",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 5261 XML Patch",
+        "section": "XML patch generation and application (results in canon W1.1 form)",
+        "url": "https://www.rfc-editor.org/rfc/rfc5261"
+      },
+      "inputs": {
+        "document": {
+          "path": "vectors/patch/apply-xml-remove-root/input-document.xml",
+          "sha256": "630890f1ac4752b019e13c1f559d9f8f8e4be89e9f74f43dde4da95843030219",
+          "bytes": 6,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "patch": {
+          "path": "vectors/patch/apply-xml-remove-root/input-patch.xml",
+          "sha256": "2dd6b71a47cb187279f7acd8b57d1c8a32bfb6f8a7fadce20ad8b62659bbd54f",
+          "bytes": 32,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "kind": "apply"
+      },
+      "capabilities": [
+        "format/xml",
+        "operation/patch",
+        "spec/canon-c14n-w1.1",
+        "spec/rfc5261"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_apply/xml-remove-root)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "patch_error",
+          "message_contains": "cannot remove the document root"
+        }
+      }
+    },
+    {
+      "id": "patch/apply-xml-replace-root",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 5261 XML Patch",
+        "section": "XML patch generation and application (results in canon W1.1 form)",
+        "url": "https://www.rfc-editor.org/rfc/rfc5261"
+      },
+      "inputs": {
+        "document": {
+          "path": "vectors/patch/apply-xml-replace-root/input-document.xml",
+          "sha256": "66dad1dbb54cd02f2e0464c11d087bebcb4cd9259bd6a3a83a9ef92f0a60a0a4",
+          "bytes": 11,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "patch": {
+          "path": "vectors/patch/apply-xml-replace-root/input-patch.xml",
+          "sha256": "7ad228dd3d0fed3a1d32df70a9d89afb6b67eed6761855f9f5f23ee3e8e5c5bc",
+          "bytes": 51,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "kind": "apply"
+      },
+      "capabilities": [
+        "format/xml",
+        "operation/patch",
+        "spec/canon-c14n-w1.1",
+        "spec/rfc5261"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_apply/xml-replace-root)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/apply-xml-replace-root/expected.xml",
+          "sha256": "4f08a6b2033c2141455a3ccb5f56070ec445506b9cdb250b84099e6f1c214875",
+          "bytes": 14,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      }
+    },
+    {
+      "id": "patch/apply-xml-replace-text-empty",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 5261 XML Patch",
+        "section": "XML patch generation and application (results in canon W1.1 form)",
+        "url": "https://www.rfc-editor.org/rfc/rfc5261"
+      },
+      "inputs": {
+        "document": {
+          "path": "vectors/patch/apply-xml-replace-text-empty/input-document.xml",
+          "sha256": "18f7e3f815b7b8bf2925d09c645accfb8b4b61210299acf15f213592eb6ed60d",
+          "bytes": 19,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "patch": {
+          "path": "vectors/patch/apply-xml-replace-text-empty/input-patch.xml",
+          "sha256": "e2cb9fe641f980c66681f52979418dc219420dc1eba215da6c457a0113abfd47",
+          "bytes": 43,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "kind": "apply"
+      },
+      "capabilities": [
+        "format/xml",
+        "operation/patch",
+        "spec/canon-c14n-w1.1",
+        "spec/rfc5261"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_apply/xml-replace-text-empty)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/apply-xml-replace-text-empty/expected.xml",
+          "sha256": "eacfbc7b1629d31d5d115eb7e1a0c9a50d8a6abd02d74ada81331477ff7485cd",
+          "bytes": 21,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      }
+    },
+    {
+      "id": "patch/apply-xml-selector-ambiguous",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 5261 XML Patch",
+        "section": "XML patch generation and application (results in canon W1.1 form)",
+        "url": "https://www.rfc-editor.org/rfc/rfc5261"
+      },
+      "inputs": {
+        "document": {
+          "path": "vectors/patch/apply-xml-selector-ambiguous/input-document.xml",
+          "sha256": "f43128f98123c5aecc6db83990e297097d36c5faf1724408284f315f34b67dee",
+          "bytes": 19,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "patch": {
+          "path": "vectors/patch/apply-xml-selector-ambiguous/input-patch.xml",
+          "sha256": "91546a7b2e2a20f54637fdedfe8ba3838c21da1e65b06fa4b3f7a3f6f39a08b4",
+          "bytes": 34,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "kind": "apply"
+      },
+      "capabilities": [
+        "format/xml",
+        "operation/patch",
+        "spec/canon-c14n-w1.1",
+        "spec/rfc5261"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_apply/xml-selector-ambiguous)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "patch_error",
+          "message_contains": "ambiguous"
+        }
+      }
+    },
+    {
+      "id": "patch/apply-xml-selector-nothing",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 5261 XML Patch",
+        "section": "XML patch generation and application (results in canon W1.1 form)",
+        "url": "https://www.rfc-editor.org/rfc/rfc5261"
+      },
+      "inputs": {
+        "document": {
+          "path": "vectors/patch/apply-xml-selector-nothing/input-document.xml",
+          "sha256": "630890f1ac4752b019e13c1f559d9f8f8e4be89e9f74f43dde4da95843030219",
+          "bytes": 6,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "patch": {
+          "path": "vectors/patch/apply-xml-selector-nothing/input-patch.xml",
+          "sha256": "984d1adbbdc5a900cb8577c5489e049763e7a79ef9675a1a4c1fd1a6a6b382c0",
+          "bytes": 37,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "kind": "apply"
+      },
+      "capabilities": [
+        "format/xml",
+        "operation/patch",
+        "spec/canon-c14n-w1.1",
+        "spec/rfc5261"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_apply/xml-selector-nothing)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "patch_error",
+          "message_contains": "nope"
+        }
+      }
+    },
+    {
+      "id": "patch/apply-xml-selector-prefixes",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 5261 XML Patch",
+        "section": "XML patch generation and application (results in canon W1.1 form)",
+        "url": "https://www.rfc-editor.org/rfc/rfc5261"
+      },
+      "inputs": {
+        "document": {
+          "path": "vectors/patch/apply-xml-selector-prefixes/input-document.xml",
+          "sha256": "3a33750718bf30e565cc3ba4b737ff086e6ae063d4d352bf10e806cbb1ffd4fc",
+          "bytes": 31,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "patch": {
+          "path": "vectors/patch/apply-xml-selector-prefixes/input-patch.xml",
+          "sha256": "170b72b0245800955ca71cc05d20432804f5261b3fb68529fe069868f0321782",
+          "bytes": 80,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "kind": "apply"
+      },
+      "capabilities": [
+        "format/xml",
+        "operation/patch",
+        "spec/canon-c14n-w1.1",
+        "spec/rfc5261"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_apply/xml-selector-prefixes)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/apply-xml-selector-prefixes/expected.xml",
+          "sha256": "f54382722e4653041f2a79511d13519ec7c6fa9a7c417818d415d41aabbc10eb",
+          "bytes": 31,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      }
+    },
+    {
+      "id": "patch/apply-xml-text-seam-after",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 5261 XML Patch",
+        "section": "XML patch generation and application (results in canon W1.1 form)",
+        "url": "https://www.rfc-editor.org/rfc/rfc5261"
+      },
+      "inputs": {
+        "document": {
+          "path": "vectors/patch/apply-xml-text-seam-after/input-document.xml",
+          "sha256": "65b8d6dae78e4be2a3aeebdfb893a9acba4be11def64ef28d37dc835b3535028",
+          "bytes": 13,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "patch": {
+          "path": "vectors/patch/apply-xml-text-seam-after/input-patch.xml",
+          "sha256": "caafc17b8bd25c632c8704df8c546a2d349c7e7e2f3f91be45a1dc29878714d5",
+          "bytes": 47,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "kind": "apply"
+      },
+      "capabilities": [
+        "format/xml",
+        "operation/patch",
+        "spec/canon-c14n-w1.1",
+        "spec/rfc5261"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_apply/xml-text-seam-after)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/apply-xml-text-seam-after/expected.xml",
+          "sha256": "0505875eb163698ed26396da02a63280f9b53bdb00be7efd1751c43cdb199bc0",
+          "bytes": 17,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      }
+    },
+    {
+      "id": "patch/apply-xml-text-seam-before",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 5261 XML Patch",
+        "section": "XML patch generation and application (results in canon W1.1 form)",
+        "url": "https://www.rfc-editor.org/rfc/rfc5261"
+      },
+      "inputs": {
+        "document": {
+          "path": "vectors/patch/apply-xml-text-seam-before/input-document.xml",
+          "sha256": "65b8d6dae78e4be2a3aeebdfb893a9acba4be11def64ef28d37dc835b3535028",
+          "bytes": 13,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "patch": {
+          "path": "vectors/patch/apply-xml-text-seam-before/input-patch.xml",
+          "sha256": "7380b9f303e7d17f0d0d8f232bb9b58cee23f0c1b3adb252ffdddfdc3bf03dcc",
+          "bytes": 48,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "kind": "apply"
+      },
+      "capabilities": [
+        "format/xml",
+        "operation/patch",
+        "spec/canon-c14n-w1.1",
+        "spec/rfc5261"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_apply/xml-text-seam-before)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/apply-xml-text-seam-before/expected.xml",
+          "sha256": "8233d037875c813910ea1364bd9f0634a260bcc9f4f721d894133e1e273db704",
+          "bytes": 17,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      }
+    },
+    {
+      "id": "patch/apply-xml-type-mismatch",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 5261 XML Patch",
+        "section": "XML patch generation and application (results in canon W1.1 form)",
+        "url": "https://www.rfc-editor.org/rfc/rfc5261"
+      },
+      "inputs": {
+        "document": {
+          "path": "vectors/patch/apply-xml-type-mismatch/input-document.xml",
+          "sha256": "f057d588c96938c012e1797e70bd634a6dc764a416bc6a0a5f4c518c799873bf",
+          "bytes": 15,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "patch": {
+          "path": "vectors/patch/apply-xml-type-mismatch/input-patch.xml",
+          "sha256": "785e6e91d137d576beca97b05e402f08ca9f830625a98c568ff3eebc637064e5",
+          "bytes": 48,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "kind": "apply"
+      },
+      "capabilities": [
+        "format/xml",
+        "operation/patch",
+        "spec/canon-c14n-w1.1",
+        "spec/rfc5261"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_apply/xml-type-mismatch)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "patch_error",
+          "message_contains": "type mismatch"
+        }
+      }
+    },
+    {
+      "id": "patch/apply-xml-undefined-prefix",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 5261 XML Patch",
+        "section": "XML patch generation and application (results in canon W1.1 form)",
+        "url": "https://www.rfc-editor.org/rfc/rfc5261"
+      },
+      "inputs": {
+        "document": {
+          "path": "vectors/patch/apply-xml-undefined-prefix/input-document.xml",
+          "sha256": "630890f1ac4752b019e13c1f559d9f8f8e4be89e9f74f43dde4da95843030219",
+          "bytes": 6,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "patch": {
+          "path": "vectors/patch/apply-xml-undefined-prefix/input-patch.xml",
+          "sha256": "f92225573ec7310cfe6affbe46b16a8fc671ffca43045463d46e68f7f2525e60",
+          "bytes": 34,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "kind": "apply"
+      },
+      "capabilities": [
+        "format/xml",
+        "operation/patch",
+        "spec/canon-c14n-w1.1",
+        "spec/rfc5261"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_apply/xml-undefined-prefix)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "patch_error",
+          "message_contains": "undefined namespace prefix"
+        }
+      }
+    },
+    {
+      "id": "patch/apply-xml-unknown-operation",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 5261 XML Patch",
+        "section": "XML patch generation and application (results in canon W1.1 form)",
+        "url": "https://www.rfc-editor.org/rfc/rfc5261"
+      },
+      "inputs": {
+        "document": {
+          "path": "vectors/patch/apply-xml-unknown-operation/input-document.xml",
+          "sha256": "630890f1ac4752b019e13c1f559d9f8f8e4be89e9f74f43dde4da95843030219",
+          "bytes": 6,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "patch": {
+          "path": "vectors/patch/apply-xml-unknown-operation/input-patch.xml",
+          "sha256": "1396c03c16afadf8a88ae4596a4d2c2cac148eeb6eaec9f8bc64c276e4ca4d55",
+          "bytes": 30,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "kind": "apply"
+      },
+      "capabilities": [
+        "format/xml",
+        "operation/patch",
+        "spec/canon-c14n-w1.1",
+        "spec/rfc5261"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_apply/xml-unknown-operation)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "patch_error",
+          "message_contains": "unknown XML patch operation"
+        }
+      }
+    },
+    {
+      "id": "patch/apply-yaml-empty-patch",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 6902 JSON Patch",
+        "section": "patch generation and application over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc6902"
+      },
+      "inputs": {
+        "document": {
+          "path": "vectors/patch/apply-yaml-empty-patch/input-document.yaml",
+          "sha256": "2ada5f19bba7d27d756007d4a5ac25e066e05cc4bea25e1618e12165beae48b6",
+          "bytes": 10,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "patch": {
+          "path": "vectors/patch/apply-yaml-empty-patch/input-patch.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "bytes": 2,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "kind": "apply"
+      },
+      "capabilities": [
+        "format/yaml",
+        "operation/patch",
+        "spec/canon-yaml-canonical",
+        "spec/rfc6902"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_apply/yaml-empty-patch)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/apply-yaml-empty-patch/expected.yaml",
+          "sha256": "b2705c736611aa4e1c64c0d35a2ea9bc8d811d37aa000307a0db22e77fa093d2",
+          "bytes": 14,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      }
+    },
+    {
+      "id": "patch/apply-yaml-index-out-of-range",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 6902 JSON Patch",
+        "section": "patch generation and application over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc6902"
+      },
+      "inputs": {
+        "document": {
+          "path": "vectors/patch/apply-yaml-index-out-of-range/input-document.yaml",
+          "sha256": "878f2c9826567bfe005f1980ef160ef9cb2272b3a3586aaf14ee99a574305162",
+          "bytes": 13,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "patch": {
+          "path": "vectors/patch/apply-yaml-index-out-of-range/input-patch.json",
+          "sha256": "a22b8ad8271c6cac969dd56b9a047811ede073d65c5aad7e270d68b0aa14a7a1",
+          "bytes": 38,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "kind": "apply"
+      },
+      "capabilities": [
+        "format/yaml",
+        "operation/patch",
+        "spec/canon-yaml-canonical",
+        "spec/rfc6902"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_apply/yaml-index-out-of-range)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "patch_error",
+          "message_contains": "out of range"
+        }
+      }
+    },
+    {
+      "id": "patch/apply-yaml-mapping-sequence",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 6902 JSON Patch",
+        "section": "patch generation and application over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc6902"
+      },
+      "inputs": {
+        "document": {
+          "path": "vectors/patch/apply-yaml-mapping-sequence/input-document.yaml",
+          "sha256": "ce8d44c006d4499b3900bb67461a3864d1cee0ab840952fa7c52d4858ba04222",
+          "bytes": 18,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "patch": {
+          "path": "vectors/patch/apply-yaml-mapping-sequence/input-patch.json",
+          "sha256": "68c232bcbc117059f94e471447c296a44e1d9a1f003dbd964200099aa7138c61",
+          "bytes": 186,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "kind": "apply"
+      },
+      "capabilities": [
+        "format/yaml",
+        "operation/patch",
+        "spec/canon-yaml-canonical",
+        "spec/rfc6902"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_apply/yaml-mapping-sequence)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/apply-yaml-mapping-sequence/expected.yaml",
+          "sha256": "093963ea7d018f6969a90f00b74bf347fc3990f3dda1dcf3fc6e4b6ac1aac4bf",
+          "bytes": 24,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      }
+    },
+    {
+      "id": "patch/apply-yaml-move-array",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 6902 JSON Patch",
+        "section": "patch generation and application over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc6902"
+      },
+      "inputs": {
+        "document": {
+          "path": "vectors/patch/apply-yaml-move-array/input-document.yaml",
+          "sha256": "6060ec28851a74bbeee01bd470d41715ba0dd820f6ba520060873b508f64cd61",
+          "bytes": 25,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "patch": {
+          "path": "vectors/patch/apply-yaml-move-array/input-patch.json",
+          "sha256": "6d6f41a4b5b24a3400f810b39d5e4ffa6d5c74335adce6288c00d9dd41a8aaaf",
+          "bytes": 56,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "kind": "apply"
+      },
+      "capabilities": [
+        "format/yaml",
+        "operation/patch",
+        "spec/canon-yaml-canonical",
+        "spec/rfc6902"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_apply/yaml-move-array)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/apply-yaml-move-array/expected.yaml",
+          "sha256": "0cbb583ee3c8f421fc5debe28dfb9bd2d216e71ada191d18053cff60396c2c23",
+          "bytes": 31,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      }
+    },
+    {
+      "id": "patch/apply-yaml-nonstring-key",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 6902 JSON Patch",
+        "section": "patch generation and application over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc6902"
+      },
+      "inputs": {
+        "document": {
+          "path": "vectors/patch/apply-yaml-nonstring-key/input-document.yaml",
+          "sha256": "4ce9e5a8af232b6d2860548412ea661b559a41e6f8be66f92a4c1980b2df7023",
+          "bytes": 5,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "patch": {
+          "path": "vectors/patch/apply-yaml-nonstring-key/input-patch.json",
+          "sha256": "839776c911caa8c523bd2a2b684f8ad74a77fdb52b4bdb803211fd6d28b22624",
+          "bytes": 47,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "kind": "apply"
+      },
+      "capabilities": [
+        "format/yaml",
+        "operation/patch",
+        "spec/canon-yaml-canonical",
+        "spec/rfc6902"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_apply/yaml-nonstring-key)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/apply-yaml-nonstring-key/expected.yaml",
+          "sha256": "18cca17dc04838cdb623a50e270221d67a2403f0e72be6deae9887c9091ef468",
+          "bytes": 9,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      }
+    },
+    {
+      "id": "patch/apply-yaml-type-distinction",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 6902 JSON Patch",
+        "section": "patch generation and application over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc6902"
+      },
+      "inputs": {
+        "document": {
+          "path": "vectors/patch/apply-yaml-type-distinction/input-document.yaml",
+          "sha256": "37b128c59f1f5097f73f82691cb519f1f568667faab5ced1b4ab979d36837eae",
+          "bytes": 5,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "patch": {
+          "path": "vectors/patch/apply-yaml-type-distinction/input-patch.json",
+          "sha256": "825287fd13291d85fca8359e70f9541b2287d2349a634e63edadcbd2d266166b",
+          "bytes": 47,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "kind": "apply"
+      },
+      "capabilities": [
+        "format/yaml",
+        "operation/patch",
+        "spec/canon-yaml-canonical",
+        "spec/rfc6902"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_apply/yaml-type-distinction)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/apply-yaml-type-distinction/expected.yaml",
+          "sha256": "590c50efe9d09509bf72bbbbad10ccbd6d28dde8893222fe3281be31a7025452",
+          "bytes": 11,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      }
+    },
+    {
+      "id": "patch/generate-json-add-remove",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 6902 JSON Patch",
+        "section": "patch generation and application over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc6902"
+      },
+      "inputs": {
+        "from": {
+          "path": "vectors/patch/generate-json-add-remove/input-from.json",
+          "sha256": "43258cff783fe7036d8a43033f830adfc60ec037382473548ac742b888292777",
+          "bytes": 13,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "to": {
+          "path": "vectors/patch/generate-json-add-remove/input-to.json",
+          "sha256": "ea89132f027adb270741ddeea16f07ee9921176fcef0ca74c33493f321b98620",
+          "bytes": 13,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "kind": "generate"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/patch",
+        "spec/rfc6902"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_generate/json-add-remove)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/generate-json-add-remove/expected.json",
+          "sha256": "92f9da2b7ee79952fcb33a750948d9d587d4678d53578409df15e43b9fd39862",
+          "bytes": 108,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json"
+    },
+    {
+      "id": "patch/generate-json-array-duplicates",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 6902 JSON Patch",
+        "section": "patch generation and application over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc6902"
+      },
+      "inputs": {
+        "from": {
+          "path": "vectors/patch/generate-json-array-duplicates/input-from.json",
+          "sha256": "1725b035cada5eb4ac5484a20a15c2525db0606b736ec83326bcff3806262ef9",
+          "bytes": 7,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "to": {
+          "path": "vectors/patch/generate-json-array-duplicates/input-to.json",
+          "sha256": "c87a0b507cd70dc26bd56b10f736aea70c0643ffd8067f543b23cd0079f2ece9",
+          "bytes": 7,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "kind": "generate"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/patch",
+        "spec/rfc6902"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_generate/json-array-duplicates)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/generate-json-array-duplicates/expected.json",
+          "sha256": "580270b5d065b20e03f7aa48ece5a80f80f8568082f1c0af8564699784be254a",
+          "bytes": 128,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json"
+    },
+    {
+      "id": "patch/generate-json-array-grow",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 6902 JSON Patch",
+        "section": "patch generation and application over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc6902"
+      },
+      "inputs": {
+        "from": {
+          "path": "vectors/patch/generate-json-array-grow/input-from.json",
+          "sha256": "49a64717d5d4cb19952e6eac2946415cf6879adacf9908e7d872332d32c6e684",
+          "bytes": 5,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "to": {
+          "path": "vectors/patch/generate-json-array-grow/input-to.json",
+          "sha256": "f6bd10506e9a4daed7c03eda2f2fde54be3bd58eee49dab471c18a888ffbdb6f",
+          "bytes": 9,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "kind": "generate"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/patch",
+        "spec/rfc6902"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_generate/json-array-grow)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/generate-json-array-grow/expected.json",
+          "sha256": "599d21fbc38f8be78e0457cca500729ba9d4d522a4cce2e3273748ee3e476455",
+          "bytes": 121,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json"
+    },
+    {
+      "id": "patch/generate-json-array-move",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 6902 JSON Patch",
+        "section": "patch generation and application over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc6902"
+      },
+      "inputs": {
+        "from": {
+          "path": "vectors/patch/generate-json-array-move/input-from.json",
+          "sha256": "a615eeaee21de5179de080de8c3052c8da901138406ba71c38c032845f7d54f4",
+          "bytes": 7,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "to": {
+          "path": "vectors/patch/generate-json-array-move/input-to.json",
+          "sha256": "f1fd192552a68e948b1e1868df2c84c3d4a18e30a1a4567379562820ac1c4f42",
+          "bytes": 7,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "kind": "generate"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/patch",
+        "spec/rfc6902"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_generate/json-array-move)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/generate-json-array-move/expected.json",
+          "sha256": "c3c0b161e754144062d53c6d52a9fc94f92141eb7c87f5b8da7b99db4d71887d",
+          "bytes": 65,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json"
+    },
+    {
+      "id": "patch/generate-json-array-shrink",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 6902 JSON Patch",
+        "section": "patch generation and application over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc6902"
+      },
+      "inputs": {
+        "from": {
+          "path": "vectors/patch/generate-json-array-shrink/input-from.json",
+          "sha256": "a615eeaee21de5179de080de8c3052c8da901138406ba71c38c032845f7d54f4",
+          "bytes": 7,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "to": {
+          "path": "vectors/patch/generate-json-array-shrink/input-to.json",
+          "sha256": "080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22",
+          "bytes": 3,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "kind": "generate"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/patch",
+        "spec/rfc6902"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_generate/json-array-shrink)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/generate-json-array-shrink/expected.json",
+          "sha256": "dc01cdd5653d8ee7a7593881b54a1d88abb23712a261a8d2946699761088b911",
+          "bytes": 95,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json"
+    },
+    {
+      "id": "patch/generate-json-equivalent-empty",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 6902 JSON Patch",
+        "section": "patch generation and application over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc6902"
+      },
+      "inputs": {
+        "from": {
+          "path": "vectors/patch/generate-json-equivalent-empty/input-from.json",
+          "sha256": "3fb75453225c732a76b7899ea2096dda1455189c89817239732182f73fe5a09f",
+          "bytes": 13,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "to": {
+          "path": "vectors/patch/generate-json-equivalent-empty/input-to.json",
+          "sha256": "43258cff783fe7036d8a43033f830adfc60ec037382473548ac742b888292777",
+          "bytes": 13,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "kind": "generate"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/patch",
+        "spec/rfc6902"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_generate/json-equivalent-empty)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/generate-json-equivalent-empty/expected.json",
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "bytes": 3,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json"
+    },
+    {
+      "id": "patch/generate-json-nested",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 6902 JSON Patch",
+        "section": "patch generation and application over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc6902"
+      },
+      "inputs": {
+        "from": {
+          "path": "vectors/patch/generate-json-nested/input-from.json",
+          "sha256": "c12124e8f6f1afccb3808bcaa76b953c30e7027b25ac5f57acf14b54254ed344",
+          "bytes": 45,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "to": {
+          "path": "vectors/patch/generate-json-nested/input-to.json",
+          "sha256": "47b9769672bf4e30958df0837daaa5b5ba51f49386302d88f79c68f559c6e7fa",
+          "bytes": 50,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "kind": "generate"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/patch",
+        "spec/rfc6902"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_generate/json-nested)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/generate-json-nested/expected.json",
+          "sha256": "bcaae3df1f35562125a34f4c3afffda1e4ec071e1f8a0ea4e579b7f8ad69b967",
+          "bytes": 466,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json"
+    },
+    {
+      "id": "patch/generate-json-pointer-escape",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 6902 JSON Patch",
+        "section": "patch generation and application over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc6902"
+      },
+      "inputs": {
+        "from": {
+          "path": "vectors/patch/generate-json-pointer-escape/input-from.json",
+          "sha256": "e628be64c7c54129f7864bf2043e91283049e5ee57a2037b38475225b5e848e6",
+          "bytes": 17,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "to": {
+          "path": "vectors/patch/generate-json-pointer-escape/input-to.json",
+          "sha256": "197a8d760116c803a3dd94ac23d69aae0f68ef284ceee5b700fc92001bc169d5",
+          "bytes": 17,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "kind": "generate"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/patch",
+        "spec/rfc6902"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_generate/json-pointer-escape)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/generate-json-pointer-escape/expected.json",
+          "sha256": "b4ebbd45aa9d46456b306fb53b476344e221ce2267d2a7b24d7b18355b3ecc32",
+          "bytes": 69,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json"
+    },
+    {
+      "id": "patch/generate-json-root-shape",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 6902 JSON Patch",
+        "section": "patch generation and application over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc6902"
+      },
+      "inputs": {
+        "from": {
+          "path": "vectors/patch/generate-json-root-shape/input-from.json",
+          "sha256": "015abd7f5cc57a2dd94b7590f04ad8084273905ee33ec5cebeae62276a97f862",
+          "bytes": 7,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "to": {
+          "path": "vectors/patch/generate-json-root-shape/input-to.json",
+          "sha256": "49a64717d5d4cb19952e6eac2946415cf6879adacf9908e7d872332d32c6e684",
+          "bytes": 5,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "kind": "generate"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/patch",
+        "spec/rfc6902"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_generate/json-root-shape)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/generate-json-root-shape/expected.json",
+          "sha256": "0830deb282b4f04fd4fb994d1db74ce2c8fdadc5ac7fe213687d649b10b5f8ce",
+          "bytes": 87,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json"
+    },
+    {
+      "id": "patch/generate-json-scalar-replace",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 6902 JSON Patch",
+        "section": "patch generation and application over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc6902"
+      },
+      "inputs": {
+        "from": {
+          "path": "vectors/patch/generate-json-scalar-replace/input-from.json",
+          "sha256": "43258cff783fe7036d8a43033f830adfc60ec037382473548ac742b888292777",
+          "bytes": 13,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "to": {
+          "path": "vectors/patch/generate-json-scalar-replace/input-to.json",
+          "sha256": "f9c6777fb86597920de313c707c2c0aa7b059e208a66e1f56f7a2b548e11453d",
+          "bytes": 13,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "kind": "generate"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/patch",
+        "spec/rfc6902"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_generate/json-scalar-replace)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/generate-json-scalar-replace/expected.json",
+          "sha256": "c55110e3da2e1928c171f7927af396b8f9192891b103904f1eedc5ac8b3e8145",
+          "bytes": 66,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json"
+    },
+    {
+      "id": "patch/generate-json-scalar-type",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 6902 JSON Patch",
+        "section": "patch generation and application over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc6902"
+      },
+      "inputs": {
+        "from": {
+          "path": "vectors/patch/generate-json-scalar-type/input-from.json",
+          "sha256": "015abd7f5cc57a2dd94b7590f04ad8084273905ee33ec5cebeae62276a97f862",
+          "bytes": 7,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "to": {
+          "path": "vectors/patch/generate-json-scalar-type/input-to.json",
+          "sha256": "c29a44abc114a1d75486434c013102c9e736f526b4fd19658d9492b7b224de6d",
+          "bytes": 9,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "kind": "generate"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/patch",
+        "spec/rfc6902"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_generate/json-scalar-type)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/generate-json-scalar-type/expected.json",
+          "sha256": "72713ca5499901536da815bd947a0ff1dc48a446124d991f1f322f643fa998ef",
+          "bytes": 68,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json"
+    },
+    {
+      "id": "patch/generate-xml-added-namespaced",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 5261 XML Patch",
+        "section": "XML patch generation and application (results in canon W1.1 form)",
+        "url": "https://www.rfc-editor.org/rfc/rfc5261"
+      },
+      "inputs": {
+        "from": {
+          "path": "vectors/patch/generate-xml-added-namespaced/input-from.xml",
+          "sha256": "42c319bdf68c54873204633f16a2ce11b865377c7e62f79b3f60f013b5078ecb",
+          "bytes": 37,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "to": {
+          "path": "vectors/patch/generate-xml-added-namespaced/input-to.xml",
+          "sha256": "a2b03325bbc23a74726b2c2fc383034dc1586188d33b7ac6d04d59247fb906a6",
+          "bytes": 59,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "kind": "generate"
+      },
+      "capabilities": [
+        "format/xml",
+        "operation/patch",
+        "spec/rfc5261"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_generate/xml-added-namespaced)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/generate-xml-added-namespaced/expected.xml",
+          "sha256": "68cb78d34638fc8431687a43aa260bf9ae9effce63f02a417999af3f5313e0c0",
+          "bytes": 114,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      }
+    },
+    {
+      "id": "patch/generate-xml-attr-order-identical",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 5261 XML Patch",
+        "section": "XML patch generation and application (results in canon W1.1 form)",
+        "url": "https://www.rfc-editor.org/rfc/rfc5261"
+      },
+      "inputs": {
+        "from": {
+          "path": "vectors/patch/generate-xml-attr-order-identical/input-from.xml",
+          "sha256": "ac732d0e803749d6d43ebbd6b1490da791757287ac60dbcd3ee3b8b4d93c1098",
+          "bytes": 16,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "to": {
+          "path": "vectors/patch/generate-xml-attr-order-identical/input-to.xml",
+          "sha256": "11a497d802c7f12dcbbd40b24418d740ffed0f5e64d49875005429a9079b129d",
+          "bytes": 16,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "kind": "generate"
+      },
+      "capabilities": [
+        "format/xml",
+        "operation/patch",
+        "spec/rfc5261"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_generate/xml-attr-order-identical)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/generate-xml-attr-order-identical/expected.xml",
+          "sha256": "78f72820109c45080fa6f01427f8021fab4dcba73ab10ed9551ff817ea691fbf",
+          "bytes": 7,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      }
+    },
+    {
+      "id": "patch/generate-xml-attribute-changes",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 5261 XML Patch",
+        "section": "XML patch generation and application (results in canon W1.1 form)",
+        "url": "https://www.rfc-editor.org/rfc/rfc5261"
+      },
+      "inputs": {
+        "from": {
+          "path": "vectors/patch/generate-xml-attribute-changes/input-from.xml",
+          "sha256": "007567e7b82780b91063dc4aff51d298440488aa0fc202423d63f93cc3da2a6a",
+          "bytes": 25,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "to": {
+          "path": "vectors/patch/generate-xml-attribute-changes/input-to.xml",
+          "sha256": "4c3a8e40cfd66cca25d6b437f1b8b1b0c76ce8c96827a9097eb0e20b469118ab",
+          "bytes": 31,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "kind": "generate"
+      },
+      "capabilities": [
+        "format/xml",
+        "operation/patch",
+        "spec/rfc5261"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_generate/xml-attribute-changes)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/generate-xml-attribute-changes/expected.xml",
+          "sha256": "205ba9d7d9bac5296ecca4a431abaf2bac3a77ea6af3dc3c6c4d6f918c55c0d7",
+          "bytes": 89,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      }
+    },
+    {
+      "id": "patch/generate-xml-attribute-remove",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 5261 XML Patch",
+        "section": "XML patch generation and application (results in canon W1.1 form)",
+        "url": "https://www.rfc-editor.org/rfc/rfc5261"
+      },
+      "inputs": {
+        "from": {
+          "path": "vectors/patch/generate-xml-attribute-remove/input-from.xml",
+          "sha256": "d6cc75427c767e41fbe26c048f4c8060e99ebf8a6e4391b659a4ef0869481902",
+          "bytes": 16,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "to": {
+          "path": "vectors/patch/generate-xml-attribute-remove/input-to.xml",
+          "sha256": "552a28388b4219b2138f9b7e8629eace9fbfb0579644bdffe293c232fd3a4e0e",
+          "bytes": 10,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "kind": "generate"
+      },
+      "capabilities": [
+        "format/xml",
+        "operation/patch",
+        "spec/rfc5261"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_generate/xml-attribute-remove)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/generate-xml-attribute-remove/expected.xml",
+          "sha256": "fb7f49541e529fe3b86658fa327621a48fd1732d77980845305d657318fa4d36",
+          "bytes": 37,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      }
+    },
+    {
+      "id": "patch/generate-xml-child-add",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 5261 XML Patch",
+        "section": "XML patch generation and application (results in canon W1.1 form)",
+        "url": "https://www.rfc-editor.org/rfc/rfc5261"
+      },
+      "inputs": {
+        "from": {
+          "path": "vectors/patch/generate-xml-child-add/input-from.xml",
+          "sha256": "f98f98d41dea526fee4c964658f51fe9fc6121c5941cee98a1e56b65b82f1338",
+          "bytes": 19,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "to": {
+          "path": "vectors/patch/generate-xml-child-add/input-to.xml",
+          "sha256": "097d18c27485d98694eebdbb35b504c97dd3c34ebab92e99c554bfb6d4d7a71b",
+          "bytes": 27,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "kind": "generate"
+      },
+      "capabilities": [
+        "format/xml",
+        "operation/patch",
+        "spec/rfc5261"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_generate/xml-child-add)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/generate-xml-child-add/expected.xml",
+          "sha256": "71b4ce8cc07d6a619469f0f46fdc74091f804c33d2f603f1035f4137d25262a0",
+          "bytes": 46,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      }
+    },
+    {
+      "id": "patch/generate-xml-child-remove",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 5261 XML Patch",
+        "section": "XML patch generation and application (results in canon W1.1 form)",
+        "url": "https://www.rfc-editor.org/rfc/rfc5261"
+      },
+      "inputs": {
+        "from": {
+          "path": "vectors/patch/generate-xml-child-remove/input-from.xml",
+          "sha256": "097d18c27485d98694eebdbb35b504c97dd3c34ebab92e99c554bfb6d4d7a71b",
+          "bytes": 27,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "to": {
+          "path": "vectors/patch/generate-xml-child-remove/input-to.xml",
+          "sha256": "f98f98d41dea526fee4c964658f51fe9fc6121c5941cee98a1e56b65b82f1338",
+          "bytes": 19,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "kind": "generate"
+      },
+      "capabilities": [
+        "format/xml",
+        "operation/patch",
+        "spec/rfc5261"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_generate/xml-child-remove)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/generate-xml-child-remove/expected.xml",
+          "sha256": "c34a7946481e9037b27f705202144859f38bb9a86acc4d8382e833b831977787",
+          "bytes": 38,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      }
+    },
+    {
+      "id": "patch/generate-xml-comment-add",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 5261 XML Patch",
+        "section": "XML patch generation and application (results in canon W1.1 form)",
+        "url": "https://www.rfc-editor.org/rfc/rfc5261"
+      },
+      "inputs": {
+        "from": {
+          "path": "vectors/patch/generate-xml-comment-add/input-from.xml",
+          "sha256": "6028c58614167764d4838677cbd2493609bb8a3f21ece31c6871e0b13bd64c4d",
+          "bytes": 11,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "to": {
+          "path": "vectors/patch/generate-xml-comment-add/input-to.xml",
+          "sha256": "21f9288f1bd65d3080d4854b5c0b40b516c9713ec0f236046611ea1a6e31fcb5",
+          "bytes": 20,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "kind": "generate"
+      },
+      "capabilities": [
+        "format/xml",
+        "operation/patch",
+        "spec/rfc5261"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_generate/xml-comment-add)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/generate-xml-comment-add/expected.xml",
+          "sha256": "da3f9853aca032fe6f00537f9429fcb87e0471451d228ddcd0b307daa05d7933",
+          "bytes": 60,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      }
+    },
+    {
+      "id": "patch/generate-xml-element-rename",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 5261 XML Patch",
+        "section": "XML patch generation and application (results in canon W1.1 form)",
+        "url": "https://www.rfc-editor.org/rfc/rfc5261"
+      },
+      "inputs": {
+        "from": {
+          "path": "vectors/patch/generate-xml-element-rename/input-from.xml",
+          "sha256": "f98f98d41dea526fee4c964658f51fe9fc6121c5941cee98a1e56b65b82f1338",
+          "bytes": 19,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "to": {
+          "path": "vectors/patch/generate-xml-element-rename/input-to.xml",
+          "sha256": "2d20fbe067bdaa0c07aa294a9e6f1a0147e27a36942d642d533fcfb7379f2691",
+          "bytes": 19,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "kind": "generate"
+      },
+      "capabilities": [
+        "format/xml",
+        "operation/patch",
+        "spec/rfc5261"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_generate/xml-element-rename)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/generate-xml-element-rename/expected.xml",
+          "sha256": "abc302666fecffe66b53891a030ec03f6fa06b294acbef78cf17613e03f99b2b",
+          "bytes": 56,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      }
+    },
+    {
+      "id": "patch/generate-xml-identical-empty",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 5261 XML Patch",
+        "section": "XML patch generation and application (results in canon W1.1 form)",
+        "url": "https://www.rfc-editor.org/rfc/rfc5261"
+      },
+      "inputs": {
+        "from": {
+          "path": "vectors/patch/generate-xml-identical-empty/input-from.xml",
+          "sha256": "f98f98d41dea526fee4c964658f51fe9fc6121c5941cee98a1e56b65b82f1338",
+          "bytes": 19,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "to": {
+          "path": "vectors/patch/generate-xml-identical-empty/input-to.xml",
+          "sha256": "f98f98d41dea526fee4c964658f51fe9fc6121c5941cee98a1e56b65b82f1338",
+          "bytes": 19,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "kind": "generate"
+      },
+      "capabilities": [
+        "format/xml",
+        "operation/patch",
+        "spec/rfc5261"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_generate/xml-identical-empty)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/generate-xml-identical-empty/expected.xml",
+          "sha256": "78f72820109c45080fa6f01427f8021fab4dcba73ab10ed9551ff817ea691fbf",
+          "bytes": 7,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      }
+    },
+    {
+      "id": "patch/generate-xml-mixed-content",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 5261 XML Patch",
+        "section": "XML patch generation and application (results in canon W1.1 form)",
+        "url": "https://www.rfc-editor.org/rfc/rfc5261"
+      },
+      "inputs": {
+        "from": {
+          "path": "vectors/patch/generate-xml-mixed-content/input-from.xml",
+          "sha256": "c2e290952ce8677e05760c3aacd27e63972913114427e9094bfd2a71c9b86575",
+          "bytes": 28,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "to": {
+          "path": "vectors/patch/generate-xml-mixed-content/input-to.xml",
+          "sha256": "b6b2b3f039cbaf6037802ed37ee1e863ef0a0b6a69d835ac511592c808644dd5",
+          "bytes": 28,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "kind": "generate"
+      },
+      "capabilities": [
+        "format/xml",
+        "operation/patch",
+        "spec/rfc5261"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_generate/xml-mixed-content)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/generate-xml-mixed-content/expected.xml",
+          "sha256": "4749cf2a4376efbcbd088a1e5020df063c7d7692437734511281cbaddc8c0f0f",
+          "bytes": 62,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      }
+    },
+    {
+      "id": "patch/generate-xml-namespaces",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 5261 XML Patch",
+        "section": "XML patch generation and application (results in canon W1.1 form)",
+        "url": "https://www.rfc-editor.org/rfc/rfc5261"
+      },
+      "inputs": {
+        "from": {
+          "path": "vectors/patch/generate-xml-namespaces/input-from.xml",
+          "sha256": "172a2a890f9830fcfa857659d8db88aeb6ed598b7d9715c2181dfeca9fe0f1c9",
+          "bytes": 65,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "to": {
+          "path": "vectors/patch/generate-xml-namespaces/input-to.xml",
+          "sha256": "d2efca5ddebec1f572415fd332f7b4bf9046f22dadd99e3d0f08354e80ff4f4e",
+          "bytes": 65,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "kind": "generate"
+      },
+      "capabilities": [
+        "format/xml",
+        "operation/patch",
+        "spec/rfc5261"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_generate/xml-namespaces)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/generate-xml-namespaces/expected.xml",
+          "sha256": "f4998420e8f24a7018634fbed38d4f8c3a98738facf0e5a1e807f407d5dfa4a0",
+          "bytes": 157,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      }
+    },
+    {
+      "id": "patch/generate-xml-pi-replace",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 5261 XML Patch",
+        "section": "XML patch generation and application (results in canon W1.1 form)",
+        "url": "https://www.rfc-editor.org/rfc/rfc5261"
+      },
+      "inputs": {
+        "from": {
+          "path": "vectors/patch/generate-xml-pi-replace/input-from.xml",
+          "sha256": "5e4ac5c9e399245b8c1e1ee21092843df0aae1a8f7b4689a0f14c181d3c18583",
+          "bytes": 17,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "to": {
+          "path": "vectors/patch/generate-xml-pi-replace/input-to.xml",
+          "sha256": "b8e749980f3e2127b20b853a6da3f781f525ff1483ea30f3d914e0aa2a01e53c",
+          "bytes": 17,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "kind": "generate"
+      },
+      "capabilities": [
+        "format/xml",
+        "operation/patch",
+        "spec/rfc5261"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_generate/xml-pi-replace)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/generate-xml-pi-replace/expected.xml",
+          "sha256": "9326ac817fdb3f28f0f962ebcadc95ae960f4c4fa4908d0bf37329d4daa1a7d7",
+          "bytes": 83,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      }
+    },
+    {
+      "id": "patch/generate-xml-remove-first-sibling",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 5261 XML Patch",
+        "section": "XML patch generation and application (results in canon W1.1 form)",
+        "url": "https://www.rfc-editor.org/rfc/rfc5261"
+      },
+      "inputs": {
+        "from": {
+          "path": "vectors/patch/generate-xml-remove-first-sibling/input-from.xml",
+          "sha256": "1422568b6ac4aef169ccfb4dc1cca992b9f17e8b2719d582859991ac77aef9a2",
+          "bytes": 23,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "to": {
+          "path": "vectors/patch/generate-xml-remove-first-sibling/input-to.xml",
+          "sha256": "80220714b59ac678361f177686366c154bae1addbe8d28fb5885117e5daad0ca",
+          "bytes": 15,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "kind": "generate"
+      },
+      "capabilities": [
+        "format/xml",
+        "operation/patch",
+        "spec/rfc5261"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_generate/xml-remove-first-sibling)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/generate-xml-remove-first-sibling/expected.xml",
+          "sha256": "aaa56e94d9517a6a3816f0cd59e2c4718834111f1831ffd1d9d6f3f2faca9c43",
+          "bytes": 39,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      }
+    },
+    {
+      "id": "patch/generate-xml-repeated-siblings",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 5261 XML Patch",
+        "section": "XML patch generation and application (results in canon W1.1 form)",
+        "url": "https://www.rfc-editor.org/rfc/rfc5261"
+      },
+      "inputs": {
+        "from": {
+          "path": "vectors/patch/generate-xml-repeated-siblings/input-from.xml",
+          "sha256": "e71b5523d8cba904f7509cb388a8c4b03f5383ae762c769d9bf90bd5edb3f2c6",
+          "bytes": 27,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "to": {
+          "path": "vectors/patch/generate-xml-repeated-siblings/input-to.xml",
+          "sha256": "cbabf1eb2b65053ceb1cf184f18909006693dd2a069fb7a0bfdfa6b726f431ef",
+          "bytes": 27,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "kind": "generate"
+      },
+      "capabilities": [
+        "format/xml",
+        "operation/patch",
+        "spec/rfc5261"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_generate/xml-repeated-siblings)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/generate-xml-repeated-siblings/expected.xml",
+          "sha256": "17985280d75a5a5281ad8c3d941ce2f1439728ebc660b05a2f7713dea42aee18",
+          "bytes": 62,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      }
+    },
+    {
+      "id": "patch/generate-xml-root-rename",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 5261 XML Patch",
+        "section": "XML patch generation and application (results in canon W1.1 form)",
+        "url": "https://www.rfc-editor.org/rfc/rfc5261"
+      },
+      "inputs": {
+        "from": {
+          "path": "vectors/patch/generate-xml-root-rename/input-from.xml",
+          "sha256": "66dad1dbb54cd02f2e0464c11d087bebcb4cd9259bd6a3a83a9ef92f0a60a0a4",
+          "bytes": 11,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "to": {
+          "path": "vectors/patch/generate-xml-root-rename/input-to.xml",
+          "sha256": "81034320f63a2e59961af903677d8a48030d0d3f73698a8e43c4d543c841d247",
+          "bytes": 11,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "kind": "generate"
+      },
+      "capabilities": [
+        "format/xml",
+        "operation/patch",
+        "spec/rfc5261"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_generate/xml-root-rename)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/generate-xml-root-rename/expected.xml",
+          "sha256": "90f3a956e72f44235d2d7aab9f4ae23578340309d22c0c3e9c1a4cef1884f0b0",
+          "bytes": 58,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      }
+    },
+    {
+      "id": "patch/generate-xml-text-replace",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 5261 XML Patch",
+        "section": "XML patch generation and application (results in canon W1.1 form)",
+        "url": "https://www.rfc-editor.org/rfc/rfc5261"
+      },
+      "inputs": {
+        "from": {
+          "path": "vectors/patch/generate-xml-text-replace/input-from.xml",
+          "sha256": "f98f98d41dea526fee4c964658f51fe9fc6121c5941cee98a1e56b65b82f1338",
+          "bytes": 19,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "to": {
+          "path": "vectors/patch/generate-xml-text-replace/input-to.xml",
+          "sha256": "da5c5cd09a4e4e028fceb3b752dbfb12a79825f70a8c031e4eb01706fad645b6",
+          "bytes": 19,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "kind": "generate"
+      },
+      "capabilities": [
+        "format/xml",
+        "operation/patch",
+        "spec/rfc5261"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_generate/xml-text-replace)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/generate-xml-text-replace/expected.xml",
+          "sha256": "b6b39e192cee39cd792e87215d1e7cb8ddc939c98efb7f89ad1d06c6a3132635",
+          "bytes": 59,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      }
+    },
+    {
+      "id": "patch/generate-yaml-colliding-keys",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 6902 JSON Patch",
+        "section": "patch generation and application over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc6902"
+      },
+      "inputs": {
+        "from": {
+          "path": "vectors/patch/generate-yaml-colliding-keys/input-from.yaml",
+          "sha256": "8fdf224ae013cde7cd7cefb17bbb17ba5439c4cc8f8551f0f6ce415838cf44b9",
+          "bytes": 11,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "to": {
+          "path": "vectors/patch/generate-yaml-colliding-keys/input-to.yaml",
+          "sha256": "a3805f7882dd9f7a11af62addbd2a656a124784193c373b1643543077bf0e622",
+          "bytes": 11,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "kind": "generate"
+      },
+      "capabilities": [
+        "format/yaml",
+        "operation/patch",
+        "spec/rfc6902"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_generate/yaml-colliding-keys)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "unrepresentable",
+          "message_contains": "pointer spelling"
+        }
+      }
+    },
+    {
+      "id": "patch/generate-yaml-identical-empty",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 6902 JSON Patch",
+        "section": "patch generation and application over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc6902"
+      },
+      "inputs": {
+        "from": {
+          "path": "vectors/patch/generate-yaml-identical-empty/input-from.yaml",
+          "sha256": "4e2853867541ed518fe639aea24b5a20a78d9b017c7993fd97fb752a205d1a72",
+          "bytes": 15,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "to": {
+          "path": "vectors/patch/generate-yaml-identical-empty/input-to.yaml",
+          "sha256": "93858020a82e1ec0e78a260fe816f7c15f909ad81d2828f02f039c0015b064c0",
+          "bytes": 15,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "kind": "generate"
+      },
+      "capabilities": [
+        "format/yaml",
+        "operation/patch",
+        "spec/rfc6902"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_generate/yaml-identical-empty)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/generate-yaml-identical-empty/expected.json",
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "bytes": 3,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json"
+    },
+    {
+      "id": "patch/generate-yaml-int-vs-float",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 6902 JSON Patch",
+        "section": "patch generation and application over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc6902"
+      },
+      "inputs": {
+        "from": {
+          "path": "vectors/patch/generate-yaml-int-vs-float/input-from.yaml",
+          "sha256": "37b128c59f1f5097f73f82691cb519f1f568667faab5ced1b4ab979d36837eae",
+          "bytes": 5,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "to": {
+          "path": "vectors/patch/generate-yaml-int-vs-float/input-to.yaml",
+          "sha256": "23794da0775f9552204654c070e5fbd92e004a6f33b6e880b4d738ac2da9f90b",
+          "bytes": 7,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "kind": "generate"
+      },
+      "capabilities": [
+        "format/yaml",
+        "operation/patch",
+        "spec/rfc6902"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_generate/yaml-int-vs-float)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/generate-yaml-int-vs-float/expected.json",
+          "sha256": "72713ca5499901536da815bd947a0ff1dc48a446124d991f1f322f643fa998ef",
+          "bytes": 68,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json"
+    },
+    {
+      "id": "patch/generate-yaml-mapping-sequence",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 6902 JSON Patch",
+        "section": "patch generation and application over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc6902"
+      },
+      "inputs": {
+        "from": {
+          "path": "vectors/patch/generate-yaml-mapping-sequence/input-from.yaml",
+          "sha256": "ce8d44c006d4499b3900bb67461a3864d1cee0ab840952fa7c52d4858ba04222",
+          "bytes": 18,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "to": {
+          "path": "vectors/patch/generate-yaml-mapping-sequence/input-to.yaml",
+          "sha256": "972085798dd9ee9e996fb8e614bc78ae17d37f2b3bd36952498fca07ed253da5",
+          "bytes": 18,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "kind": "generate"
+      },
+      "capabilities": [
+        "format/yaml",
+        "operation/patch",
+        "spec/rfc6902"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_generate/yaml-mapping-sequence)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/generate-yaml-mapping-sequence/expected.json",
+          "sha256": "4d40a71fa60f49022a890546bc6e887857a89c86ff7ade9489572460897a2b4a",
+          "bytes": 132,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json"
+    },
+    {
+      "id": "patch/generate-yaml-nonstring-key",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 6902 JSON Patch",
+        "section": "patch generation and application over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc6902"
+      },
+      "inputs": {
+        "from": {
+          "path": "vectors/patch/generate-yaml-nonstring-key/input-from.yaml",
+          "sha256": "4ce9e5a8af232b6d2860548412ea661b559a41e6f8be66f92a4c1980b2df7023",
+          "bytes": 5,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "to": {
+          "path": "vectors/patch/generate-yaml-nonstring-key/input-to.yaml",
+          "sha256": "ed489b78bbe3da0dd90e959e156ea8edf0c52a0fb7a6e64c59445299853069a5",
+          "bytes": 5,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "kind": "generate"
+      },
+      "capabilities": [
+        "format/yaml",
+        "operation/patch",
+        "spec/rfc6902"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_generate/yaml-nonstring-key)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/generate-yaml-nonstring-key/expected.json",
+          "sha256": "c061440018c0b2cd7001982c4f9963c302761518b88ee5cf59086b8c506dfaf9",
+          "bytes": 68,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json"
+    },
+    {
+      "id": "patch/generate-yaml-sequence-reorder",
+      "operation": "patch",
+      "spec": {
+        "standard": "RFC 6902 JSON Patch",
+        "section": "patch generation and application over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc6902"
+      },
+      "inputs": {
+        "from": {
+          "path": "vectors/patch/generate-yaml-sequence-reorder/input-from.yaml",
+          "sha256": "8cdde7adc796f66da9581bc6abb74d30ac99e52931e875387c5ec76a9c9f3d65",
+          "bytes": 27,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "to": {
+          "path": "vectors/patch/generate-yaml-sequence-reorder/input-to.yaml",
+          "sha256": "4ccc3ecce69e19052872ffa8a6c1a55e19009579097de4c73e39b77297d50f60",
+          "bytes": 27,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "kind": "generate"
+      },
+      "capabilities": [
+        "format/yaml",
+        "operation/patch",
+        "spec/rfc6902"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/patch_generate/yaml-sequence-reorder)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/generate-yaml-sequence-reorder/expected.json",
+          "sha256": "8c98168420370692614fd4d7f11f2093ef710d6c729cc4cedf41e3ba0fb17657",
+          "bytes": 77,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json"
+    },
+    {
+      "id": "patch/merge-apply-rfc7396-a-b-to-a-c",
+      "operation": "merge",
+      "spec": {
+        "standard": "RFC 7396 JSON Merge Patch",
+        "section": "merge-patch application and generation over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc7396"
+      },
+      "inputs": {
+        "target": {
+          "path": "vectors/patch/merge-apply-rfc7396-a-b-to-a-c/input-target.json",
+          "sha256": "db4a7ecb114bc66c623a06c4ff6fe8daa2f49cc270ebbf7a1f81e22ab061c837",
+          "bytes": 9,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "patch": {
+          "path": "vectors/patch/merge-apply-rfc7396-a-b-to-a-c/input-patch.json",
+          "sha256": "f8855a02bdea19f322b6f59698ac95c43c816ca0a3cd43dcc2f96bd2de55c6f2",
+          "bytes": 10,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "kind": "merge_patch_apply"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/patch/merge-apply-rfc7396-a-b-to-a-c/expected.json",
+          "sha256": "60ea43d97dc35f35eec81a4d1470ef1e5c38f9470d8f699fd8aeeb51906aaabc",
+          "bytes": 14,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/json",
+        "operation/merge",
+        "spec/canon-json-formatter",
+        "spec/rfc7396"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/merge_apply/rfc7396-a-b-to-a-c)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "patch/merge-apply-rfc7396-add-b",
+      "operation": "merge",
+      "spec": {
+        "standard": "RFC 7396 JSON Merge Patch",
+        "section": "merge-patch application and generation over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc7396"
+      },
+      "inputs": {
+        "target": {
+          "path": "vectors/patch/merge-apply-rfc7396-add-b/input-target.json",
+          "sha256": "db4a7ecb114bc66c623a06c4ff6fe8daa2f49cc270ebbf7a1f81e22ab061c837",
+          "bytes": 9,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "patch": {
+          "path": "vectors/patch/merge-apply-rfc7396-add-b/input-patch.json",
+          "sha256": "9f9b29553a7e59268643e68a7c7619e5cbe02ff1cca702e1cc5f580967608e4a",
+          "bytes": 10,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "kind": "merge_patch_apply"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/patch/merge-apply-rfc7396-add-b/expected.json",
+          "sha256": "43e4c4ccfcf52aeac3eb34706295e16180b13e06ee133792145d7e318c6afc7b",
+          "bytes": 26,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/json",
+        "operation/merge",
+        "spec/canon-json-formatter",
+        "spec/rfc7396"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/merge_apply/rfc7396-add-b)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "patch/merge-apply-rfc7396-array-replaced",
+      "operation": "merge",
+      "spec": {
+        "standard": "RFC 7396 JSON Merge Patch",
+        "section": "merge-patch application and generation over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc7396"
+      },
+      "inputs": {
+        "target": {
+          "path": "vectors/patch/merge-apply-rfc7396-array-replaced/input-target.json",
+          "sha256": "399da672100aacf6263304e236b25275389e5bbf243dae0282631b918a250d34",
+          "bytes": 17,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "patch": {
+          "path": "vectors/patch/merge-apply-rfc7396-array-replaced/input-patch.json",
+          "sha256": "2147dbdb56c4868b170810adc6478ded3311f12987ec1f614a5ff54a4442e792",
+          "bytes": 10,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "kind": "merge_patch_apply"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/patch/merge-apply-rfc7396-array-replaced/expected.json",
+          "sha256": "f08881562339d473856bb742373d9e8bf470044a1862f6b09cd31832d2be9a12",
+          "bytes": 22,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/json",
+        "operation/merge",
+        "spec/canon-json-formatter",
+        "spec/rfc7396"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/merge_apply/rfc7396-array-replaced)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "patch/merge-apply-rfc7396-array-to-scalar",
+      "operation": "merge",
+      "spec": {
+        "standard": "RFC 7396 JSON Merge Patch",
+        "section": "merge-patch application and generation over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc7396"
+      },
+      "inputs": {
+        "target": {
+          "path": "vectors/patch/merge-apply-rfc7396-array-to-scalar/input-target.json",
+          "sha256": "8bb9d8eb15712a34223b3249fc3f9779947fff332079770046d9cdfced63f088",
+          "bytes": 11,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "patch": {
+          "path": "vectors/patch/merge-apply-rfc7396-array-to-scalar/input-patch.json",
+          "sha256": "f8855a02bdea19f322b6f59698ac95c43c816ca0a3cd43dcc2f96bd2de55c6f2",
+          "bytes": 10,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "kind": "merge_patch_apply"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/patch/merge-apply-rfc7396-array-to-scalar/expected.json",
+          "sha256": "60ea43d97dc35f35eec81a4d1470ef1e5c38f9470d8f699fd8aeeb51906aaabc",
+          "bytes": 14,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/json",
+        "operation/merge",
+        "spec/canon-json-formatter",
+        "spec/rfc7396"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/merge_apply/rfc7396-array-to-scalar)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "patch/merge-apply-rfc7396-delete-a",
+      "operation": "merge",
+      "spec": {
+        "standard": "RFC 7396 JSON Merge Patch",
+        "section": "merge-patch application and generation over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc7396"
+      },
+      "inputs": {
+        "target": {
+          "path": "vectors/patch/merge-apply-rfc7396-delete-a/input-target.json",
+          "sha256": "db4a7ecb114bc66c623a06c4ff6fe8daa2f49cc270ebbf7a1f81e22ab061c837",
+          "bytes": 9,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "patch": {
+          "path": "vectors/patch/merge-apply-rfc7396-delete-a/input-patch.json",
+          "sha256": "6d00cd8e98c39a6841c7ff6a7eb6e8d003529ba8c3d4a85608dac2b3f5bfbfc5",
+          "bytes": 11,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "kind": "merge_patch_apply"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/patch/merge-apply-rfc7396-delete-a/expected.json",
+          "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "bytes": 2,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/json",
+        "operation/merge",
+        "spec/canon-json-formatter",
+        "spec/rfc7396"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/merge_apply/rfc7396-delete-a)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "patch/merge-apply-rfc7396-delete-a-keep-b",
+      "operation": "merge",
+      "spec": {
+        "standard": "RFC 7396 JSON Merge Patch",
+        "section": "merge-patch application and generation over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc7396"
+      },
+      "inputs": {
+        "target": {
+          "path": "vectors/patch/merge-apply-rfc7396-delete-a-keep-b/input-target.json",
+          "sha256": "d9a15f96f26ca2ab74cc64be7ba89319f1d8ee3dc8b2c2525438bcf4b9cb60c1",
+          "bytes": 17,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "patch": {
+          "path": "vectors/patch/merge-apply-rfc7396-delete-a-keep-b/input-patch.json",
+          "sha256": "6d00cd8e98c39a6841c7ff6a7eb6e8d003529ba8c3d4a85608dac2b3f5bfbfc5",
+          "bytes": 11,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "kind": "merge_patch_apply"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/patch/merge-apply-rfc7396-delete-a-keep-b/expected.json",
+          "sha256": "adad200074fbfb648a2e984bdc86c92945319cc21a4a17002c1fb9c2405ff5e8",
+          "bytes": 14,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/json",
+        "operation/merge",
+        "spec/canon-json-formatter",
+        "spec/rfc7396"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/merge_apply/rfc7396-delete-a-keep-b)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "patch/merge-apply-rfc7396-nested-delete",
+      "operation": "merge",
+      "spec": {
+        "standard": "RFC 7396 JSON Merge Patch",
+        "section": "merge-patch application and generation over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc7396"
+      },
+      "inputs": {
+        "target": {
+          "path": "vectors/patch/merge-apply-rfc7396-nested-delete/input-target.json",
+          "sha256": "3ff0e331ca59a2a1194bac0e36359ed4540a97383e1cdf6eb95c7de9309143fc",
+          "bytes": 15,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "patch": {
+          "path": "vectors/patch/merge-apply-rfc7396-nested-delete/input-patch.json",
+          "sha256": "740b95af1e48cdd048c9e88d5562c3f16c5e842cf818969659b45ceda8da82bf",
+          "bytes": 28,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "kind": "merge_patch_apply"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/patch/merge-apply-rfc7396-nested-delete/expected.json",
+          "sha256": "e4f7099ee2a0db7b4cd0473a0ac7f98bcacb903a274811f12ab39009109b0447",
+          "bytes": 29,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/json",
+        "operation/merge",
+        "spec/canon-json-formatter",
+        "spec/rfc7396"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/merge_apply/rfc7396-nested-delete)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "patch/merge-apply-rfc7396-nested-empty",
+      "operation": "merge",
+      "spec": {
+        "standard": "RFC 7396 JSON Merge Patch",
+        "section": "merge-patch application and generation over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc7396"
+      },
+      "inputs": {
+        "target": {
+          "path": "vectors/patch/merge-apply-rfc7396-nested-empty/input-target.json",
+          "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "bytes": 2,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "patch": {
+          "path": "vectors/patch/merge-apply-rfc7396-nested-empty/input-patch.json",
+          "sha256": "3421489eb8400d4441d6ee9d24626260175316cf062521cb6592ed66434d0d25",
+          "bytes": 28,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "kind": "merge_patch_apply"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/patch/merge-apply-rfc7396-nested-empty/expected.json",
+          "sha256": "89aa12f70a7bdbbe21c6a79b37c3d05ef8c9a546eec61267043489a5e917d253",
+          "bytes": 29,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/json",
+        "operation/merge",
+        "spec/canon-json-formatter",
+        "spec/rfc7396"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/merge_apply/rfc7396-nested-empty)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "patch/merge-apply-rfc7396-non-object-target",
+      "operation": "merge",
+      "spec": {
+        "standard": "RFC 7396 JSON Merge Patch",
+        "section": "merge-patch application and generation over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc7396"
+      },
+      "inputs": {
+        "target": {
+          "path": "vectors/patch/merge-apply-rfc7396-non-object-target/input-target.json",
+          "sha256": "49a64717d5d4cb19952e6eac2946415cf6879adacf9908e7d872332d32c6e684",
+          "bytes": 5,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "patch": {
+          "path": "vectors/patch/merge-apply-rfc7396-non-object-target/input-patch.json",
+          "sha256": "ffd6bf95463f1cb3a9028bb2d4627dced91e5e51b0f06d9778b6fad016e1c0d7",
+          "bytes": 21,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "kind": "merge_patch_apply"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/patch/merge-apply-rfc7396-non-object-target/expected.json",
+          "sha256": "1e490f7bd344bc87369d0f41f7d6eeb6e044fc21fb9c5cf7ff483dad530fabd0",
+          "bytes": 14,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/json",
+        "operation/merge",
+        "spec/canon-json-formatter",
+        "spec/rfc7396"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/merge_apply/rfc7396-non-object-target)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "patch/merge-apply-rfc7396-null-preserved",
+      "operation": "merge",
+      "spec": {
+        "standard": "RFC 7396 JSON Merge Patch",
+        "section": "merge-patch application and generation over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc7396"
+      },
+      "inputs": {
+        "target": {
+          "path": "vectors/patch/merge-apply-rfc7396-null-preserved/input-target.json",
+          "sha256": "3a86178cfda62c60e692855670c514c9d0e7642d81837a391f0a85e1d20360aa",
+          "bytes": 10,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "patch": {
+          "path": "vectors/patch/merge-apply-rfc7396-null-preserved/input-patch.json",
+          "sha256": "f9d86028c6e0d64e225186f96acb69338b2c59764df79162107f5c4bb34d1310",
+          "bytes": 8,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "kind": "merge_patch_apply"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/patch/merge-apply-rfc7396-null-preserved/expected.json",
+          "sha256": "3640ec2bb8cd0587901d62dfe734fe579855086d102ee1f3efe60ffaeaeb7f5b",
+          "bytes": 25,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/json",
+        "operation/merge",
+        "spec/canon-json-formatter",
+        "spec/rfc7396"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/merge_apply/rfc7396-null-preserved)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "patch/merge-apply-rfc7396-scalar-to-array",
+      "operation": "merge",
+      "spec": {
+        "standard": "RFC 7396 JSON Merge Patch",
+        "section": "merge-patch application and generation over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc7396"
+      },
+      "inputs": {
+        "target": {
+          "path": "vectors/patch/merge-apply-rfc7396-scalar-to-array/input-target.json",
+          "sha256": "c06282a227d6f8ba2e52909607afbb8426c725f40bc630977dfa068bed8a2f2f",
+          "bytes": 9,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "patch": {
+          "path": "vectors/patch/merge-apply-rfc7396-scalar-to-array/input-patch.json",
+          "sha256": "fd7aed09f2bdd9a8027ed00523c3da064615c520c6f2387cb0d3a57f08914dae",
+          "bytes": 12,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "kind": "merge_patch_apply"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/patch/merge-apply-rfc7396-scalar-to-array/expected.json",
+          "sha256": "d6d48b465734b49bf22935801e5084dadc58406115c1f120fe3c03592269dab6",
+          "bytes": 24,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/json",
+        "operation/merge",
+        "spec/canon-json-formatter",
+        "spec/rfc7396"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/merge_apply/rfc7396-scalar-to-array)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "patch/merge-apply-yaml-merge",
+      "operation": "merge",
+      "spec": {
+        "standard": "RFC 7396 JSON Merge Patch",
+        "section": "merge-patch application and generation over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc7396"
+      },
+      "inputs": {
+        "target": {
+          "path": "vectors/patch/merge-apply-yaml-merge/input-target.yaml",
+          "sha256": "d02b8bb58aa82e872f709035f39b734b9f28dde0c3d305698a95d04aec594cfa",
+          "bytes": 10,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "patch": {
+          "path": "vectors/patch/merge-apply-yaml-merge/input-patch.json",
+          "sha256": "7c4336f0e3987e297feceaefd3081c0386253d7016e38c2c9c33bc20fb7e5059",
+          "bytes": 19,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "kind": "merge_patch_apply"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/patch/merge-apply-yaml-merge/expected.yaml",
+          "sha256": "33e7341673f9749be0d78f18155825a88dc15c515ba4e32d6cc70f9da049fb0c",
+          "bytes": 14,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/yaml",
+        "operation/merge",
+        "spec/canon-yaml-canonical",
+        "spec/rfc7396"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/merge_apply/yaml-merge)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "patch/merge-generate-json-add-remove",
+      "operation": "merge",
+      "spec": {
+        "standard": "RFC 7396 JSON Merge Patch",
+        "section": "merge-patch application and generation over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc7396"
+      },
+      "inputs": {
+        "from": {
+          "path": "vectors/patch/merge-generate-json-add-remove/input-from.json",
+          "sha256": "43258cff783fe7036d8a43033f830adfc60ec037382473548ac742b888292777",
+          "bytes": 13,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "to": {
+          "path": "vectors/patch/merge-generate-json-add-remove/input-to.json",
+          "sha256": "ea89132f027adb270741ddeea16f07ee9921176fcef0ca74c33493f321b98620",
+          "bytes": 13,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "kind": "merge_patch_generate"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/merge",
+        "spec/rfc7396"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/merge_generate/json-add-remove)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/merge-generate-json-add-remove/expected.json",
+          "sha256": "495c1987ef328f0a4a4505bb28862060f5e180e4fb4234d909b5566809954af9",
+          "bytes": 36,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json"
+    },
+    {
+      "id": "patch/merge-generate-json-identical-empty",
+      "operation": "merge",
+      "spec": {
+        "standard": "RFC 7396 JSON Merge Patch",
+        "section": "merge-patch application and generation over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc7396"
+      },
+      "inputs": {
+        "from": {
+          "path": "vectors/patch/merge-generate-json-identical-empty/input-from.json",
+          "sha256": "8baa73198470c7bb4c3ce142a8fd651affc0310d878bb9bd159e37a573fb4874",
+          "bytes": 17,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "to": {
+          "path": "vectors/patch/merge-generate-json-identical-empty/input-to.json",
+          "sha256": "0931e1c6ba1af69813233f97605de76350e80eb3504f6ef2cd46330b1873ea04",
+          "bytes": 17,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "kind": "merge_patch_generate"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/merge",
+        "spec/rfc7396"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/merge_generate/json-identical-empty)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/merge-generate-json-identical-empty/expected.json",
+          "sha256": "0bdfe8b5d2224246c36a713bae07d9eaddf349205c98e51f117a353646dee2c6",
+          "bytes": 40,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json"
+    },
+    {
+      "id": "patch/merge-generate-json-nested",
+      "operation": "merge",
+      "spec": {
+        "standard": "RFC 7396 JSON Merge Patch",
+        "section": "merge-patch application and generation over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc7396"
+      },
+      "inputs": {
+        "from": {
+          "path": "vectors/patch/merge-generate-json-nested/input-from.json",
+          "sha256": "72eb88afdca4d10ef1711e19e9709e2041da9c2de0ce0154bd8088a85f1f4b57",
+          "bytes": 35,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "to": {
+          "path": "vectors/patch/merge-generate-json-nested/input-to.json",
+          "sha256": "d470afb97435548453d41be701eeda2b849f9b2b45bdfbee933ada7ff8662989",
+          "bytes": 29,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "kind": "merge_patch_generate"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/merge",
+        "spec/rfc7396"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/merge_generate/json-nested)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/merge-generate-json-nested/expected.json",
+          "sha256": "445af1a40217307be53f5c43e9aab408cada6bb3dce1af6778cdf14d3a3ae365",
+          "bytes": 80,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json"
+    },
+    {
+      "id": "patch/merge-generate-json-null-in-array",
+      "operation": "merge",
+      "spec": {
+        "standard": "RFC 7396 JSON Merge Patch",
+        "section": "merge-patch application and generation over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc7396"
+      },
+      "inputs": {
+        "from": {
+          "path": "vectors/patch/merge-generate-json-null-in-array/input-from.json",
+          "sha256": "015abd7f5cc57a2dd94b7590f04ad8084273905ee33ec5cebeae62276a97f862",
+          "bytes": 7,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "to": {
+          "path": "vectors/patch/merge-generate-json-null-in-array/input-to.json",
+          "sha256": "a290b55a84a4e851c13e570346d396a0ff58e13e3b458112237484f9ed3b8950",
+          "bytes": 14,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "kind": "merge_patch_generate"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/merge",
+        "spec/rfc7396"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/merge_generate/json-null-in-array)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "unrepresentable",
+          "message_contains": "RFC 7396 cannot represent a null value"
+        }
+      }
+    },
+    {
+      "id": "patch/merge-generate-json-null-target",
+      "operation": "merge",
+      "spec": {
+        "standard": "RFC 7396 JSON Merge Patch",
+        "section": "merge-patch application and generation over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc7396"
+      },
+      "inputs": {
+        "from": {
+          "path": "vectors/patch/merge-generate-json-null-target/input-from.json",
+          "sha256": "015abd7f5cc57a2dd94b7590f04ad8084273905ee33ec5cebeae62276a97f862",
+          "bytes": 7,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "to": {
+          "path": "vectors/patch/merge-generate-json-null-target/input-to.json",
+          "sha256": "d091f9c83c091f79652fe8786375b3fe4ce0861a56f5bfbafedbe431877ff0e8",
+          "bytes": 10,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "kind": "merge_patch_generate"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/merge",
+        "spec/rfc7396"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/merge_generate/json-null-target)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "unrepresentable",
+          "message_contains": "RFC 7396 cannot represent a null value"
+        }
+      }
+    },
+    {
+      "id": "patch/merge-generate-yaml-null-target",
+      "operation": "merge",
+      "spec": {
+        "standard": "RFC 7396 JSON Merge Patch",
+        "section": "merge-patch application and generation over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc7396"
+      },
+      "inputs": {
+        "from": {
+          "path": "vectors/patch/merge-generate-yaml-null-target/input-from.yaml",
+          "sha256": "37b128c59f1f5097f73f82691cb519f1f568667faab5ced1b4ab979d36837eae",
+          "bytes": 5,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "to": {
+          "path": "vectors/patch/merge-generate-yaml-null-target/input-to.yaml",
+          "sha256": "1993ef786683a4339c6bfc85a0dde04652834eb7111bbb54b0e594ef57990e99",
+          "bytes": 8,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "kind": "merge_patch_generate"
+      },
+      "capabilities": [
+        "format/yaml",
+        "operation/merge",
+        "spec/rfc7396"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/merge_generate/yaml-null-target)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "unrepresentable",
+          "message_contains": "RFC 7396 cannot represent a null value"
+        }
+      }
+    },
+    {
+      "id": "patch/merge-generate-yaml-simple",
+      "operation": "merge",
+      "spec": {
+        "standard": "RFC 7396 JSON Merge Patch",
+        "section": "merge-patch application and generation over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc7396"
+      },
+      "inputs": {
+        "from": {
+          "path": "vectors/patch/merge-generate-yaml-simple/input-from.yaml",
+          "sha256": "4e2853867541ed518fe639aea24b5a20a78d9b017c7993fd97fb752a205d1a72",
+          "bytes": 15,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "to": {
+          "path": "vectors/patch/merge-generate-yaml-simple/input-to.yaml",
+          "sha256": "e3547ba701b316ae58624d084f675810b0d0a27f88073bc349d86562bd8cc0a6",
+          "bytes": 22,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "kind": "merge_patch_generate"
+      },
+      "capabilities": [
+        "format/yaml",
+        "operation/merge",
+        "spec/rfc7396"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json patch/merge_generate/yaml-simple)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/patch/merge-generate-yaml-simple/expected.json",
+          "sha256": "b3875d893380a2013142c61ac61b0d4bb03dc62bb98698ddfae3d9fe085f44cc",
+          "bytes": 54,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json"
+    }
+  ]
+}

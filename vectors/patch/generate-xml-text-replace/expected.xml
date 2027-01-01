@@ -1,0 +1,3 @@
+<diff>
+  <replace sel="doc/a/text()[1]">2</replace>
+</diff>

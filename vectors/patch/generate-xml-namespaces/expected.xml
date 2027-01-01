@@ -1,0 +1,4 @@
+<diff xmlns:ns1="urn:u" xmlns:x="urn:x">
+  <replace sel="ns1:root/ns1:item/@x:k">2</replace>
+  <replace sel="ns1:root/ns1:item/text()[1]">b</replace>
+</diff>

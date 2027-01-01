@@ -63,7 +63,7 @@ work, moxml/conformance#3).
 | `jsonld/` | 149 | 63 KiB | corpus (W3C suite subset) | **migrated** → `jsonld11`; vendored copy removal pending |
 | `c14n/` (example 3.3) | 2 | 1 KiB | corpus (W3C example) | **migrated** → `xml-c14n`; vendored copy removal pending |
 | `toml/toml-test/` | 41 | 7 KiB | external suite | **external** (upstream toml-test) |
-| `conformance.json` | 1 | 249 KiB | corpus (cross-runtime identity ledger) | **migrated** by `tools/migrations/migrate_conformance_ledger.py` — `cbor_canonical` → `cbor`, `toml_canonical` → `toml`, `jcs` canonical rows → `jcs` (9 new; `astral-keys` already carried; refusals already in `jcs`/`hazard`), `rdfc_canonical` N-Quads escaping rows → `rdfc10` (2 new; `test074` is `hazard/rdfc-poison-clique`), `xml_c14n`/`xml_excl_c14n`/`xml_c14n_subset` → `xml-c14n` (167 new; 11 rows already carried by seeds), `digests`/`digest_stability`/`streaming_digests` → `digests` (74; `digests/xml-attribute-order` is `xml-c14n/digest-attribute-order`), `json_formatter` → `json-formatter` (13), `yaml_canon` → `yaml-canon` (18), `xml/yaml/json_equivalence` → `equivalence` (52), `json_diffs`/`yaml_diffs` → `diffs` (12), `semantic_diff` → `semantic-diff` (40); remaining: `patch` (`patch_generate`, `patch_apply`, `merge_apply`, `merge_generate`; 89 rows) |
+| `conformance.json` | 1 | 249 KiB | corpus (cross-runtime identity ledger) | **migrated** by `tools/migrations/migrate_conformance_ledger.py` — `cbor_canonical` → `cbor`, `toml_canonical` → `toml`, `jcs` canonical rows → `jcs` (9 new; `astral-keys` already carried; refusals already in `jcs`/`hazard`), `rdfc_canonical` N-Quads escaping rows → `rdfc10` (2 new; `test074` is `hazard/rdfc-poison-clique`), `xml_c14n`/`xml_excl_c14n`/`xml_c14n_subset` → `xml-c14n` (167 new; 11 rows already carried by seeds), `digests`/`digest_stability`/`streaming_digests` → `digests` (74; `digests/xml-attribute-order` is `xml-c14n/digest-attribute-order`), `json_formatter` → `json-formatter` (13), `yaml_canon` → `yaml-canon` (18), `xml/yaml/json_equivalence` → `equivalence` (52), `json_diffs`/`yaml_diffs` → `diffs` (12), `semantic_diff` → `semantic-diff` (40), `patch` → `patch` (89: `patch_generate` 33, `patch_apply` 37, `merge_apply` 12, `merge_generate` 7) |
 | `html_conformance.json` | 1 | 53 KiB | corpus (cross-runtime HTML ledger) | **migrated** by `tools/migrations/migrate_conformance_ledger.py` — `html_canon` → `html-canonical` (37), `html_equivalence` → `equivalence` (17); vendored copy removal pending |
 | `parity_matrix.json` | 1 | 30 KiB | generated artifact | **removed** by the canon-rs parity PR (`moxml/conformance#3`); fetched from `moxml/conformance dist/parity-matrix.json` |
 | `json/` (`sample.raw`, `sample.c14n`, config1/2) | 4 | 1 KiB | implementation fixture (shared with canon) | **stays** |
@@ -73,7 +73,7 @@ work, moxml/conformance#3).
 
 | Fixture | Size | Classification | Status |
 | --- | --- | --- | --- |
-| `conformance.json` | 245 KiB | corpus (vendored snapshot of canon-rs `conformance.json`) | **planned** — drifted from canon-rs (snapshot synced to the canon-rs 0.1.13 fixture in the parity PR; the deduplicated copy goes once the consumer adoption PR lands); all sections except `patch` are now in the corpus |
+| `conformance.json` | 245 KiB | corpus (vendored snapshot of canon-rs `conformance.json`) | **planned** — drifted from canon-rs (snapshot synced to the canon-rs 0.1.13 fixture in the parity PR; the deduplicated copy goes once the consumer adoption PR lands); all sections are in the corpus; local copy removal pending the adoption PR |
 | `html_conformance.json` | 53 KiB | corpus (vendored snapshot) | **planned** — matches canon-rs; `html_canon` and `html_equivalence` are in the corpus (`html-canonical`, `equivalence`), copy removal pending |
 | `parity_matrix.json` | 29 KiB | generated artifact | **removed** by the canon-py parity PR (`moxml/conformance#3`) |
 
@@ -118,15 +118,12 @@ fails the conformance skew workflow.
 
 ## Remaining work (tracked on moxml/conformance#2)
 
-1. Migrate the remaining `patch` section of `conformance.json`
-   (`patch_generate` 33, `patch_apply` 37, `merge_apply` 12,
-   `merge_generate` 7; 89 rows); patch needs dedicated
-   `patch`/`merge-patch` operation vocabulary in the manifest schema and
-   adapter handlers (`patch` generation/application), while the `verify`
-   and `diff` handlers are already in the reference adapter and cover
-   `equivalence`, `diffs` and `semantic-diff`.
-2. Wire each consumer to fetch the pinned corpus and derive its test data
+1. Wire each consumer to fetch the pinned corpus and derive its test data
    (`tools/check_no_vendored_vectors.py --enforce`), then delete the local
    copies listed above and flip the `wired` flags.
-3. Add the per-consumer pin-bump CI lane described in
+2. Add the per-consumer pin-bump CI lane described in
    `docs/pin-bump.md`.
+
+All `conformance.json` and `html_conformance.json` sections are now in the
+corpus: the ledger migration is complete (16 families, 943 cases); only
+the consumer adoption above and the pin-bump lane remain.

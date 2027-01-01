@@ -1,0 +1,7 @@
+[
+  {
+    "from": "/items/2",
+    "op": "move",
+    "path": "/items/0"
+  }
+]

@@ -21,7 +21,10 @@ Families created or extended:
 * `diffs` — `json_diffs` and `yaml_diffs` structured difference rows
   (`diff` operation);
 * `semantic-diff` — `semantic_diff` rows (`diff` operation, semantic
-  algorithm).
+  algorithm);
+* `patch` — `patch_generate`, `patch_apply`, `merge_apply` and
+  `merge_generate` rows (RFC 6902 / RFC 5261 / RFC 7396; `patch` and
+  `merge` operations).
 
 Usage:
     python3 tools/migrations/migrate_conformance_ledger.py \
@@ -129,6 +132,7 @@ NEW_FAMILIES = [
     "equivalence",
     "diffs",
     "semantic-diff",
+    "patch",
 ]
 
 
@@ -948,6 +952,228 @@ def extend_rdfc10(root: Path, ledger: dict) -> dict:
     return manifest
 
 
+# ---------------------------------------------------------------------------
+# patch (RFC 6902 / RFC 5261 / RFC 7396)
+# ---------------------------------------------------------------------------
+
+
+def build_patch(root: Path, ledger: dict) -> dict:
+    section = ledger["patch"]
+    cases = []
+
+    json_spec = {
+        "standard": "RFC 6902 JSON Patch",
+        "section": "patch generation and application over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc6902",
+    }
+    xml_spec = {
+        "standard": "RFC 5261 XML Patch",
+        "section": "XML patch generation and application (results in canon W1.1 form)",
+        "url": "https://www.rfc-editor.org/rfc/rfc5261",
+    }
+    merge_spec = {
+        "standard": "RFC 7396 JSON Merge Patch",
+        "section": "merge-patch application and generation over canon canonical forms",
+        "url": "https://www.rfc-editor.org/rfc/rfc7396",
+    }
+
+    def error_expected(row: dict) -> dict:
+        code = ("unrepresentable" if row.get("error_kind") == "unrepresentable"
+                else "patch_error")
+        return {
+            "error": {
+                "kind": "refusal",
+                "code": code,
+                "message_contains": row["error"],
+            }
+        }
+
+    def text_inputs(case_slug: str, fmt: str, names: dict[str, str]) -> dict:
+        return {
+            key: vector(root, "patch", case_slug, f"input-{key}.{EXT[fmt]}",
+                        value.encode("utf-8"), MEDIA[fmt])
+            for key, value in names.items()
+        }
+
+    for name, row in section["patch_generate"].items():
+        fmt = row["format"]
+        case_slug = f"generate-{slug(name)}"
+        entry = {
+            "id": f"patch/{case_slug}",
+            "operation": "patch",
+            "spec": xml_spec if fmt == "xml" else json_spec,
+            "inputs": text_inputs(case_slug, fmt,
+                                  {"from": row["from"], "to": row["to"]}),
+            "options": {"format": fmt, "kind": "generate"},
+            "capabilities": sorted([
+                f"format/{fmt}", "operation/patch",
+                "spec/rfc5261" if fmt == "xml" else "spec/rfc6902",
+            ]),
+            "hazard": False,
+            "provenance": {
+                "source": f"canon cross-runtime contract vector (conformance.json patch/patch_generate/{name})",
+            },
+            "license": "BSD-2-Clause",
+        }
+        if row.get("error"):
+            entry["expected"] = error_expected(row)
+        elif fmt == "xml":
+            entry["expected"] = {
+                "output": vector(root, "patch", case_slug, "expected.xml",
+                                 row["patch"].encode("utf-8"), "application/xml"),
+            }
+        else:
+            expected_bytes = (
+                json.dumps(row["patch"], indent=2, sort_keys=True,
+                           ensure_ascii=False) + "\n"
+            ).encode("utf-8")
+            entry["expected"] = {
+                "output": vector(root, "patch", case_slug, "expected.json",
+                                 expected_bytes, "application/json"),
+            }
+            entry["compare"] = "json"
+        cases.append(entry)
+
+    for name, row in section["patch_apply"].items():
+        fmt = row["format"]
+        case_slug = f"apply-{slug(name)}"
+        inputs = {
+            "document": vector(root, "patch", case_slug,
+                               f"input-document.{EXT[fmt]}",
+                               row["document"].encode("utf-8"), MEDIA[fmt]),
+        }
+        patch_value = row["patch"]
+        if isinstance(patch_value, str):
+            inputs["patch"] = vector(root, "patch", case_slug, "input-patch.xml",
+                                     patch_value.encode("utf-8"), "application/xml")
+        else:
+            inputs["patch"] = vector(
+                root, "patch", case_slug, "input-patch.json",
+                json.dumps(patch_value, ensure_ascii=False).encode("utf-8"),
+                "application/json",
+            )
+        caps = [f"format/{fmt}", "operation/patch"]
+        if fmt == "xml":
+            caps.extend(["spec/rfc5261", "spec/canon-c14n-w1.1"])
+        else:
+            caps.append("spec/rfc6902")
+            caps.append("spec/canon-json-formatter" if fmt == "json"
+                        else "spec/canon-yaml-canonical")
+        entry = {
+            "id": f"patch/{case_slug}",
+            "operation": "patch",
+            "spec": xml_spec if fmt == "xml" else json_spec,
+            "inputs": inputs,
+            "options": {"format": fmt, "kind": "apply"},
+            "capabilities": sorted(caps),
+            "hazard": False,
+            "provenance": {
+                "source": f"canon cross-runtime contract vector (conformance.json patch/patch_apply/{name})",
+            },
+            "license": "BSD-2-Clause",
+        }
+        if row.get("error"):
+            entry["expected"] = error_expected(row)
+        else:
+            entry["expected"] = {
+                "output": vector(root, "patch", case_slug,
+                                 f"expected.{EXT[fmt]}",
+                                 row["result"].encode("utf-8"), MEDIA[fmt]),
+            }
+        cases.append(entry)
+
+    for name, row in section["merge_apply"].items():
+        fmt = row["format"]
+        case_slug = f"merge-apply-{slug(name)}"
+        inputs = {
+            "target": vector(root, "patch", case_slug,
+                             f"input-target.{EXT[fmt]}",
+                             row["target"].encode("utf-8"), MEDIA[fmt]),
+            "patch": vector(
+                root, "patch", case_slug, "input-patch.json",
+                json.dumps(row["patch"], ensure_ascii=False).encode("utf-8"),
+                "application/json",
+            ),
+        }
+        caps = [f"format/{fmt}", "operation/merge", "spec/rfc7396"]
+        caps.append("spec/canon-json-formatter" if fmt == "json"
+                    else "spec/canon-yaml-canonical")
+        cases.append({
+            "id": f"patch/{case_slug}",
+            "operation": "merge",
+            "spec": merge_spec,
+            "inputs": inputs,
+            "options": {"format": fmt, "kind": "merge_patch_apply"},
+            "expected": {
+                "output": vector(root, "patch", case_slug,
+                                 f"expected.{EXT[fmt]}",
+                                 row["result"].encode("utf-8"), MEDIA[fmt]),
+            },
+            "capabilities": sorted(caps),
+            "hazard": False,
+            "provenance": {
+                "source": f"canon cross-runtime contract vector (conformance.json patch/merge_apply/{name})",
+            },
+            "license": "BSD-2-Clause",
+        })
+
+    for name, row in section["merge_generate"].items():
+        fmt = row["format"]
+        case_slug = f"merge-generate-{slug(name)}"
+        entry = {
+            "id": f"patch/{case_slug}",
+            "operation": "merge",
+            "spec": merge_spec,
+            "inputs": text_inputs(case_slug, fmt,
+                                  {"from": row["from"], "to": row["to"]}),
+            "options": {"format": fmt, "kind": "merge_patch_generate"},
+            "capabilities": sorted([
+                f"format/{fmt}", "operation/merge", "spec/rfc7396",
+            ]),
+            "hazard": False,
+            "provenance": {
+                "source": f"canon cross-runtime contract vector (conformance.json patch/merge_generate/{name})",
+            },
+            "license": "BSD-2-Clause",
+        }
+        if row.get("error"):
+            entry["expected"] = error_expected(row)
+        else:
+            expected_bytes = (
+                json.dumps(row["patch"], indent=2, sort_keys=True,
+                           ensure_ascii=False) + "\n"
+            ).encode("utf-8")
+            entry["expected"] = {
+                "output": vector(root, "patch", case_slug, "expected.json",
+                                 expected_bytes, "application/json"),
+            }
+            entry["compare"] = "json"
+        cases.append(entry)
+
+    ids = [case["id"] for case in cases]
+    if len(ids) != len(set(ids)):
+        raise ValueError("duplicate patch case ids")
+    return build_new_manifest(
+        root,
+        "patch",
+        "Document patch and merge-patch generation and application (JSON, YAML, XML)",
+        "Cross-runtime patch vectors migrated from the canon conformance ledger "
+        "(moxml/conformance#2): RFC 6902 JSON Patch over JSON/YAML (patch_generate "
+        "33, patch_apply 37), RFC 5261 XML Patch (included in those counts) and "
+        "RFC 7396 JSON Merge Patch (merge_apply 12, merge_generate 7); 89 rows.",
+        {
+            "standard": "RFC 6902 / RFC 7396 / RFC 5261",
+            "section": "patch and merge-patch generation and application over canon canonical forms",
+            "url": "https://www.rfc-editor.org/rfc/rfc6902",
+        },
+        {
+            "source": "canon cross-runtime contract vectors (conformance.json patch: patch_generate, patch_apply, merge_apply, merge_generate)",
+            "note": "Patch outputs for JSON/YAML are compared as JSON; XML patch results are canon W1.1 canonical bytes; refusals are patch_error or unrepresentable with the ledger message substring.",
+        },
+        cases,
+    )
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--source", required=True)
@@ -999,6 +1225,8 @@ def main(argv: list[str] | None = None) -> int:
          lambda: build_diffs(root, ledger)),
         ("semantic-diff", "Semantic tree diff output (operations, differences, statistics, matches)",
          lambda: build_semantic_diff(root, ledger)),
+        ("patch", "Document patch and merge-patch generation and application (JSON, YAML, XML)",
+         lambda: build_patch(root, ledger)),
     ]
     for family, title, builder in builders:
         manifest = builder()

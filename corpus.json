@@ -108,6 +108,18 @@
       "spec": "W3C JSON-LD 1.1 Processing Algorithms and API"
     },
     {
+      "id": "patch",
+      "title": "Document patch and merge-patch generation and application (JSON, YAML, XML)",
+      "manifest": "manifests/patch.json",
+      "case_count": 89,
+      "hazard_count": 0,
+      "operations": [
+        "merge",
+        "patch"
+      ],
+      "spec": "RFC 6902 / RFC 7396 / RFC 5261"
+    },
+    {
       "id": "rdfc10",
       "title": "W3C RDF Dataset Canonicalization 1.0 (RDFC-1.0)",
       "manifest": "manifests/rdfc10.json",

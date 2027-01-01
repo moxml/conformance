@@ -1,0 +1,5 @@
+<diff>
+  <add sel="r/b" pos="before"><x/></add>
+  <add sel="r/b" pos="after"><y/></add>
+  <add sel="r" pos="prepend"><z/></add>
+</diff>

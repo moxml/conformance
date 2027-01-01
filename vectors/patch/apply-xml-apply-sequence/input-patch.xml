@@ -1,0 +1,6 @@
+<diff>
+  <replace sel="doc/a/text()[1]">10</replace>
+  <add sel="doc"><c>3</c></add>
+  <add sel="doc" type="@n">2</add>
+  <remove sel="doc/b"/>
+</diff>

@@ -1,0 +1,11 @@
+[
+  {
+    "op": "remove",
+    "path": "/b"
+  },
+  {
+    "op": "add",
+    "path": "/c",
+    "value": 3
+  }
+]

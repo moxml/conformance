@@ -207,5 +207,59 @@ class LedgerFamiliesTest(unittest.TestCase):
                 self.assertNotIn(None, operation.values(), case["id"])
 
 
+    def test_patch_family(self):
+        manifest = load_manifest("patch")
+        cases = manifest["cases"]
+        self.assertEqual(len(cases), 89)
+        self.assertEqual(
+            Counter(case["operation"] for case in cases),
+            {"patch": 70, "merge": 19},
+        )
+        self.assertEqual(
+            Counter(case["options"]["kind"] for case in cases),
+            {"generate": 33, "apply": 37, "merge_patch_apply": 12,
+             "merge_patch_generate": 7},
+        )
+        self.assertEqual(
+            Counter(case["options"]["format"] for case in cases),
+            {"json": 41, "xml": 33, "yaml": 15},
+        )
+        errors = Counter(
+            case["expected"]["error"]["code"]
+            for case in cases if "error" in case["expected"]
+        )
+        self.assertEqual(errors, {"patch_error": 15, "unrepresentable": 4})
+        for case in cases:
+            if "error" in case["expected"]:
+                error = case["expected"]["error"]
+                self.assertEqual(error["kind"], "refusal")
+                self.assertTrue(error.get("message_contains"), case["id"])
+        xml_apply = next(
+            case for case in cases if case["id"] == "patch/apply-xml-apply-positions"
+        )
+        self.assertIn("spec/canon-c14n-w1.1", xml_apply["capabilities"])
+        self.assertEqual(
+            (REPO_ROOT / xml_apply["expected"]["output"]["path"]).read_bytes(),
+            b"<r><z></z><x></x><b></b><y></y></r>",
+        )
+        generated_xml = next(
+            case for case in cases if case["id"] == "patch/generate-xml-text-replace"
+        )
+        self.assertNotIn("compare", generated_xml)
+        self.assertIn("spec/rfc5261", generated_xml["capabilities"])
+        generated_json = next(
+            case for case in cases
+            if case["id"] == "patch/generate-json-scalar-replace"
+        )
+        self.assertEqual(generated_json.get("compare"), "json")
+        merge_generate = next(
+            case for case in cases
+            if case["id"] == "patch/merge-generate-json-null-target"
+        )
+        self.assertEqual(
+            merge_generate["expected"]["error"]["code"], "unrepresentable"
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,39 @@
+[
+  {
+    "op": "remove",
+    "path": "/keep"
+  },
+  {
+    "op": "remove",
+    "path": "/a/z"
+  },
+  {
+    "op": "replace",
+    "path": "/a/x",
+    "value": 2
+  },
+  {
+    "from": "/a/y/1",
+    "op": "move",
+    "path": "/a/y/0"
+  },
+  {
+    "op": "replace",
+    "path": "/a/y/1",
+    "value": 3
+  },
+  {
+    "op": "add",
+    "path": "/a/w",
+    "value": null
+  },
+  {
+    "op": "add",
+    "path": "/new",
+    "value": [
+      {
+        "k": "v"
+      }
+    ]
+  }
+]

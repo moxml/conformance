@@ -85,6 +85,7 @@ OPERATIONS = (
     "preimage",
     "diff",
     "merge",
+    "patch",
     "parse",
     "serialize",
     "validate",
