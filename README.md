@@ -738,9 +738,16 @@ every push and pull request. The consumer repositories carry their own
 `moxml/canon-rs` (`src/bin/canon-conformance-adapter.rs`),
 `moxml/canon-py` (`scripts/conformance_adapter.py`) and `moxml/canon-ts`
 (`scripts/conformance-adapter.mjs`); canon-rs, canon-py and canon-ts gate
-their release/publish workflows on the same report, while the
-Cimas-generated Ruby canon release workflow relies on the
-`conformance-report` check running on release PRs.
+their release/publish workflows directly on the same report
+(`needs: conformance-report`).
+
+**Ruby canon release gate:** `moxml/canon`'s `release.yml` is
+Cimas-generated and cannot carry a conformance job directly. Its
+`conformance-report.yml` workflow runs on every pull request, including
+the Cimas release PRs; **recommended branch protection:** require the
+`Pinned conformance corpus report (Ruby canon)` status check on release
+PRs (and `main`) so a release cannot merge without a passing pinned-corpus
+report artifact.
 
 ## Adding vectors
 

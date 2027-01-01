@@ -24,7 +24,7 @@ work, moxml/conformance#3).
 | --- | --- | --- | --- | --- |
 | `jcs_vectors/vectors.json` (+ PROVENANCE.txt) | 2 | 41 KiB | corpus (shared, byte-identical with canon-rs) | **migrated** → `jcs` (80 source vectors + digest seed + 11 ledger rows = 91 cases) by `tools/migrations/migrate_jcs_vectors.py`; `vectors.json` derived from the corpus by `tools/export_fixture_views.py`; vendored copy removal tracked below |
 | `agent_payload/vectors.json` (+ PROVENANCE.md) | 2 | 44 KiB | corpus (shared, byte-identical with canon-rs) | **migrated** → `signing-preimages` (83 cases) by `tools/migrations/migrate_agent_payload_vectors.py`; `vectors.json` derived from the corpus by `tools/export_fixture_views.py`; vendored copy removal tracked below |
-| `agent_payload/a2a/signed_receipts_vectors.json`, `agent_payload/durga/delegation_vectors.json` | 2 | — | corpus vectors (canon-only; added in moxml/canon#524) | **planned** — upstream Council of AI signed-receipts and Durga PQ-delegation vectors, not yet migrated (canon-only, no duplicate copy; guard rule currently covers `vectors.json` only) |
+| `agent_payload/a2a/signed_receipts_vectors.json`, `agent_payload/durga/delegation_vectors.json` | 2 | — | external suite (added in moxml/canon#524; also vendored in canon-rs wave-2) | **external** — verbatim copies of the Council of AI `signed-receipts/v1` conformance vectors (Apache-2.0) and the draft-durga `pquip-pqc-agentic-delegation` vectors (Apache-2.0). Like toml-test these are upstream suites rather than moxml corpus vectors; they stay in the consumers and are not listed in the corpus duplicate-copy guard |
 | `rdfc10/` (W3C rdf-canon suite) | 153 | 55 KiB | corpus (shared; `manifest.csv` differs slightly from canon-rs copy) | **migrated** → `rdfc10` (89 cases: 63 SHA-256 eval + 20 identifiers-map + test075 SHA-384 eval/map gated by `spec/rdfc-1.0-sha384` + §4.4.2 example + digest seed + 2 ledger escaping rows) by `tools/migrations/migrate_rdfc10_vectors.py`; test074 is `hazard/rdfc-poison-clique`; the whole directory is derived by `tools/export_fixture_views.py` |
 | `jsonld/` (W3C json-ld-api toRdf subset) | 149 | 63 KiB | corpus (shared, byte-identical with canon-rs) | **migrated** → `jsonld11` (78 cases: 64 positive, 14 negative, 4 context documents) by `tools/migrations/migrate_jsonld_vectors.py`; derived by `tools/export_fixture_views.py` (expected `-out.nq` files are the corpus RDFC-1.0 canonical forms; tests canonicalize before comparing) |
 | `jsonld/draft12/` (W3C JSON-LD 1.2 draft toRdf delta subset) | 17 | 14 KiB | corpus (canon-only; added in moxml/canon#529) | **migrated** → `jsonld12` (8 cases: 3 expected-pass `specVersion: json-ld-1.1`; 5 new-feature cases `container_null` 1, `graph_container_array` 4 gated by `spec/jsonld-1.2` and recording their `ledger_family` as canon-rs R5 / horizon divergences) by `tools/migrations/migrate_jsonld12_draft.py`; derived by `tools/export_fixture_views.py` |
@@ -61,6 +61,7 @@ work, moxml/conformance#3).
 | --- | --- | --- | --- | --- |
 | `jcs_vectors/vectors.json` (+ PROVENANCE.txt) | 2 | 41 KiB | corpus (byte-identical with canon) | **migrated** → `jcs`; derived by `tools/export_fixture_views.py`; vendored copy removal pending |
 | `agent_payload/vectors.json` (+ PROVENANCE.md) | 2 | 44 KiB | corpus (byte-identical with canon) | **migrated** → `signing-preimages`; derived by `tools/export_fixture_views.py`; vendored copy removal pending |
+| `agent_payload/{a2a,durga}/` | 2 | — | external suite (shared with canon from wave-2 signing) | **external** — upstream Council of AI signed-receipts and draft-durga PQC delegation vectors (Apache-2.0); stays in the consumers, not a corpus vector |
 | `rdfc10/` | 153 | 55 KiB | corpus (W3C suite) | **migrated** → `rdfc10`; derived by `tools/export_fixture_views.py`; vendored copy removal pending |
 | `jsonld/` | 149 | 63 KiB | corpus (W3C suite subset) | **migrated** → `jsonld11` (+ `jsonld12` draft view); derived by `tools/export_fixture_views.py`; vendored copy removal pending |
 | `c14n/` (example 3.3) | 2 | 1 KiB | corpus (W3C example) | **migrated** → `xml-c14n`; vendored copy removal pending |
@@ -165,18 +166,25 @@ external suite stays in both canon and canon-rs and is not a corpus
 vector; the canon-only `agent_payload/{a2a,durga}` vectors are tracked
 below.
 
-## Remaining work (tracked on moxml/conformance#2)
+## #2 decisions and follow-ups
 
-1. Runtime corpus reports: canon-rs, canon-py and canon-ts now ship
+1. Runtime corpus reports: canon-rs, canon-py and canon-ts ship
    `moxml-conformance-adapter/1` adapters, pinned-corpus
    `conformance-report.yml` workflows emitting the
    `moxml-conformance-report/1` artifact, and release gates in their
    publish workflows (canon-rs `release.yml`, canon-py `release.yml`,
    canon-ts `publish.yml`). Ruby canon has the report workflow
-   (`conformance-report.yml`); its `release.yml` is Cimas-generated, so
-   the report check must be required on release PRs in branch protection.
-2. Migrate canon-only `agent_payload/a2a/signed_receipts_vectors.json`
-   and `agent_payload/durga/delegation_vectors.json` (moxml/canon#524).
+   (`conformance-report.yml`). Its `release.yml` is Cimas-generated and
+   cannot carry a conformance job directly; **recommendation: require the
+   `Pinned conformance corpus report (Ruby canon)` check on release PRs
+   (and `main`) in branch protection**, because Cimas release PRs are
+   ordinary pull requests and therefore run `conformance-report.yml`.
+2. `agent_payload/{a2a,durga}` are classified **external suites** (not
+   corpus vectors): both are verbatim Apache-2.0 upstream conformance
+   suites (Council of AI signed-receipts, draft-durga PQC agentic
+   delegation), vendored as implementation gates like `toml-test`; they
+   are not duplicated in the corpus and are not subject to the
+   corpus-vector duplicate-copy guard.
 
 All `conformance.json` and `html_conformance.json` sections are in the
 corpus: the ledger migration is complete (17 families, 954 cases).
