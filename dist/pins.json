@@ -7,9 +7,9 @@
     "version": "0.1.0",
     "tag": "v0.1.0",
     "tag_status": "pending-owner-release",
-    "fallback_commit": "c1cca696a8d22df24edc62851aa960caaba3d13b",
-    "ref": "c1cca696a8d22df24edc62851aa960caaba3d13b",
-    "snippet": "CORPUS_REF=c1cca696a8d22df24edc62851aa960caaba3d13b"
+    "fallback_commit": "2675f7f9797ecdb214548ffad895b87fc228bf19",
+    "ref": "2675f7f9797ecdb214548ffad895b87fc228bf19",
+    "snippet": "CORPUS_REF=2675f7f9797ecdb214548ffad895b87fc228bf19"
   },
   "pins": [
     {
@@ -90,11 +90,11 @@
       "consumer_repo": "moxml/canon-rs",
       "dependency": "yeptris-rs",
       "dependency_package": "yeptris",
-      "dependency_version": "0.6.130",
+      "dependency_version": "0.6.131",
       "kind": "cargo-dependency",
       "policy": "range-satisfied-by-current",
       "file": "Cargo.toml",
-      "snippet": "yeptris = \"0.6.130\""
+      "snippet": "yeptris = \"0.6.131\""
     },
     {
       "id": "canon-rs-teptris",
@@ -126,11 +126,11 @@
       "consumer_repo": "moxml/moxml-rs",
       "dependency": "yeptris-rs",
       "dependency_package": "yeptris",
-      "dependency_version": "0.6.130",
+      "dependency_version": "0.6.131",
       "kind": "cargo-dependency",
       "policy": "range-satisfied-by-current",
       "file": "Cargo.toml",
-      "snippet": "yeptris = \"0.6.130\""
+      "snippet": "yeptris = \"0.6.131\""
     },
     {
       "id": "moxml-rs-teptris",

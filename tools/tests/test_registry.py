@@ -373,6 +373,10 @@ class ParityMatrixTest(unittest.TestCase):
     def test_released_status_coherence(self):
         broken = json.loads(json.dumps(self.versions))
         entry = next(p for p in broken["packages"] if p["id"] == "canon-ts")
+        # Normalize the source version to the released one first so the
+        # "behind" status is incoherent regardless of whether the live
+        # registry currently records a pending release for canon-ts.
+        entry["version"] = entry["released_version"]
         entry["released_status"] = "behind"
         errors = parity.validate_registry_coherence(broken)
         self.assertTrue(any("canon-ts" in error for error in errors), errors)

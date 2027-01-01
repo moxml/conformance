@@ -7,7 +7,7 @@
     "version": "0.1.0",
     "tag": "v0.1.0",
     "tag_status": "pending-owner-release",
-    "fallback_commit": "c1cca696a8d22df24edc62851aa960caaba3d13b",
+    "fallback_commit": "2675f7f9797ecdb214548ffad895b87fc228bf19",
     "note": "The v0.1.0 tag is owner-gated; consumers pin fallback_commit until the tag is created. The corpus digest covers corpus.json, manifests/ and vectors/ only, so tooling-only commits do not change it."
   },
   "packages": [
@@ -98,8 +98,8 @@
       "language": "rust",
       "repo": "leptris/yeptris-rs",
       "package": { "registry": "crates.io", "name": "yeptris" },
-      "version": "0.6.130",
-      "released_status": "current",
+      "version": "0.6.131",
+      "released_status": "behind",
       "released_version": "0.6.130",
       "corpus_tag": null,
       "manifests": [{ "path": "Cargo.toml", "field": "cargo-package-version" }]
@@ -191,8 +191,8 @@
       "repo": "leptris/teptris-py",
       "package": { "registry": "pypi", "name": "teptris" },
       "version": "0.3.44.0",
-      "released_status": "behind",
-      "released_version": "0.3.43.0",
+      "released_status": "current",
+      "released_version": "0.3.44.0",
       "corpus_tag": null,
       "manifests": [{ "path": "pyproject.toml", "field": "pyproject-version" }]
     },
@@ -257,8 +257,8 @@
       "repo": "moxml/moxml-py",
       "package": { "registry": "pypi", "name": "moxml" },
       "version": "0.1.12",
-      "released_status": "behind",
-      "released_version": "0.1.11",
+      "released_status": "current",
+      "released_version": "0.1.12",
       "corpus_tag": "v0.1.0",
       "manifests": [
         { "path": "Cargo.toml", "field": "cargo-package-version" },
@@ -368,8 +368,8 @@
       "language": "typescript",
       "repo": "moxml/canon-ts",
       "package": { "registry": "npm", "name": "@moxml/canon" },
-      "version": "0.1.0",
-      "released_status": "current",
+      "version": "0.1.1",
+      "released_status": "behind",
       "released_version": "0.1.0",
       "corpus_tag": "v0.1.0",
       "manifests": [{ "path": "package.json", "field": "package-json-version" }]

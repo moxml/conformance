@@ -153,14 +153,15 @@ clean):
 
 * published at the source version (`released_status: current`):
   `canon-ruby` 0.3.161, `canon-rs` 0.1.13, `canon-py` 0.1.4,
-  `canon-ts` 0.1.0, `moxml-ts` 0.1.20, `moxml-rs` 0.1.29,
-  `leptris-rs` 1.10.40, `teptris-rs` 0.4.12, `yeptris-rs` 0.6.130,
+  `moxml-rs` 0.1.29, `moxml-py` 0.1.12, `moxml-ts` 0.1.20,
+  `leptris-rs` 1.10.40, `teptris-rs` 0.4.12, `teptris-py` 0.3.44.0,
   `yeptris-ruby` 0.6.127.0 and `yeptris-py` 0.6.127.0;
 * source ahead of the published release (`released_status: behind`):
-  `moxml-py` (source 0.1.12, published 0.1.11), `leptris-ruby` and
-  `leptris-py` (source 1.10.37.0, published 1.10.35.0), `leptris-ts`
-  (source 0.1.143, published 0.1.142), `yeptris-ts` (source 0.6.128,
-  published 0.6.127), `teptris-ruby` and `teptris-py` (source 0.3.44.0,
+  `canon-ts` (source 0.1.1, published 0.1.0; release PR in flight),
+  `leptris-ruby` and `leptris-py` (source 1.10.37.0, published
+  1.10.35.0), `leptris-ts` (source 0.1.143, published 0.1.142),
+  `yeptris-rs` (source 0.6.131, published 0.6.130), `yeptris-ts`
+  (source 0.6.128, published 0.6.127), `teptris-ruby` (source 0.3.44.0,
   published 0.3.43.0) and `teptris-ts` (source 0.3.53, published
   0.3.52);
 * `leptris-c` (source 1.10.37), `yeptris-c`, `teptris-c` (source
