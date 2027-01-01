@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/moxml/conformance/main/schema/versions.schema.json",
+  "title": "moxml program version registry",
+  "description": "Single source of truth for every package in the canon/moxml program, its current source version, release state, corpus tag and enforced dependency pins (registry/versions.json, moxml/conformance#3).",
+  "type": "object",
+  "required": ["schema", "description", "updated", "corpus", "packages", "pins"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "moxml-versions/1" },
+    "description": { "type": "string", "minLength": 1 },
+    "updated": { "$ref": "#/$defs/date" },
+    "corpus": { "$ref": "#/$defs/corpus" },
+    "packages": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/package" }
+    },
+    "pins": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/pin" }
+    }
+  },
+  "$defs": {
+    "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "slug": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+(?:\\.[0-9]+)*(?:[-+][0-9A-Za-z.-]+)?$"
+    },
+    "corpus": {
+      "type": "object",
+      "required": ["repo", "version", "tag", "tag_status"],
+      "additionalProperties": false,
+      "properties": {
+        "repo": { "type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$" },
+        "version": { "$ref": "#/$defs/version" },
+        "tag": { "type": "string", "pattern": "^v[0-9].*$" },
+        "tag_status": { "enum": ["pending-owner-release", "released"] },
+        "fallback_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$",
+          "description": "Corpus commit consumers pin until the tag exists."
+        },
+        "note": { "type": "string" }
+      }
+    },
+    "manifestProbe": {
+      "type": "object",
+      "required": ["path", "field"],
+      "additionalProperties": false,
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "field": {
+          "enum": [
+            "cargo-package-version",
+            "package-json-version",
+            "pyproject-version",
+            "ruby-version-constant",
+            "cmake-project-version"
+          ]
+        }
+      }
+    },
+    "package": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "language",
+        "repo",
+        "package",
+        "version",
+        "released_status",
+        "released_version",
+        "corpus_tag",
+        "manifests"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "name": { "type": "string", "minLength": 1 },
+        "kind": {
+          "enum": ["engine", "engine-binding", "moxml-runtime", "canon-runtime"]
+        },
+        "language": { "type": "string", "minLength": 1 },
+        "repo": { "type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$" },
+        "package": {
+          "type": "object",
+          "required": ["registry", "name"],
+          "additionalProperties": false,
+          "properties": {
+            "registry": {
+              "enum": ["rubygems", "crates.io", "npm", "pypi", "source"]
+            },
+            "name": { "type": "string", "minLength": 1 }
+          }
+        },
+        "version": {
+          "oneOf": [{ "$ref": "#/$defs/version" }, { "type": "null" }]
+        },
+        "released_status": {
+          "enum": ["current", "behind", "ahead", "unreleased", "source-only"]
+        },
+        "released_version": {
+          "oneOf": [{ "$ref": "#/$defs/version" }, { "type": "null" }]
+        },
+        "corpus_tag": {
+          "oneOf": [
+            { "type": "string", "pattern": "^v[0-9].*$" },
+            { "type": "null" }
+          ],
+          "description": "Corpus release tag this runtime is gated against; null for engines and bindings that are not corpus consumers."
+        },
+        "manifests": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/manifestProbe" },
+          "description": "Source files in the repo that carry the package version; the skew check reads every probe and requires agreement with version."
+        },
+        "notes": { "type": "string" }
+      }
+    },
+    "pin": {
+      "type": "object",
+      "required": ["id", "consumer", "dependency", "kind", "policy", "file"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "consumer": {
+          "$ref": "#/$defs/slug",
+          "description": "Package id of the consumer declared in packages[]."
+        },
+        "dependency": {
+          "$ref": "#/$defs/slug",
+          "description": "Package id of the dependency declared in packages[]."
+        },
+        "kind": {
+          "enum": ["cargo-dependency", "gemspec-dependency", "wasm-release"]
+        },
+        "policy": { "enum": ["exact-current", "range-satisfied-by-current"] },
+        "file": { "type": "string", "minLength": 1 },
+        "lockfile": { "type": "string", "minLength": 1 },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

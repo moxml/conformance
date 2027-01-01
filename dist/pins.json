@@ -1,0 +1,160 @@
+{
+  "schema": "moxml-pins/1",
+  "registry": "registry/versions.json",
+  "updated": "2027-01-01",
+  "corpus": {
+    "repo": "moxml/conformance",
+    "version": "0.1.0",
+    "tag": "v0.1.0",
+    "tag_status": "pending-owner-release",
+    "fallback_commit": "f5c48938c5899bf9c2d051672a3cb02fce021816",
+    "ref": "f5c48938c5899bf9c2d051672a3cb02fce021816",
+    "snippet": "CORPUS_REF=f5c48938c5899bf9c2d051672a3cb02fce021816"
+  },
+  "pins": [
+    {
+      "id": "canon-py-canon-rs",
+      "consumer": "canon-py",
+      "consumer_repo": "moxml/canon-py",
+      "dependency": "canon-rs",
+      "dependency_package": "canon-rs",
+      "dependency_version": "0.1.13",
+      "kind": "cargo-dependency",
+      "policy": "exact-current",
+      "file": "Cargo.toml",
+      "snippet": "canon-rs = \"0.1.13\""
+    },
+    {
+      "id": "canon-ts-canon-rs",
+      "consumer": "canon-ts",
+      "consumer_repo": "moxml/canon-ts",
+      "dependency": "canon-rs",
+      "dependency_package": "canon-rs",
+      "dependency_version": "0.1.13",
+      "kind": "wasm-release",
+      "policy": "exact-current",
+      "file": "scripts/fetch-wasm.sh",
+      "snippet": "CANON_RS_RELEASE=v0.1.13"
+    },
+    {
+      "id": "canon-leptris",
+      "consumer": "canon-ruby",
+      "consumer_repo": "moxml/canon",
+      "dependency": "leptris-ruby",
+      "dependency_package": "leptris",
+      "dependency_version": "1.10.34.0",
+      "kind": "gemspec-dependency",
+      "policy": "range-satisfied-by-current",
+      "file": "canon.gemspec",
+      "snippet": "spec.add_dependency \"leptris\", \"~> 1.10.34.0\""
+    },
+    {
+      "id": "canon-yeptris",
+      "consumer": "canon-ruby",
+      "consumer_repo": "moxml/canon",
+      "dependency": "yeptris-ruby",
+      "dependency_package": "yeptris",
+      "dependency_version": "0.6.127.0",
+      "kind": "gemspec-dependency",
+      "policy": "range-satisfied-by-current",
+      "file": "canon.gemspec",
+      "snippet": "spec.add_dependency \"yeptris\", \"~> 0.6.127.0\""
+    },
+    {
+      "id": "canon-moxml",
+      "consumer": "canon-ruby",
+      "consumer_repo": "moxml/canon",
+      "dependency": "moxml-ruby",
+      "dependency_package": "moxml",
+      "dependency_version": "0.6.98",
+      "kind": "gemspec-dependency",
+      "policy": "range-satisfied-by-current",
+      "file": "canon.gemspec",
+      "snippet": "spec.add_dependency \"moxml\", \"~> 0.6.98\""
+    },
+    {
+      "id": "canon-rs-leptris",
+      "consumer": "canon-rs",
+      "consumer_repo": "moxml/canon-rs",
+      "dependency": "leptris-rs",
+      "dependency_package": "leptris",
+      "dependency_version": "1.10.37",
+      "kind": "cargo-dependency",
+      "policy": "range-satisfied-by-current",
+      "file": "Cargo.toml",
+      "snippet": "leptris = \"1.10.37\""
+    },
+    {
+      "id": "canon-rs-yeptris",
+      "consumer": "canon-rs",
+      "consumer_repo": "moxml/canon-rs",
+      "dependency": "yeptris-rs",
+      "dependency_package": "yeptris",
+      "dependency_version": "0.6.128",
+      "kind": "cargo-dependency",
+      "policy": "range-satisfied-by-current",
+      "file": "Cargo.toml",
+      "snippet": "yeptris = \"0.6.128\""
+    },
+    {
+      "id": "canon-rs-teptris",
+      "consumer": "canon-rs",
+      "consumer_repo": "moxml/canon-rs",
+      "dependency": "teptris-rs",
+      "dependency_package": "teptris",
+      "dependency_version": "0.4.11",
+      "kind": "cargo-dependency",
+      "policy": "range-satisfied-by-current",
+      "file": "Cargo.toml",
+      "snippet": "teptris = \"0.4.11\""
+    },
+    {
+      "id": "moxml-rs-leptris",
+      "consumer": "moxml-rs",
+      "consumer_repo": "moxml/moxml-rs",
+      "dependency": "leptris-rs",
+      "dependency_package": "leptris",
+      "dependency_version": "1.10.37",
+      "kind": "cargo-dependency",
+      "policy": "range-satisfied-by-current",
+      "file": "Cargo.toml",
+      "snippet": "leptris = \"1.10.37\""
+    },
+    {
+      "id": "moxml-rs-yeptris",
+      "consumer": "moxml-rs",
+      "consumer_repo": "moxml/moxml-rs",
+      "dependency": "yeptris-rs",
+      "dependency_package": "yeptris",
+      "dependency_version": "0.6.128",
+      "kind": "cargo-dependency",
+      "policy": "range-satisfied-by-current",
+      "file": "Cargo.toml",
+      "snippet": "yeptris = \"0.6.128\""
+    },
+    {
+      "id": "moxml-rs-teptris",
+      "consumer": "moxml-rs",
+      "consumer_repo": "moxml/moxml-rs",
+      "dependency": "teptris-rs",
+      "dependency_package": "teptris",
+      "dependency_version": "0.4.11",
+      "kind": "cargo-dependency",
+      "policy": "range-satisfied-by-current",
+      "file": "Cargo.toml",
+      "snippet": "teptris = \"0.4.11\""
+    },
+    {
+      "id": "moxml-ruby-yeptris",
+      "consumer": "moxml-ruby",
+      "consumer_repo": "moxml/moxml-ruby",
+      "dependency": "yeptris-ruby",
+      "dependency_package": "yeptris",
+      "dependency_version": "0.6.127.0",
+      "kind": "gemspec-dependency",
+      "policy": "range-satisfied-by-current",
+      "file": "moxml.gemspec",
+      "snippet": "spec.add_dependency \"yeptris\", \"~> 0.6.127.0\""
+    }
+  ]
+}
