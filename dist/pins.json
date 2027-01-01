@@ -1,7 +1,7 @@
 {
   "schema": "moxml-pins/1",
   "registry": "registry/versions.json",
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "corpus": {
     "repo": "moxml/conformance",
     "version": "0.1.0",
@@ -42,11 +42,11 @@
       "consumer_repo": "moxml/canon",
       "dependency": "leptris-ruby",
       "dependency_package": "leptris",
-      "dependency_version": "1.10.35.0",
+      "dependency_version": "1.10.37.0",
       "kind": "gemspec-dependency",
       "policy": "range-satisfied-by-current",
       "file": "canon.gemspec",
-      "snippet": "spec.add_dependency \"leptris\", \"~> 1.10.35.0\""
+      "snippet": "spec.add_dependency \"leptris\", \"~> 1.10.37.0\""
     },
     {
       "id": "canon-yeptris",
@@ -90,11 +90,11 @@
       "consumer_repo": "moxml/canon-rs",
       "dependency": "yeptris-rs",
       "dependency_package": "yeptris",
-      "dependency_version": "0.6.129",
+      "dependency_version": "0.6.130",
       "kind": "cargo-dependency",
       "policy": "range-satisfied-by-current",
       "file": "Cargo.toml",
-      "snippet": "yeptris = \"0.6.129\""
+      "snippet": "yeptris = \"0.6.130\""
     },
     {
       "id": "canon-rs-teptris",
@@ -126,11 +126,11 @@
       "consumer_repo": "moxml/moxml-rs",
       "dependency": "yeptris-rs",
       "dependency_package": "yeptris",
-      "dependency_version": "0.6.129",
+      "dependency_version": "0.6.130",
       "kind": "cargo-dependency",
       "policy": "range-satisfied-by-current",
       "file": "Cargo.toml",
-      "snippet": "yeptris = \"0.6.129\""
+      "snippet": "yeptris = \"0.6.130\""
     },
     {
       "id": "moxml-rs-teptris",

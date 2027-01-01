@@ -18,7 +18,7 @@
       "typescript": "runtime named export of src/index.ts"
     },
     "title": "Cross-runtime API parity matrix",
-    "updated": "2027-01-01"
+    "updated": "2027-01-02"
   },
   "operations": [
     {
@@ -1291,7 +1291,7 @@
       "name": "Ruby canon",
       "package": "canon",
       "repo": "moxml/canon",
-      "version": "0.3.159"
+      "version": "0.3.160"
     },
     "rust": {
       "check": "tests/parity_surface.rs",
