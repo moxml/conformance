@@ -148,6 +148,29 @@ class LegacyViewsTest(unittest.TestCase):
             {"input": "a = 1\na = 2\n", "error": True},
         )
 
+    def test_c14n_fixture_reconstruction(self):
+        views = exporter.build_c14n_views(REPO_ROOT)
+        self.assertEqual(
+            sorted(views),
+            [
+                "example-3.1-pis-comments.canonical.xml",
+                "example-3.1-pis-comments.input.xml",
+                "example-3.3-start-end-tags.canonical.xml",
+                "example-3.3-start-end-tags.input.xml",
+            ],
+        )
+        canonical_31 = views["example-3.1-pis-comments.canonical.xml"]
+        self.assertTrue(canonical_31.endswith(b"<?pi-without-data?>\n"))
+        self.assertTrue(
+            views["example-3.3-start-end-tags.canonical.xml"].startswith(
+                b"<doc><e1></e1><e2></e2>"
+            )
+        )
+        self.assertEqual(
+            views["example-3.3-start-end-tags.canonical.xml"],
+            (REPO_ROOT / "vectors/xml-c14n/canon-comparison-start-end-tags/expected.xml").read_bytes(),
+        )
+
     def test_check_mode_detects_stale_outputs(self):
         with tempfile.TemporaryDirectory() as tmp:
             out_dir = Path(tmp)
