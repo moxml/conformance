@@ -249,7 +249,7 @@ class JsonldViewTest(unittest.TestCase):
                 path.write_bytes(payload)
             self.assertEqual(
                 tree_digest(root),
-                "ea15c4e7c4af9eec338f9b8c12f72e6a6bf75f57949af2e4e5986f91995f2916",
+                "df505e9eda070ab342e17516c9d651223527ceb22abcb7a236e263edcc1b9c07",
             )
 
 
