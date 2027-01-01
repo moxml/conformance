@@ -1,0 +1,3201 @@
+{
+  "schema": "moxml-conformance-manifest/1",
+  "family": "digests",
+  "corpus_version": "0.1.0",
+  "title": "Cross-format canonical digests (whole-document, stability and streaming lanes)",
+  "description": "Cross-runtime canonical digest vectors migrated from the canon conformance ledger (moxml/conformance#2): 8 whole-document digests, 3 digest-stability pins and 63 streaming-lane digests. The digests/xml-attribute-order row is carried by xml-c14n/digest-attribute-order.",
+  "spec": {
+    "standard": "canon canonical digest contract",
+    "section": "SHA-256 of the canonical form",
+    "url": "https://github.com/moxml/canon"
+  },
+  "provenance": {
+    "source": "canon cross-runtime contract vectors (conformance.json digests, digest_stability, streaming_digests)",
+    "note": "Digest output is lowercase hex compared with compare=digest; streaming rows run the streaming digest lane (lane/streaming)."
+  },
+  "license": "BSD-2-Clause",
+  "cases": [
+    {
+      "id": "digests/html-simple",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/html-simple/input.html",
+          "sha256": "0a4735281db700223af63abc387c351f64ea6961a1ef955631df08d96169e772",
+          "bytes": 9,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/html-simple/expected.sha256",
+          "sha256": "4960644126573afbccb9824ff521c1b2f437a611d22a1a54733622832fc312f6",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/html",
+        "operation/digest",
+        "spec/canon-html-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json digests/html-simple)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/jcs-numbers",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/jcs-numbers/input.json",
+          "sha256": "9e341b53b4847f48027f154e956fa13aa2d17d79c91b23484c931a0c68f6bab3",
+          "bytes": 15,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/jcs-numbers/expected.sha256",
+          "sha256": "0e40f4eff24c769387585284f3f2dffe82c5c84e15d5c91e03a957a9f49541df",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/json",
+        "operation/digest",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json digests/jcs-numbers)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/json-jcs",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/json-jcs/input.json",
+          "sha256": "2ee8877f653adec9ba27eff5c61ca0752010744482602591099375548a42fe07",
+          "bytes": 30,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/json-jcs/expected.sha256",
+          "sha256": "2dfb05f9ea8c778190260ba8f9fd7aa3a24e6ff4e4ee4ec7e0f1235e9affec69",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/json",
+        "operation/digest",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json digests/json-jcs)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/json-ruby-formatter",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/json-ruby-formatter/input.json",
+          "sha256": "2ee8877f653adec9ba27eff5c61ca0752010744482602591099375548a42fe07",
+          "bytes": 30,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/json-ruby-formatter/expected.sha256",
+          "sha256": "3bab1a960b01caa3691fb246f62a311c35f81f1ecedc01cff7aad08051e9acc9",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/json",
+        "operation/digest",
+        "spec/canon-json-formatter"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json digests/json-ruby-formatter)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/stability-json",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/stability-json/input.json",
+          "sha256": "fbe694ed828bba579232d792a35c87f6e625d239a73526313171a87ad9663e65",
+          "bytes": 73,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/stability-json/expected.sha256",
+          "sha256": "c4bc2d9c1f22f00f2a7f72432bad319d8465327aa491162e6f3be14b89888c19",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/json",
+        "operation/digest",
+        "spec/canon-json-formatter"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json digest_stability/json)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/stability-xml",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/stability-xml/input.xml",
+          "sha256": "13ede3b15b4c588ac41b7ee4ea5f9653ee1a99ca9ab8b2a71758e7ed44d111ac",
+          "bytes": 120,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/stability-xml/expected.sha256",
+          "sha256": "818c2a4b10e8aad3edaafbc1c0c2fc2665880f8183f435ed09997a86c8945a7f",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/xml",
+        "operation/digest",
+        "spec/c14n-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json digest_stability/xml)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/stability-yaml",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/stability-yaml/input.yaml",
+          "sha256": "747c21f614c07dd33dbdd2bd699e188f59cbf85e640b53bd11b5138e09a2ecd1",
+          "bytes": 73,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/stability-yaml/expected.sha256",
+          "sha256": "4441bce1b3196f5e8a0b42c38f690b794ba4a18162777b84a75aad4a69fb8c40",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/yaml",
+        "operation/digest",
+        "spec/canon-yaml-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json digest_stability/yaml)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-html-simple",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-html-simple/input.html",
+          "sha256": "0a4735281db700223af63abc387c351f64ea6961a1ef955631df08d96169e772",
+          "bytes": 9,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-html-simple/expected.sha256",
+          "sha256": "4960644126573afbccb9824ff521c1b2f437a611d22a1a54733622832fc312f6",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/html",
+        "lane/streaming",
+        "operation/digest",
+        "spec/canon-html-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/html-simple)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-json-empty-array",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-json-empty-array/input.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "bytes": 2,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-json-empty-array/expected.sha256",
+          "sha256": "a117288688ad59388f308b82aa30755bcd67d6461625521d70a42c11912dcc05",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/json",
+        "lane/streaming",
+        "operation/digest",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/json-empty-array)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-json-empty-object",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-json-empty-object/input.json",
+          "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "bytes": 2,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-json-empty-object/expected.sha256",
+          "sha256": "b8a4120408a76e335316de9a0c139291da653eaffab9cb1406bccf615a0ff495",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/json",
+        "lane/streaming",
+        "operation/digest",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/json-empty-object)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-json-escapes",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-json-escapes/input.json",
+          "sha256": "0e3951ce62559311a9898cb3abe9a24627db8ee4726f71304a44d90897ee87f5",
+          "bytes": 129,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-json-escapes/expected.sha256",
+          "sha256": "ab722d6f56a040137bf81fff375e566214e820c243e97dda5a21f2fc481fc63d",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/json",
+        "lane/streaming",
+        "operation/digest",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/json-escapes)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-json-idempotent-1",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-json-idempotent-1/input.json",
+          "sha256": "c7f5ca67a0fda11469ad7f504d5cbbff48fbb88fa6e8fd2dd34b585933e6f170",
+          "bytes": 37,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-json-idempotent-1/expected.sha256",
+          "sha256": "e3b60e40fe1f7e489aa597e351122a0078c777911ade09796204692baf1993b0",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/json",
+        "lane/streaming",
+        "operation/digest",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/json-idempotent-1)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-json-idempotent-2",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-json-idempotent-2/input.json",
+          "sha256": "a615eeaee21de5179de080de8c3052c8da901138406ba71c38c032845f7d54f4",
+          "bytes": 7,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-json-idempotent-2/expected.sha256",
+          "sha256": "e66cfb1e77b55b0b4bd80648b43c94a8725b72e1da15d37bb379fa58a15e8157",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/json",
+        "lane/streaming",
+        "operation/digest",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/json-idempotent-2)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-json-idempotent-3",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-json-idempotent-3/input.json",
+          "sha256": "51f4add153c47c8b3a15161b8ee9a791adc104e6ad0f0b1ad8620941644d2da2",
+          "bytes": 50,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-json-idempotent-3/expected.sha256",
+          "sha256": "a349c6c4756085dd693493632d8d601e6d4cfe7c9f30530355f980f5e6f122e4",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/json",
+        "lane/streaming",
+        "operation/digest",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/json-idempotent-3)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-json-numbers",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-json-numbers/input.json",
+          "sha256": "5b9d29c904c2b4f349aa268b1ec63ec6b047ee155bee956163a7fed991589c28",
+          "bytes": 130,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-json-numbers/expected.sha256",
+          "sha256": "1019c8673c5880597e7799c443d4cdcd0e61771a4aade2e827a7085fa2bd82ac",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/json",
+        "lane/streaming",
+        "operation/digest",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/json-numbers)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-json-pi-key",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-json-pi-key/input.json",
+          "sha256": "7f4bb85c2cfb7aa8b96427739f4269278e45a7b88f0f60ecb354bc14cd67e5e8",
+          "bytes": 14,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-json-pi-key/expected.sha256",
+          "sha256": "f23f06a44ea4a1a439764047a01985da02c2372288cf63101c9d9344824ae82b",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/json",
+        "lane/streaming",
+        "operation/digest",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/json-pi-key)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-json-rfc8785-example",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-json-rfc8785-example/input.json",
+          "sha256": "2942ffd5a38c4621988dcfb571a18bb4b719140a79ab507a96f0aabe86d6d5e3",
+          "bytes": 182,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-json-rfc8785-example/expected.sha256",
+          "sha256": "5519b2eb626e07d872b578542ea89a7b66ee711fcb16e35f6ddf66ace6515d37",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/json",
+        "lane/streaming",
+        "operation/digest",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/json-rfc8785-example)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-xml-attribute-escaping",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-xml-attribute-escaping/input.xml",
+          "sha256": "0791f4acdb2e3bdfe3dd6d6f9b14050d514c11d70d8dcfb6570c14200ea0d1f4",
+          "bytes": 40,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-xml-attribute-escaping/expected.sha256",
+          "sha256": "77987a09ad87795544df3398c2f7d8a648a78bc4db1c2bf2717b1f5c9e30a425",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/xml",
+        "lane/streaming",
+        "operation/digest",
+        "spec/c14n-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/xml-attribute-escaping)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-xml-attribute-order",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-xml-attribute-order/input.xml",
+          "sha256": "c046d3bbef27d7bd825dc9705ee1f21b1d4506fa087e10443dced5c95396e569",
+          "bytes": 16,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-xml-attribute-order/expected.sha256",
+          "sha256": "d6dbec0231f27beaa7bcdd069b082ce1d4a2e6ca4b5ee6250f33ce65aa7bf560",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/xml",
+        "lane/streaming",
+        "operation/digest",
+        "spec/c14n-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/xml-attribute-order)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-xml-attribute-quote",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-xml-attribute-quote/input.xml",
+          "sha256": "17bec948d4c92dec1cc8bec9956275b9032cc4d8a58ca9d5d6d9516b2b87724f",
+          "bytes": 24,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-xml-attribute-quote/expected.sha256",
+          "sha256": "388b844ba855d1093c49eaf0886dd98ddf1379c8390ede3ae980bfa446efec80",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/xml",
+        "lane/streaming",
+        "operation/digest",
+        "spec/c14n-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/xml-attribute-quote)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-xml-attribute-space-sorting",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-xml-attribute-space-sorting/input.xml",
+          "sha256": "5d80f5676cb1369b471984a9387fa556473743a671d2bf9fc93131f4d6b8b97f",
+          "bytes": 46,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-xml-attribute-space-sorting/expected.sha256",
+          "sha256": "fbfe4a5b2a8ddbed9a6aaa65d009a13dec78587a1d70c4c9317513029a190c84",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/xml",
+        "lane/streaming",
+        "operation/digest",
+        "spec/c14n-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/xml-attribute-space-sorting)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-xml-blank-run-cdata-surround",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-xml-blank-run-cdata-surround/input.xml",
+          "sha256": "6971ef7fc112c641c978e965639e245ec7e4cc1fdc9ae8a7359828c786bc72af",
+          "bytes": 22,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-xml-blank-run-cdata-surround/expected.sha256",
+          "sha256": "cec5ab17c11216c544c82c4ce7abea55e0bc7c9bf0be4bd5b9f2e5cef600aafe",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/xml",
+        "lane/streaming",
+        "operation/digest",
+        "spec/c14n-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/xml-blank-run-cdata-surround)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-xml-blank-run-indentation",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-xml-blank-run-indentation/input.xml",
+          "sha256": "8719963d8b5ca4bf1d827ff4b37f32c31bea7d873294c08e4609aa193b660b6f",
+          "bytes": 19,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-xml-blank-run-indentation/expected.sha256",
+          "sha256": "73122d7efd3f6373411311975116784f39e88d4f22491af3f2141903bc40673a",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/xml",
+        "lane/streaming",
+        "operation/digest",
+        "spec/c14n-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/xml-blank-run-indentation)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-xml-blank-run-mixed-content",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-xml-blank-run-mixed-content/input.xml",
+          "sha256": "0beacf376d62ebaf53bbde17f23950e1fe22ef9329c7f2868a80ed6f67fbd62a",
+          "bytes": 18,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-xml-blank-run-mixed-content/expected.sha256",
+          "sha256": "3169602f85e539fff15d6d9b58455ae6e02adb91ff4261ca03080ce8da61090f",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/xml",
+        "lane/streaming",
+        "operation/digest",
+        "spec/c14n-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/xml-blank-run-mixed-content)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-xml-blank-run-nested-indentation",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-xml-blank-run-nested-indentation/input.xml",
+          "sha256": "0576a71892c652aafa20709cb6c53351a0f50c05403f79d856337f7644283a91",
+          "bytes": 30,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-xml-blank-run-nested-indentation/expected.sha256",
+          "sha256": "6fc62679de20a13c3662d02e84c75947b6f0411f22b84103ca178ad5ee9b8154",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/xml",
+        "lane/streaming",
+        "operation/digest",
+        "spec/c14n-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/xml-blank-run-nested-indentation)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-xml-blank-run-nested-leaf",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-xml-blank-run-nested-leaf/input.xml",
+          "sha256": "a392986307e4cf33fc9e74b651dddc8b9b9013fdc0428f1c75918f7f0da6cd22",
+          "bytes": 17,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-xml-blank-run-nested-leaf/expected.sha256",
+          "sha256": "98df53f1dd8e1156984d5f77c85d98dcd2f6094e109a7b211cfc16e59f7052d6",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/xml",
+        "lane/streaming",
+        "operation/digest",
+        "spec/c14n-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/xml-blank-run-nested-leaf)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-xml-blank-run-text-boundaries",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-xml-blank-run-text-boundaries/input.xml",
+          "sha256": "933cb82fc056d420182e7e91bfe18d622f10a2f54fabc0fcecb103e891cbcf5e",
+          "bytes": 12,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-xml-blank-run-text-boundaries/expected.sha256",
+          "sha256": "78e9de4d4bf3d7d748659e59b9b36c340626cc8b97cea7d48b1a086fda14f7ce",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/xml",
+        "lane/streaming",
+        "operation/digest",
+        "spec/c14n-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/xml-blank-run-text-boundaries)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-xml-blank-run-whitespace-leaf",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-xml-blank-run-whitespace-leaf/input.xml",
+          "sha256": "e906440ffd119c8c1843d0e2fa7b217cca9c6cbee943deeca58dfd06879e530f",
+          "bytes": 14,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-xml-blank-run-whitespace-leaf/expected.sha256",
+          "sha256": "b4f5def79a4cf04bb8da16916bc3b2991807f594dbd77d57812c5606c9dcfc18",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/xml",
+        "lane/streaming",
+        "operation/digest",
+        "spec/c14n-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/xml-blank-run-whitespace-leaf)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-xml-cdata-escaped-as-text",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-xml-cdata-escaped-as-text/input.xml",
+          "sha256": "e38c76d45410981ca0b1b68d818f226e7c347db74a038852aa48c8e87028003e",
+          "bytes": 32,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-xml-cdata-escaped-as-text/expected.sha256",
+          "sha256": "25e682fe236f725ee6027d1287e8330feeacebe1e04ca7de1c9e7e9627019736",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/xml",
+        "lane/streaming",
+        "operation/digest",
+        "spec/c14n-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/xml-cdata-escaped-as-text)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-xml-cdata-to-text",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-xml-cdata-to-text/input.xml",
+          "sha256": "f74dc8e0d0e08a4890653efd50c31c3d2a96825093a146c7988beba784c2d4f1",
+          "bytes": 31,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-xml-cdata-to-text/expected.sha256",
+          "sha256": "06f51cd918da980310f6fba3bab7f3f84552058220d695bb9f864140263d56fb",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/xml",
+        "lane/streaming",
+        "operation/digest",
+        "spec/c14n-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/xml-cdata-to-text)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-xml-character-reference-cr-kept",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-xml-character-reference-cr-kept/input.xml",
+          "sha256": "24bf30ddaa9f3a24e06b5669b19a367b856ea984b61eacedaa1ac20a996bd844",
+          "bytes": 20,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-xml-character-reference-cr-kept/expected.sha256",
+          "sha256": "02a5854c57d90859862ce21f4ff5ffc09e14014458c3912567302208866f36cc",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/xml",
+        "lane/streaming",
+        "operation/digest",
+        "spec/c14n-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/xml-character-reference-cr-kept)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-xml-comment-in-element-dropped",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-xml-comment-in-element-dropped/input.xml",
+          "sha256": "204ae820ae9623723f3d4526b39e990c086d9a44cb77257cb82d5339094767e4",
+          "bytes": 37,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-xml-comment-in-element-dropped/expected.sha256",
+          "sha256": "a64a67fc46e8500c3af725858dffd44190471bfa6b143c67de438fb59109b1b4",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/xml",
+        "lane/streaming",
+        "operation/digest",
+        "spec/c14n-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/xml-comment-in-element-dropped)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-xml-default-namespace-sorts-first",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-xml-default-namespace-sorts-first/input.xml",
+          "sha256": "1808c84e7a4c95897a1b1307ff83308b1c6bd14edc62c6f2de1aa1beac75c6a0",
+          "bytes": 55,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-xml-default-namespace-sorts-first/expected.sha256",
+          "sha256": "838f130ded00cda26a00c96162c4949f6104fa9c6ed5148ef9a569cfad854ba5",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/xml",
+        "lane/streaming",
+        "operation/digest",
+        "spec/c14n-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/xml-default-namespace-sorts-first)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-xml-default-namespace-transition",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-xml-default-namespace-transition/input.xml",
+          "sha256": "3f0c446a7ebd4ea1933227a0b985170a648235ac069c311d5ee6eab9a7784d6e",
+          "bytes": 39,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-xml-default-namespace-transition/expected.sha256",
+          "sha256": "e779967ce03d54ff6f2aada864601d8d007915ee5f28a05f1a15ad05ec518d77",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/xml",
+        "lane/streaming",
+        "operation/digest",
+        "spec/c14n-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/xml-default-namespace-transition)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-xml-default-namespace-undeclared",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-xml-default-namespace-undeclared/input.xml",
+          "sha256": "1ae80ec3c8a4a454fed0bb614e235e2cc59617a344f80c80c50c8560c4d1d7a4",
+          "bytes": 57,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-xml-default-namespace-undeclared/expected.sha256",
+          "sha256": "0af2e599a97e422811e6b3aeca5e90a0fa602d575c8e0d1f51fedc0baf7dc9f8",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/xml",
+        "lane/streaming",
+        "operation/digest",
+        "spec/c14n-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/xml-default-namespace-undeclared)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-xml-document-level-pis-in-order",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-xml-document-level-pis-in-order/input.xml",
+          "sha256": "663151414fbe16c05e92c10e33c496ec39b31eee7a7f0c1f0d976b2d870cb5d7",
+          "bytes": 50,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-xml-document-level-pis-in-order/expected.sha256",
+          "sha256": "6f34fd99ce9563e8f088e6a620adf39e6540154363b6986af49774131351e64c",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/xml",
+        "lane/streaming",
+        "operation/digest",
+        "spec/c14n-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/xml-document-level-pis-in-order)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-xml-empty-default-undeclaration-chain",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-xml-empty-default-undeclaration-chain/input.xml",
+          "sha256": "a53a85c29972ed8fc5ee14b75d9a5479b2eb8fd1169f38ba36f5258b9402e2c9",
+          "bytes": 43,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-xml-empty-default-undeclaration-chain/expected.sha256",
+          "sha256": "7352b23e84fc8442decaf2211116a74e905203e70cb2eae0e167c051c7a56442",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/xml",
+        "lane/streaming",
+        "operation/digest",
+        "spec/c14n-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/xml-empty-default-undeclaration-chain)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-xml-empty-elements",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-xml-empty-elements/input.xml",
+          "sha256": "a58babe97efffacc8c683d484843f67066143bb7e2f0933e28ab22b45941cc98",
+          "bytes": 18,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-xml-empty-elements/expected.sha256",
+          "sha256": "ab4807ced47f5fb927dbb48823e2a8d09891479d05c45126fa1d3f7dec91758e",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/xml",
+        "lane/streaming",
+        "operation/digest",
+        "spec/c14n-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/xml-empty-elements)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-xml-entity-expanded",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-xml-entity-expanded/input.xml",
+          "sha256": "f5839c47ab7efd7caaaa2a617480875cdc6a49864194e50dc621f1c57c9b7583",
+          "bytes": 19,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-xml-entity-expanded/expected.sha256",
+          "sha256": "62471d74ac1c5e1a06e15c0b6b9eed8bc646b0866dd1a5e8f7ba53d6574b630a",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/xml",
+        "lane/streaming",
+        "operation/digest",
+        "spec/c14n-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/xml-entity-expanded)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-xml-mixed-attrs-and-namespaces",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-xml-mixed-attrs-and-namespaces/input.xml",
+          "sha256": "500c64679da4cda62cab7838ab89dcab2fd107fd4eb427028b820834c25f4628",
+          "bytes": 58,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-xml-mixed-attrs-and-namespaces/expected.sha256",
+          "sha256": "747f6f2321788d17f01273d0e018ac510c0ad234d1d6671930a5cb0ceac461b8",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/xml",
+        "lane/streaming",
+        "operation/digest",
+        "spec/c14n-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/xml-mixed-attrs-and-namespaces)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-xml-namespace-rewrite",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-xml-namespace-rewrite/input.xml",
+          "sha256": "10385321c0dcdcf669acde9d5022572854cd8e599f8bbf812dd18d63edb4852c",
+          "bytes": 57,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-xml-namespace-rewrite/expected.sha256",
+          "sha256": "4c0892a8c6f44211991bbbdec2d6f4552707455755829597f59463cdda112f6d",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/xml",
+        "lane/streaming",
+        "operation/digest",
+        "spec/c14n-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/xml-namespace-rewrite)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-xml-nested-default-namespaces",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-xml-nested-default-namespaces/input.xml",
+          "sha256": "aa41ebcf3576bf345f860ecb39c39e8825e79753d08fd6ba93f59f01f590e686",
+          "bytes": 66,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-xml-nested-default-namespaces/expected.sha256",
+          "sha256": "82172f804df81e1dd7cb5de66a04ab57f5018c3aa8581f3f7911e78a68162032",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/xml",
+        "lane/streaming",
+        "operation/digest",
+        "spec/c14n-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/xml-nested-default-namespaces)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-xml-pi-with-data",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-xml-pi-with-data/input.xml",
+          "sha256": "389cb3760c8544d23155a8ae80770f27591b2aed0e3b69ae3f17572cfbbbbbc2",
+          "bytes": 61,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-xml-pi-with-data/expected.sha256",
+          "sha256": "c9041fbb596715d6e9ab0a8ad99457856079c6e304a3ae8e0025033de5e3b00f",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/xml",
+        "lane/streaming",
+        "operation/digest",
+        "spec/c14n-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/xml-pi-with-data)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-xml-pi-without-data",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-xml-pi-without-data/input.xml",
+          "sha256": "6217d9e63ffeced1d1ff85fa56fb89633805b4fcf5bb13f7cb34fe9a86f7ccaa",
+          "bytes": 20,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-xml-pi-without-data/expected.sha256",
+          "sha256": "dd95663ea92ce2a6a774690acb327eac02d35d0b53f06c460c052a028c6463c4",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/xml",
+        "lane/streaming",
+        "operation/digest",
+        "spec/c14n-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/xml-pi-without-data)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-xml-prefix-rebinding",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-xml-prefix-rebinding/input.xml",
+          "sha256": "6288184956b5416559c8ef65f5f8343ba09d1754093dd4374c8a2e506805df9d",
+          "bytes": 63,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-xml-prefix-rebinding/expected.sha256",
+          "sha256": "036f3dc23c79c1cfd308b5643e01a30e5a28e50f82651078830541c27f5178d7",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/xml",
+        "lane/streaming",
+        "operation/digest",
+        "spec/c14n-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/xml-prefix-rebinding)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-xml-redundant-namespace-redeclaration",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-xml-redundant-namespace-redeclaration/input.xml",
+          "sha256": "3cc62faf315c1bf5e49dd0f5d59214d653dd42e09c173ce1256a0c89675c1b51",
+          "bytes": 67,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-xml-redundant-namespace-redeclaration/expected.sha256",
+          "sha256": "7544febb5d88b705fb8f2e904a55b74d533077992e3eb1f8aa01c7df14c576c7",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/xml",
+        "lane/streaming",
+        "operation/digest",
+        "spec/c14n-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/xml-redundant-namespace-redeclaration)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-xml-text-escape",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-xml-text-escape/input.xml",
+          "sha256": "14e79f1009648d64c06a441223145764470f26df50ded4d6c6c29038c5e81b75",
+          "bytes": 23,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-xml-text-escape/expected.sha256",
+          "sha256": "209f40cee74a9e308262d47e102804deda10621233461fd42d2871534e86e8ae",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/xml",
+        "lane/streaming",
+        "operation/digest",
+        "spec/c14n-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/xml-text-escape)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-xml-utf8-high",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-xml-utf8-high/input.xml",
+          "sha256": "6f84a79d24a27ea5e1b5adf91d47e35708cb2dd3c50e0fc0a06b531544c831c7",
+          "bytes": 23,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-xml-utf8-high/expected.sha256",
+          "sha256": "8892bafffc70635f1e78f5d1cca5dfdd08c9ff2ce5c60641a10aac25b4bc0c58",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/xml",
+        "lane/streaming",
+        "operation/digest",
+        "spec/c14n-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/xml-utf8-high)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-xml-whitespace-preserved",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-xml-whitespace-preserved/input.xml",
+          "sha256": "4749171e1c1b91f719e4ff556c789d7d5e7a379431bbca70087d702cee384117",
+          "bytes": 21,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-xml-whitespace-preserved/expected.sha256",
+          "sha256": "f991ca0f54291c168d5e89242bad4bdfe8506a55440e0d391ebd308661ea600f",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/xml",
+        "lane/streaming",
+        "operation/digest",
+        "spec/c14n-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/xml-whitespace-preserved)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-xml-xml-attributes",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-xml-xml-attributes/input.xml",
+          "sha256": "c86d57aff93aec09074a45145690d65ac3f4a553bd509dba56c82367e3d1caba",
+          "bytes": 57,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-xml-xml-attributes/expected.sha256",
+          "sha256": "d741fb6f51f28a4e21e46ae094d1dea9ed4fa3790310381d48e21e656a9c3a4c",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/xml",
+        "lane/streaming",
+        "operation/digest",
+        "spec/c14n-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/xml-xml-attributes)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-xml-xml-declaration-omitted",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-xml-xml-declaration-omitted/input.xml",
+          "sha256": "9d34ae972890d6308a931dca5b4fe0911e798e0833b7eaaa712e8ce3b46b8fe5",
+          "bytes": 45,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-xml-xml-declaration-omitted/expected.sha256",
+          "sha256": "eb750c4ed816c8188ae7f728cd4f1dec59b38c70890b12120a3071dd1fd2eb73",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/xml",
+        "lane/streaming",
+        "operation/digest",
+        "spec/c14n-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/xml-xml-declaration-omitted)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-xml-xml-namespace-omitted",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-xml-xml-namespace-omitted/input.xml",
+          "sha256": "7635b5c778b865563abfc454f107f755bb507a0170dc7c50c152362f947b6fe2",
+          "bytes": 56,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-xml-xml-namespace-omitted/expected.sha256",
+          "sha256": "eb750c4ed816c8188ae7f728cd4f1dec59b38c70890b12120a3071dd1fd2eb73",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/xml",
+        "lane/streaming",
+        "operation/digest",
+        "spec/c14n-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/xml-xml-namespace-omitted)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-xml-xml-space-preserve-blank",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-xml-xml-space-preserve-blank/input.xml",
+          "sha256": "7dee50ea65e6f9269ce649cd52a8552508a1b850c89cd79f346e16d02149b674",
+          "bytes": 36,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-xml-xml-space-preserve-blank/expected.sha256",
+          "sha256": "b0f08638444fd53d6863b99284d51cdeff2e8bc65c35ee7a41b9009dcaff5f06",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/xml",
+        "lane/streaming",
+        "operation/digest",
+        "spec/c14n-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/xml-xml-space-preserve-blank)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-yaml-aliases",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-yaml-aliases/input.yaml",
+          "sha256": "d98a35cabadbd9a68363549b3ae6e93a65917926a66ae3d9922c23dd6764b7ab",
+          "bytes": 34,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-yaml-aliases/expected.sha256",
+          "sha256": "dff00307f4f159db1b8dd596872a663d6926880e8baf9fc14d5326b464b454e8",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/yaml",
+        "lane/streaming",
+        "operation/digest",
+        "spec/canon-yaml-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/yaml-aliases)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-yaml-bools",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-yaml-bools/input.yaml",
+          "sha256": "320dea544fea2a1079e00f8d783581266b69628637b91d108f53a0fd1d7b3174",
+          "bytes": 43,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-yaml-bools/expected.sha256",
+          "sha256": "fffce9730ce09bdd535212e7c4bd8c566f3473a2d7eac4b965d8fa2951da2a95",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/yaml",
+        "lane/streaming",
+        "operation/digest",
+        "spec/canon-yaml-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/yaml-bools)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-yaml-date-symbol",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-yaml-date-symbol/input.yaml",
+          "sha256": "41baebb6b8d0534401cf70d1c5ec0971bb31702e42400f05308b5fa48fd42fa1",
+          "bytes": 22,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-yaml-date-symbol/expected.sha256",
+          "sha256": "af3a91173ce105b994f8703cd101a9ca220c1e83323a77b9e4c3b529f52c0645",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/yaml",
+        "lane/streaming",
+        "operation/digest",
+        "spec/canon-yaml-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/yaml-date-symbol)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-yaml-duplicate-keys",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-yaml-duplicate-keys/input.yaml",
+          "sha256": "db2e99c8225d56560ecdf70a39e6d1e7623b17e52679454c71914b7341d31045",
+          "bytes": 10,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-yaml-duplicate-keys/expected.sha256",
+          "sha256": "af6e001a725c13b37a57d32a7bd9723108302a2ca404543124600cf640d5914b",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/yaml",
+        "lane/streaming",
+        "operation/digest",
+        "spec/canon-yaml-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/yaml-duplicate-keys)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-yaml-empty-collections",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-yaml-empty-collections/input.yaml",
+          "sha256": "c7796f61f4212f632966e5be644c29f3cda1252aa09d5e87fd2c42ff89e13bc4",
+          "bytes": 15,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-yaml-empty-collections/expected.sha256",
+          "sha256": "93ab9eaeb948736395c61926c2fe05b6f14834b3a9668187c2fa10dc74abdd05",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/yaml",
+        "lane/streaming",
+        "operation/digest",
+        "spec/canon-yaml-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/yaml-empty-collections)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-yaml-empty-doc",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-yaml-empty-doc/input.yaml",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-yaml-empty-doc/expected.sha256",
+          "sha256": "ad1cbcb76d2e0432ae02cceaefb1b6c6afb16bc9146deb749c34b8c267ef023f",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/yaml",
+        "lane/streaming",
+        "operation/digest",
+        "spec/canon-yaml-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/yaml-empty-doc)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-yaml-floats",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-yaml-floats/input.yaml",
+          "sha256": "e2905f971efb260900f780fd1b7317827577dd25e59dfec60e57ddc31ac69a32",
+          "bytes": 55,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-yaml-floats/expected.sha256",
+          "sha256": "b145e8d846f09d0ba8346cd77c84c1e3f3aa989a3aa41f9f0e9b5c58d7b88e22",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/yaml",
+        "lane/streaming",
+        "operation/digest",
+        "spec/canon-yaml-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/yaml-floats)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-yaml-hetero-keys",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-yaml-hetero-keys/input.yaml",
+          "sha256": "d13ad5c6cd848d4d1091da4e2b293505c02b890e822f32828266d596c8636733",
+          "bytes": 58,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-yaml-hetero-keys/expected.sha256",
+          "sha256": "50ba7d2a937200700395b5cf5be7641cb5074ffcfaea1e525b5ffb2bfc1031de",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/yaml",
+        "lane/streaming",
+        "operation/digest",
+        "spec/canon-yaml-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/yaml-hetero-keys)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-yaml-ints",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-yaml-ints/input.yaml",
+          "sha256": "1d5dbc52472b2554c11566cb5238c3d566d687dc0ffd6457d3a676875a4d0502",
+          "bytes": 49,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-yaml-ints/expected.sha256",
+          "sha256": "c9b8ed4f30296e64d6d76b18c1abb3d6ee28f85e26afc5ed3c7764622bab3121",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/yaml",
+        "lane/streaming",
+        "operation/digest",
+        "spec/canon-yaml-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/yaml-ints)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-yaml-merge",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-yaml-merge/input.yaml",
+          "sha256": "89acc7525538cd3e779b6a4539f035bcf0316bbf8171856243ee7b2138bccbee",
+          "bytes": 54,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-yaml-merge/expected.sha256",
+          "sha256": "03342fce93cce7f023280c94d82bd036b9599027bfe1060d1fd07e6a5feff8bd",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/yaml",
+        "lane/streaming",
+        "operation/digest",
+        "spec/canon-yaml-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/yaml-merge)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-yaml-nested",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-yaml-nested/input.yaml",
+          "sha256": "caac64ba037681f1607b912d66e8d77db7c314e4ed41706559a8b2df3bf4288c",
+          "bytes": 63,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-yaml-nested/expected.sha256",
+          "sha256": "4c247bad8d80909ebaf220c0e01cf93be02a931a542a3ab96e8d8c4b2ba95b23",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/yaml",
+        "lane/streaming",
+        "operation/digest",
+        "spec/canon-yaml-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/yaml-nested)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-yaml-nums",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-yaml-nums/input.yaml",
+          "sha256": "e36c8063657046b377ea32cf4e7113ef18513df3ab427aefadae654ab3268a7b",
+          "bytes": 85,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-yaml-nums/expected.sha256",
+          "sha256": "56f7112e712df7ecfed5d36453545c47f175ba61d3da6ac73107197680cd8c3b",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/yaml",
+        "lane/streaming",
+        "operation/digest",
+        "spec/canon-yaml-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/yaml-nums)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-yaml-root-scalar",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-yaml-root-scalar/input.yaml",
+          "sha256": "5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03",
+          "bytes": 6,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-yaml-root-scalar/expected.sha256",
+          "sha256": "1853975c4275f33a51291614f6ddd78d7a66cbc1e3dae109b3336d95a8906b36",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/yaml",
+        "lane/streaming",
+        "operation/digest",
+        "spec/canon-yaml-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/yaml-root-scalar)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-yaml-root-seq",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-yaml-root-seq/input.yaml",
+          "sha256": "cafd86fa046e5ebb505e2c35559e6a2fcf4e1893e323cb75a29dfcfe1d44845b",
+          "bytes": 12,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-yaml-root-seq/expected.sha256",
+          "sha256": "2160dd74af57e11af0bbf8fc1f88662132cc3e4f11292fa42e4b5d85a80ce623",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/yaml",
+        "lane/streaming",
+        "operation/digest",
+        "spec/canon-yaml-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/yaml-root-seq)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-yaml-sample-raw",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-yaml-sample-raw/input.yaml",
+          "sha256": "82207e2c27e8047d3558b86b66c93979a832333bdcec38a32c306ef3a9fc5777",
+          "bytes": 184,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-yaml-sample-raw/expected.sha256",
+          "sha256": "919a6de79e125d3090f3b4b1dc1a2c1ef5bcaee5a3f4ee52c1b36153111935c4",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/yaml",
+        "lane/streaming",
+        "operation/digest",
+        "spec/canon-yaml-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/yaml-sample-raw)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-yaml-scalars-raw",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-yaml-scalars-raw/input.yaml",
+          "sha256": "04b8b98d732e69f76463bb2a14ccf6534737eaab8051669ddf7254e375b94a5c",
+          "bytes": 603,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-yaml-scalars-raw/expected.sha256",
+          "sha256": "efb1ce7f4f93632a98b38a0948ec5d104c878130412f212de502d7878ab21e29",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/yaml",
+        "lane/streaming",
+        "operation/digest",
+        "spec/canon-yaml-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/yaml-scalars-raw)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/streaming-yaml-sorted-simple",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/streaming-yaml-sorted-simple/input.yaml",
+          "sha256": "2ad295b47c5ef540573f42fc3a28d33b255f5ca826485d4cd8e4ecf40f33a6ae",
+          "bytes": 37,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "streaming": true
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/streaming-yaml-sorted-simple/expected.sha256",
+          "sha256": "347dfdafba62a27484b068ef4b902d0888e2847255c607d95c4d46700e35d18f",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/yaml",
+        "lane/streaming",
+        "operation/digest",
+        "spec/canon-yaml-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json streaming_digests/yaml-sorted-simple)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/xml-namespace-rewrite",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/xml-namespace-rewrite/input.xml",
+          "sha256": "10385321c0dcdcf669acde9d5022572854cd8e599f8bbf812dd18d63edb4852c",
+          "bytes": 57,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/xml-namespace-rewrite/expected.sha256",
+          "sha256": "4c0892a8c6f44211991bbbdec2d6f4552707455755829597f59463cdda112f6d",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/xml",
+        "operation/digest",
+        "spec/c14n-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json digests/xml-namespace-rewrite)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/xml-text-escape",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/xml-text-escape/input.xml",
+          "sha256": "51bb6c6e3e58f9038d25834633f46dce98517d7a4dfc8120681c6f415a415ae1",
+          "bytes": 30,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/xml-text-escape/expected.sha256",
+          "sha256": "fe5f6d584f966c865d4595ee83fcfe6ae8d7728d1f7ced0b4999b06b7b48367b",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/xml",
+        "operation/digest",
+        "spec/c14n-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json digests/xml-text-escape)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/yaml-key-order",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/yaml-key-order/input.yaml",
+          "sha256": "2ada5f19bba7d27d756007d4a5ac25e066e05cc4bea25e1618e12165beae48b6",
+          "bytes": 10,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/yaml-key-order/expected.sha256",
+          "sha256": "5ffb0647695823b28c347e16b5a88a9b94df4fd1453df73d23b9cd39a2fdbea2",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/yaml",
+        "operation/digest",
+        "spec/canon-yaml-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json digests/yaml-key-order)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "digests/yaml-list",
+      "operation": "digest",
+      "spec": {
+        "standard": "canon canonical digest contract",
+        "section": "SHA-256 of the canonical form",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/digests/yaml-list/input.yaml",
+          "sha256": "3fa0061d62666549f9e23d02aa30f4e78f5db1bc82bd6e602e7c5e73a19ee77e",
+          "bytes": 8,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/digests/yaml-list/expected.sha256",
+          "sha256": "34619e92397540274d155eb54b99c677099de2d30e0b1cb7fc36686819aad42a",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "digest",
+      "capabilities": [
+        "format/yaml",
+        "operation/digest",
+        "spec/canon-yaml-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json digests/yaml-list)"
+      },
+      "license": "BSD-2-Clause"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "differences": [
+    {
+      "attributes_after": {
+        "key": "inner",
+        "type": "string"
+      },
+      "attributes_before": {
+        "key": "inner",
+        "type": "string"
+      },
+      "dimension": "text_content",
+      "normative": true,
+      "path": "/object[0]/object[0]/value[0]",
+      "reason": "Text content changed: \"x\" → \"y\"",
+      "serialized_after": "",
+      "serialized_before": ""
+    }
+  ],
+  "equivalent": false,
+  "matches": [
+    {
+      "a": "/object",
+      "a_label": "object",
+      "b": "/object",
+      "b_label": "object"
+    },
+    {
+      "a": "/object/object[1]",
+      "a_label": "object",
+      "b": "/object/object[1]",
+      "b_label": "object"
+    },
+    {
+      "a": "/object/object[1]/value[1]",
+      "a_label": "value",
+      "b": "/object/object[1]/value[1]",
+      "b_label": "value"
+    }
+  ],
+  "operations": [
+    {
+      "changes": {
+        "value": {
+          "new": "y",
+          "old": "x"
+        }
+      },
+      "new_content": "<value> [key=\"inner\" type=\"string\"] \"y\"",
+      "node1": {
+        "attributes": {
+          "key": "inner",
+          "type": "string"
+        },
+        "label": "value",
+        "path": "/object/object[1]/value[1]",
+        "value": "x"
+      },
+      "node2": {
+        "attributes": {
+          "key": "inner",
+          "type": "string"
+        },
+        "label": "value",
+        "path": "/object/object[1]/value[1]",
+        "value": "y"
+      },
+      "old_content": "<value> [key=\"inner\" type=\"string\"] \"x\"",
+      "path": "/object/object[1]/value[1]",
+      "type": "update"
+    }
+  ],
+  "statistics": {
+    "hash_matches": 0,
+    "match_ratio_tree1": 1.0,
+    "match_ratio_tree2": 1.0,
+    "phases_executed": [
+      "hash_matching",
+      "similarity_matching",
+      "propagation"
+    ],
+    "propagation_matches": 1,
+    "similarity_matches": 2,
+    "total_matches": 3,
+    "tree1_nodes": 3,
+    "tree2_nodes": 3
+  }
+}

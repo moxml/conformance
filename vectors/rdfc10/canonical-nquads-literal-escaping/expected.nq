@@ -1,0 +1,4 @@
+<urn:s> <urn:p> "\u0000\u0007\b\t\n\u000B\f\r\u000E\u001F\u007F" .
+<urn:s> <urn:p> "plain" .
+<urn:s> <urn:p> "plain2" .
+<urn:s> <urn:p> "tagged"@en .

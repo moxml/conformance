@@ -1,0 +1,94 @@
+{
+  "differences": [
+    {
+      "attributes_after": {
+        "key": "1",
+        "type": "integer"
+      },
+      "attributes_before": {
+        "key": "1",
+        "type": "integer"
+      },
+      "dimension": "text_content",
+      "normative": true,
+      "path": "/object[0]/array[0]/value[1]",
+      "reason": "Text content changed: \"2\" → \"9\"",
+      "serialized_after": "",
+      "serialized_before": ""
+    }
+  ],
+  "equivalent": false,
+  "matches": [
+    {
+      "a": "/object",
+      "a_label": "object",
+      "b": "/object",
+      "b_label": "object"
+    },
+    {
+      "a": "/object/array[1]",
+      "a_label": "array",
+      "b": "/object/array[1]",
+      "b_label": "array"
+    },
+    {
+      "a": "/object/array[1]/value[1]",
+      "a_label": "value",
+      "b": "/object/array[1]/value[1]",
+      "b_label": "value"
+    },
+    {
+      "a": "/object/array[1]/value[2]",
+      "a_label": "value",
+      "b": "/object/array[1]/value[2]",
+      "b_label": "value"
+    }
+  ],
+  "operations": [
+    {
+      "changes": {
+        "value": {
+          "new": "9",
+          "old": "2"
+        }
+      },
+      "new_content": "<value> [key=\"1\" type=\"integer\"] \"9\"",
+      "node1": {
+        "attributes": {
+          "key": "1",
+          "type": "integer"
+        },
+        "label": "value",
+        "path": "/object/array[1]/value[2]",
+        "value": "2"
+      },
+      "node2": {
+        "attributes": {
+          "key": "1",
+          "type": "integer"
+        },
+        "label": "value",
+        "path": "/object/array[1]/value[2]",
+        "value": "9"
+      },
+      "old_content": "<value> [key=\"1\" type=\"integer\"] \"2\"",
+      "path": "/object/array[1]/value[2]",
+      "type": "update"
+    }
+  ],
+  "statistics": {
+    "hash_matches": 3,
+    "match_ratio_tree1": 1.0,
+    "match_ratio_tree2": 1.0,
+    "phases_executed": [
+      "hash_matching",
+      "similarity_matching",
+      "propagation"
+    ],
+    "propagation_matches": 1,
+    "similarity_matches": 0,
+    "total_matches": 4,
+    "tree1_nodes": 4,
+    "tree2_nodes": 4
+  }
+}

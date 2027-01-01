@@ -1,0 +1,40 @@
+{
+  "differences": [],
+  "equivalent": true,
+  "matches": [
+    {
+      "a": "/object",
+      "a_label": "object",
+      "b": "/object",
+      "b_label": "object"
+    },
+    {
+      "a": "/object/value[1]",
+      "a_label": "value",
+      "b": "/object/value[2]",
+      "b_label": "value"
+    },
+    {
+      "a": "/object/value[2]",
+      "a_label": "value",
+      "b": "/object/value[1]",
+      "b_label": "value"
+    }
+  ],
+  "operations": [],
+  "statistics": {
+    "hash_matches": 3,
+    "match_ratio_tree1": 1.0,
+    "match_ratio_tree2": 1.0,
+    "phases_executed": [
+      "hash_matching",
+      "similarity_matching",
+      "propagation"
+    ],
+    "propagation_matches": 0,
+    "similarity_matches": 0,
+    "total_matches": 3,
+    "tree1_nodes": 3,
+    "tree2_nodes": 3
+  }
+}

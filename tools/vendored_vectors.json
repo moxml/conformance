@@ -17,12 +17,13 @@
       { "path": "tests/fixtures/jsonld", "family": "jsonld11", "wired": false, "note": "migrated to corpus jsonld11 family" },
       { "path": "tests/fixtures/c14n", "family": "xml-c14n", "wired": false, "note": "migrated to corpus xml-c14n family" },
       { "path": "tests/fixtures/toml", "family": "toml", "wired": false, "note": "external toml-test suite; the corpus toml family carries the canonical rows" },
-      { "path": "tests/fixtures/conformance.json", "family": "canon-cross-runtime", "wired": false, "note": "partially migrated (cbor_canonical, xml_c14n_subset example); remaining sections planned" },
+      { "path": "tests/fixtures/conformance.json", "family": "canon-cross-runtime", "wired": false, "note": "migrated except the patch section (tracked); local copy removal pending the adoption PR" },
+      { "path": "tests/fixtures/html_conformance.json", "family": "html-canonical", "wired": false, "note": "migrated to html-canonical and equivalence; local copy removal pending the adoption PR" },
       { "path": "tests/fixtures/parity_matrix.json", "family": "parity-matrix", "wired": false, "note": "removed by the canon-rs parity PR (moxml/conformance#3)" }
     ],
     "moxml/canon-py": [
-      { "path": "tests/data/conformance.json", "family": "canon-cross-runtime", "wired": false, "note": "partially migrated; remaining sections planned" },
-      { "path": "tests/data/html_conformance.json", "family": "html-canonical", "wired": false, "note": "planned html-canonical family" },
+      { "path": "tests/data/conformance.json", "family": "canon-cross-runtime", "wired": false, "note": "migrated except the patch section (tracked); local copy removal pending the adoption PR" },
+      { "path": "tests/data/html_conformance.json", "family": "html-canonical", "wired": false, "note": "migrated to html-canonical and equivalence; local copy removal pending the adoption PR" },
       { "path": "tests/data/parity_matrix.json", "family": "parity-matrix", "wired": false, "note": "removed by the canon-py parity PR (moxml/conformance#3)" }
     ],
     "moxml/canon-ts": [

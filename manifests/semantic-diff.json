@@ -1,0 +1,2025 @@
+{
+  "schema": "moxml-conformance-manifest/1",
+  "family": "semantic-diff",
+  "corpus_version": "0.1.0",
+  "title": "Semantic tree diff output (operations, differences, statistics, matches)",
+  "description": "Cross-runtime semantic tree diff vectors migrated from the canon conformance ledger (moxml/conformance#2): 40 rows (25 XML, 8 JSON, 6 YAML, 1 HTML) pinning equivalent, operations, differences, statistics and the sorted match pairs.",
+  "spec": {
+    "standard": "canon semantic tree diff",
+    "section": "semantic tree diff result (operations, differences, statistics, matches)",
+    "url": "https://github.com/moxml/canon"
+  },
+  "provenance": {
+    "source": "canon cross-runtime contract vectors (conformance.json semantic_diff)",
+    "note": "matches are sorted by (a, b) before comparison; operation metadata omits null fields."
+  },
+  "license": "BSD-2-Clause",
+  "cases": [
+    {
+      "id": "semantic-diff/html-update",
+      "operation": "diff",
+      "spec": {
+        "standard": "canon semantic tree diff",
+        "section": "semantic tree diff result (operations, differences, statistics, matches)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/semantic-diff/html-update/input-a.html",
+          "sha256": "bb843d067a38f831f67bd09676fe8bdd45fb55b18e037a6898116ef98c0a7162",
+          "bytes": 21,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/semantic-diff/html-update/input-b.html",
+          "sha256": "e5c3ce50040e15e82f2cf1407232d750a297b7ed472d5b69b46ba72e0e91dbfa",
+          "bytes": 21,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html",
+        "profile": "default",
+        "algorithm": "semantic"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/semantic-diff/html-update/expected.json",
+          "sha256": "10c5447af3bc27e74b7111fdd5bb713c11f56289803e2ad6092dd66b49c342cc",
+          "bytes": 1766,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/html",
+        "operation/diff",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json semantic_diff/html-update)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "semantic-diff/json-array-insert",
+      "operation": "diff",
+      "spec": {
+        "standard": "canon semantic tree diff",
+        "section": "semantic tree diff result (operations, differences, statistics, matches)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/semantic-diff/json-array-insert/input-a.json",
+          "sha256": "01530d164d479cf08e26d3b1ad9bdba927120d97e2d057a6d792db778780d720",
+          "bytes": 11,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/semantic-diff/json-array-insert/input-b.json",
+          "sha256": "730bc329ebcd24c6c9663ca4bb0e199a090dbf9d9d1058651d8560236abb1095",
+          "bytes": 13,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "profile": "default",
+        "algorithm": "semantic"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/semantic-diff/json-array-insert/expected.json",
+          "sha256": "9fb1fb6e6b9c15d5c9e8d9f67917b30b03b9f3613c48a6eced0a732bfc6c0fec",
+          "bytes": 1864,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/json",
+        "operation/diff",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json semantic_diff/json-array-insert)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "semantic-diff/json-array-objects-update",
+      "operation": "diff",
+      "spec": {
+        "standard": "canon semantic tree diff",
+        "section": "semantic tree diff result (operations, differences, statistics, matches)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/semantic-diff/json-array-objects-update/input-a.json",
+          "sha256": "db289486f679d81c41540b10275dcb2c5f27fb80d3b2585b74337f72efa61a9a",
+          "bytes": 45,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/semantic-diff/json-array-objects-update/input-b.json",
+          "sha256": "3d641530962394c15a2c10b76564ce71852bdcc0ac52162e0b140602e0fedbe3",
+          "bytes": 45,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "profile": "default",
+        "algorithm": "semantic"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/semantic-diff/json-array-objects-update/expected.json",
+          "sha256": "c0f09857d4079735b8ee13d34e27a4268b289638979903488da7d5f9e5a7e390",
+          "bytes": 2776,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/json",
+        "operation/diff",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json semantic_diff/json-array-objects-update)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "semantic-diff/json-array-update",
+      "operation": "diff",
+      "spec": {
+        "standard": "canon semantic tree diff",
+        "section": "semantic tree diff result (operations, differences, statistics, matches)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/semantic-diff/json-array-update/input-a.json",
+          "sha256": "730bc329ebcd24c6c9663ca4bb0e199a090dbf9d9d1058651d8560236abb1095",
+          "bytes": 13,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/semantic-diff/json-array-update/input-b.json",
+          "sha256": "858cc5339f99237435b9da16dac737e8598979162f488195fd3efd27620a0513",
+          "bytes": 13,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "profile": "default",
+        "algorithm": "semantic"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/semantic-diff/json-array-update/expected.json",
+          "sha256": "5f1210f192d4c0dd3d32bdfd79c635a21b5311db26eb16556496cdb029a0af04",
+          "bytes": 2216,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/json",
+        "operation/diff",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json semantic_diff/json-array-update)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "semantic-diff/json-delete",
+      "operation": "diff",
+      "spec": {
+        "standard": "canon semantic tree diff",
+        "section": "semantic tree diff result (operations, differences, statistics, matches)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/semantic-diff/json-delete/input-a.json",
+          "sha256": "43258cff783fe7036d8a43033f830adfc60ec037382473548ac742b888292777",
+          "bytes": 13,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/semantic-diff/json-delete/input-b.json",
+          "sha256": "015abd7f5cc57a2dd94b7590f04ad8084273905ee33ec5cebeae62276a97f862",
+          "bytes": 7,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "profile": "default",
+        "algorithm": "semantic"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/semantic-diff/json-delete/expected.json",
+          "sha256": "6749049752dec4447d5a03a47eca9b05b2a556d6cd4d0cd485e69faeb4b9e160",
+          "bytes": 1525,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/json",
+        "operation/diff",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json semantic_diff/json-delete)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "semantic-diff/json-insert",
+      "operation": "diff",
+      "spec": {
+        "standard": "canon semantic tree diff",
+        "section": "semantic tree diff result (operations, differences, statistics, matches)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/semantic-diff/json-insert/input-a.json",
+          "sha256": "015abd7f5cc57a2dd94b7590f04ad8084273905ee33ec5cebeae62276a97f862",
+          "bytes": 7,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/semantic-diff/json-insert/input-b.json",
+          "sha256": "43258cff783fe7036d8a43033f830adfc60ec037382473548ac742b888292777",
+          "bytes": 13,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "profile": "default",
+        "algorithm": "semantic"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/semantic-diff/json-insert/expected.json",
+          "sha256": "2634bd0ded99fb79407d2a3c2c01bf02bfc5201273c5b1c985284bc25f749f6f",
+          "bytes": 1526,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/json",
+        "operation/diff",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json semantic_diff/json-insert)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "semantic-diff/json-key-reorder",
+      "operation": "diff",
+      "spec": {
+        "standard": "canon semantic tree diff",
+        "section": "semantic tree diff result (operations, differences, statistics, matches)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/semantic-diff/json-key-reorder/input-a.json",
+          "sha256": "43258cff783fe7036d8a43033f830adfc60ec037382473548ac742b888292777",
+          "bytes": 13,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/semantic-diff/json-key-reorder/input-b.json",
+          "sha256": "3fb75453225c732a76b7899ea2096dda1455189c89817239732182f73fe5a09f",
+          "bytes": 13,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "profile": "default",
+        "algorithm": "semantic"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/semantic-diff/json-key-reorder/expected.json",
+          "sha256": "01d72d7630faf266b0d247978f65e9e4468f8dcf5172e703e4091aa141bdd60c",
+          "bytes": 783,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/json",
+        "operation/diff",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json semantic_diff/json-key-reorder)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "semantic-diff/json-nested-update",
+      "operation": "diff",
+      "spec": {
+        "standard": "canon semantic tree diff",
+        "section": "semantic tree diff result (operations, differences, statistics, matches)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/semantic-diff/json-nested-update/input-a.json",
+          "sha256": "26134a37f10e547525dde6e817c14d6641aae6476d9741acfa176f069f655a59",
+          "bytes": 23,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/semantic-diff/json-nested-update/input-b.json",
+          "sha256": "1f5f3f67343c47b9e142e5c603e9c2ac365baf05d0c71e955a55c2394b8134bc",
+          "bytes": 23,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "profile": "default",
+        "algorithm": "semantic"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/semantic-diff/json-nested-update/expected.json",
+          "sha256": "6356d5ae48ee5f83a09326716f6996e439a69fbec9133535d381f8ef3d5c626a",
+          "bytes": 1956,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/json",
+        "operation/diff",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json semantic_diff/json-nested-update)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "semantic-diff/json-update",
+      "operation": "diff",
+      "spec": {
+        "standard": "canon semantic tree diff",
+        "section": "semantic tree diff result (operations, differences, statistics, matches)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/semantic-diff/json-update/input-a.json",
+          "sha256": "43258cff783fe7036d8a43033f830adfc60ec037382473548ac742b888292777",
+          "bytes": 13,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/semantic-diff/json-update/input-b.json",
+          "sha256": "f9c6777fb86597920de313c707c2c0aa7b059e208a66e1f56f7a2b548e11453d",
+          "bytes": 13,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "profile": "default",
+        "algorithm": "semantic"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/semantic-diff/json-update/expected.json",
+          "sha256": "b8fc5d565cd3abb2e6de1e6f074684ee264180a7db258f6506356b9363cf7cca",
+          "bytes": 1874,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/json",
+        "operation/diff",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json semantic_diff/json-update)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "semantic-diff/xml-attr-change",
+      "operation": "diff",
+      "spec": {
+        "standard": "canon semantic tree diff",
+        "section": "semantic tree diff result (operations, differences, statistics, matches)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/semantic-diff/xml-attr-change/input-a.xml",
+          "sha256": "7b78662f620275ccd8fd8c10fc7c63ed021daae38bb771ff3b8bc19c975412da",
+          "bytes": 33,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/semantic-diff/xml-attr-change/input-b.xml",
+          "sha256": "2aea172a03cf4aafa9d006702431089b39b3b9ef5df90d4f3f349469fd9dbb89",
+          "bytes": 33,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "profile": "default",
+        "algorithm": "semantic"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/semantic-diff/xml-attr-change/expected.json",
+          "sha256": "29d93db6408443010af26890c302283341c54fbf5e317054ce62258aeedb1d96",
+          "bytes": 1930,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/xml",
+        "operation/diff",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json semantic_diff/xml-attr-change)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "semantic-diff/xml-comment-ignore",
+      "operation": "diff",
+      "spec": {
+        "standard": "canon semantic tree diff",
+        "section": "semantic tree diff result (operations, differences, statistics, matches)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/semantic-diff/xml-comment-ignore/input-a.xml",
+          "sha256": "1998cb56dbb235abc3812668884169c12777e49854140b3b710e160d7969bea9",
+          "bytes": 32,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/semantic-diff/xml-comment-ignore/input-b.xml",
+          "sha256": "127f46fe26dcfb2e115e39539b34638be14e42327ae102719603f172dfd2e9b8",
+          "bytes": 33,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "profile": "default",
+        "algorithm": "semantic",
+        "match": {
+          "comments": "ignore"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/semantic-diff/xml-comment-ignore/expected.json",
+          "sha256": "b518da4e37807ddfc62c9112d096fd916c70c4a8d75c1ab22ba6e32822368fe0",
+          "bytes": 757,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/xml",
+        "operation/diff",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json semantic_diff/xml-comment-ignore)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "semantic-diff/xml-comment-ignore-text-merge",
+      "operation": "diff",
+      "spec": {
+        "standard": "canon semantic tree diff",
+        "section": "semantic tree diff result (operations, differences, statistics, matches)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/semantic-diff/xml-comment-ignore-text-merge/input-a.xml",
+          "sha256": "3cf500ae8b604226ba14731407ad606514374777bac543d5dfd5b4df5d061dd5",
+          "bytes": 32,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/semantic-diff/xml-comment-ignore-text-merge/input-b.xml",
+          "sha256": "33ff589a0e66512597aab88c8e3cc3b0eabf8e8f251feae2456bb2514ce77909",
+          "bytes": 22,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "profile": "default",
+        "algorithm": "semantic",
+        "match": {
+          "comments": "ignore"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/semantic-diff/xml-comment-ignore-text-merge/expected.json",
+          "sha256": "b518da4e37807ddfc62c9112d096fd916c70c4a8d75c1ab22ba6e32822368fe0",
+          "bytes": 757,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/xml",
+        "operation/diff",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json semantic_diff/xml-comment-ignore-text-merge)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "semantic-diff/xml-comment-insert",
+      "operation": "diff",
+      "spec": {
+        "standard": "canon semantic tree diff",
+        "section": "semantic tree diff result (operations, differences, statistics, matches)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/semantic-diff/xml-comment-insert/input-a.xml",
+          "sha256": "95b6b6677f2e62b38050556fad99aa5a0568ea10104205cc8cc276f4dd93549e",
+          "bytes": 21,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/semantic-diff/xml-comment-insert/input-b.xml",
+          "sha256": "1998cb56dbb235abc3812668884169c12777e49854140b3b710e160d7969bea9",
+          "bytes": 32,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "profile": "default",
+        "algorithm": "semantic"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/semantic-diff/xml-comment-insert/expected.json",
+          "sha256": "c10b92c31a887c3097849b41ce8dc2eea43853bd6fb7ae8cb918d3e858b969ce",
+          "bytes": 1455,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/xml",
+        "operation/diff",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json semantic_diff/xml-comment-insert)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "semantic-diff/xml-comment-update",
+      "operation": "diff",
+      "spec": {
+        "standard": "canon semantic tree diff",
+        "section": "semantic tree diff result (operations, differences, statistics, matches)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/semantic-diff/xml-comment-update/input-a.xml",
+          "sha256": "1998cb56dbb235abc3812668884169c12777e49854140b3b710e160d7969bea9",
+          "bytes": 32,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/semantic-diff/xml-comment-update/input-b.xml",
+          "sha256": "127f46fe26dcfb2e115e39539b34638be14e42327ae102719603f172dfd2e9b8",
+          "bytes": 33,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "profile": "default",
+        "algorithm": "semantic"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/semantic-diff/xml-comment-update/expected.json",
+          "sha256": "67b27599f3ee336bf8772f2016fc16fbea201394204189ea179b33f910cf1b0e",
+          "bytes": 1751,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/xml",
+        "operation/diff",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json semantic_diff/xml-comment-update)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "semantic-diff/xml-delete",
+      "operation": "diff",
+      "spec": {
+        "standard": "canon semantic tree diff",
+        "section": "semantic tree diff result (operations, differences, statistics, matches)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/semantic-diff/xml-delete/input-a.xml",
+          "sha256": "c749b52d80fcb0a74e8342fafc38fe0c51755274a8e0edbad59d5001740377c3",
+          "bytes": 37,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/semantic-diff/xml-delete/input-b.xml",
+          "sha256": "95b6b6677f2e62b38050556fad99aa5a0568ea10104205cc8cc276f4dd93549e",
+          "bytes": 21,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "profile": "default",
+        "algorithm": "semantic"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/semantic-diff/xml-delete/expected.json",
+          "sha256": "0ecc32b714b7c1df4ab85be4f5add1f923ac596372b50470a29d551fdabbd622",
+          "bytes": 1511,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/xml",
+        "operation/diff",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json semantic_diff/xml-delete)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "semantic-diff/xml-delete-container",
+      "operation": "diff",
+      "spec": {
+        "standard": "canon semantic tree diff",
+        "section": "semantic tree diff result (operations, differences, statistics, matches)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/semantic-diff/xml-delete-container/input-a.xml",
+          "sha256": "6c43b4b03cf977840f585d93ea097894bda69f3b79c1bd38dc4b478737dc1cf2",
+          "bytes": 48,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/semantic-diff/xml-delete-container/input-b.xml",
+          "sha256": "95b6b6677f2e62b38050556fad99aa5a0568ea10104205cc8cc276f4dd93549e",
+          "bytes": 21,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "profile": "default",
+        "algorithm": "semantic"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/semantic-diff/xml-delete-container/expected.json",
+          "sha256": "facad3dfe5677c54cf266dbbcbb59765f8db27bc17c7865f3ce65866c0981b3a",
+          "bytes": 1462,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/xml",
+        "operation/diff",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json semantic_diff/xml-delete-container)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "semantic-diff/xml-duplicate-subtrees",
+      "operation": "diff",
+      "spec": {
+        "standard": "canon semantic tree diff",
+        "section": "semantic tree diff result (operations, differences, statistics, matches)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/semantic-diff/xml-duplicate-subtrees/input-a.xml",
+          "sha256": "7adac02e190e22108c80c4b4266ac5a8667d57acd5d5b21eb21697e39375fc95",
+          "bytes": 58,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/semantic-diff/xml-duplicate-subtrees/input-b.xml",
+          "sha256": "fe7178ac426310d0bed3dac62a306c9d6d8553250a92e6b8e5161cdff1535d1f",
+          "bytes": 58,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "profile": "default",
+        "algorithm": "semantic"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/semantic-diff/xml-duplicate-subtrees/expected.json",
+          "sha256": "afdb0bc449297e23d2ab1b4b182e8b2930512b0ca12faa50b89beeb33cf8bccb",
+          "bytes": 1607,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/xml",
+        "operation/diff",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json semantic_diff/xml-duplicate-subtrees)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "semantic-diff/xml-entity",
+      "operation": "diff",
+      "spec": {
+        "standard": "canon semantic tree diff",
+        "section": "semantic tree diff result (operations, differences, statistics, matches)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/semantic-diff/xml-entity/input-a.xml",
+          "sha256": "de62825d776cc3d631dda3f54f9dbfd083aacb08f10612f1d2e8a3ecd0573073",
+          "bytes": 38,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/semantic-diff/xml-entity/input-b.xml",
+          "sha256": "2184c41a91b0677d3c6027a98fa096842f16ad6dc91040c7c46fc3e59464f5d4",
+          "bytes": 28,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "profile": "default",
+        "algorithm": "semantic"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/semantic-diff/xml-entity/expected.json",
+          "sha256": "b518da4e37807ddfc62c9112d096fd916c70c4a8d75c1ab22ba6e32822368fe0",
+          "bytes": 757,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/xml",
+        "operation/diff",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json semantic_diff/xml-entity)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "semantic-diff/xml-identical",
+      "operation": "diff",
+      "spec": {
+        "standard": "canon semantic tree diff",
+        "section": "semantic tree diff result (operations, differences, statistics, matches)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/semantic-diff/xml-identical/input-a.xml",
+          "sha256": "95b6b6677f2e62b38050556fad99aa5a0568ea10104205cc8cc276f4dd93549e",
+          "bytes": 21,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/semantic-diff/xml-identical/input-b.xml",
+          "sha256": "95b6b6677f2e62b38050556fad99aa5a0568ea10104205cc8cc276f4dd93549e",
+          "bytes": 21,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "profile": "default",
+        "algorithm": "semantic"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/semantic-diff/xml-identical/expected.json",
+          "sha256": "b518da4e37807ddfc62c9112d096fd916c70c4a8d75c1ab22ba6e32822368fe0",
+          "bytes": 757,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/xml",
+        "operation/diff",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json semantic_diff/xml-identical)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "semantic-diff/xml-insert",
+      "operation": "diff",
+      "spec": {
+        "standard": "canon semantic tree diff",
+        "section": "semantic tree diff result (operations, differences, statistics, matches)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/semantic-diff/xml-insert/input-a.xml",
+          "sha256": "95b6b6677f2e62b38050556fad99aa5a0568ea10104205cc8cc276f4dd93549e",
+          "bytes": 21,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/semantic-diff/xml-insert/input-b.xml",
+          "sha256": "c749b52d80fcb0a74e8342fafc38fe0c51755274a8e0edbad59d5001740377c3",
+          "bytes": 37,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "profile": "default",
+        "algorithm": "semantic"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/semantic-diff/xml-insert/expected.json",
+          "sha256": "b284cebab1fd173b37df305d28455212c328603c5bbdf2d148d0d117ec1b5675",
+          "bytes": 1512,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/xml",
+        "operation/diff",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json semantic_diff/xml-insert)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "semantic-diff/xml-insert-container",
+      "operation": "diff",
+      "spec": {
+        "standard": "canon semantic tree diff",
+        "section": "semantic tree diff result (operations, differences, statistics, matches)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/semantic-diff/xml-insert-container/input-a.xml",
+          "sha256": "95b6b6677f2e62b38050556fad99aa5a0568ea10104205cc8cc276f4dd93549e",
+          "bytes": 21,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/semantic-diff/xml-insert-container/input-b.xml",
+          "sha256": "6c43b4b03cf977840f585d93ea097894bda69f3b79c1bd38dc4b478737dc1cf2",
+          "bytes": 48,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "profile": "default",
+        "algorithm": "semantic"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/semantic-diff/xml-insert-container/expected.json",
+          "sha256": "b425d502c273c5b42ca7905add33ac6e4407859fc45c54a7c50e5adb8882c090",
+          "bytes": 1463,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/xml",
+        "operation/diff",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json semantic_diff/xml-insert-container)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "semantic-diff/xml-insert-middle",
+      "operation": "diff",
+      "spec": {
+        "standard": "canon semantic tree diff",
+        "section": "semantic tree diff result (operations, differences, statistics, matches)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/semantic-diff/xml-insert-middle/input-a.xml",
+          "sha256": "7e6ebbb74357ba1739e401682872db41b6f5950e7a00cd764ecc25cf4fc425a2",
+          "bytes": 29,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/semantic-diff/xml-insert-middle/input-b.xml",
+          "sha256": "40a689444f89d1660256b088ea67842f8243ca16589a73b8fa35483d750136bc",
+          "bytes": 37,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "profile": "default",
+        "algorithm": "semantic"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/semantic-diff/xml-insert-middle/expected.json",
+          "sha256": "c2670c1038ed06b750f13e539ec905e6970baeb18b1ab84e9d981afedd497231",
+          "bytes": 1679,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/xml",
+        "operation/diff",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json semantic_diff/xml-insert-middle)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "semantic-diff/xml-mixed-content",
+      "operation": "diff",
+      "spec": {
+        "standard": "canon semantic tree diff",
+        "section": "semantic tree diff result (operations, differences, statistics, matches)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/semantic-diff/xml-mixed-content/input-a.xml",
+          "sha256": "d55e567024eb73b1584431850932e9e9d4d6687119019f0910bb7ad03069f87f",
+          "bytes": 39,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/semantic-diff/xml-mixed-content/input-b.xml",
+          "sha256": "9fba44be20545f259457d9cb1b647716eb724d78a6db3542f21571dcb36deddd",
+          "bytes": 39,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "profile": "default",
+        "algorithm": "semantic"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/semantic-diff/xml-mixed-content/expected.json",
+          "sha256": "e605318bb99696b18dc1746d365fd6ba5acd3f6d766c75de63e0c0a70545ca28",
+          "bytes": 2018,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/xml",
+        "operation/diff",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json semantic_diff/xml-mixed-content)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "semantic-diff/xml-multi-change",
+      "operation": "diff",
+      "spec": {
+        "standard": "canon semantic tree diff",
+        "section": "semantic tree diff result (operations, differences, statistics, matches)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/semantic-diff/xml-multi-change/input-a.xml",
+          "sha256": "915afd8d7f9950219ff43ee76c6a979cb7d0136c2660701273f628e479319bc3",
+          "bytes": 30,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/semantic-diff/xml-multi-change/input-b.xml",
+          "sha256": "f0fb36d64ecbb851a6be7f44b91c41821c74d3139b5176fc108d61b352f03337",
+          "bytes": 49,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "profile": "default",
+        "algorithm": "semantic"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/semantic-diff/xml-multi-change/expected.json",
+          "sha256": "aacee02693cbf66c48f441f77ceb5f300aec26f766c897bf4d6c361877f4ea0c",
+          "bytes": 2342,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/xml",
+        "operation/diff",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json semantic_diff/xml-multi-change)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "semantic-diff/xml-namespace-update",
+      "operation": "diff",
+      "spec": {
+        "standard": "canon semantic tree diff",
+        "section": "semantic tree diff result (operations, differences, statistics, matches)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/semantic-diff/xml-namespace-update/input-a.xml",
+          "sha256": "ae9fb58bebe23b9aabfcf1f22469c88f3c02767f86086e9ef8b70887f2e3ce4c",
+          "bytes": 41,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/semantic-diff/xml-namespace-update/input-b.xml",
+          "sha256": "fa2767a47f32d448f6177e5636ce71b5051ddb8ee8f19c9c7456be5099545519",
+          "bytes": 41,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "profile": "default",
+        "algorithm": "semantic"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/semantic-diff/xml-namespace-update/expected.json",
+          "sha256": "823da60984a623f77200119a9d2cad4fa71064a6bff27077fadaff3b15b099b0",
+          "bytes": 1840,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/xml",
+        "operation/diff",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json semantic_diff/xml-namespace-update)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "semantic-diff/xml-nested-update",
+      "operation": "diff",
+      "spec": {
+        "standard": "canon semantic tree diff",
+        "section": "semantic tree diff result (operations, differences, statistics, matches)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/semantic-diff/xml-nested-update/input-a.xml",
+          "sha256": "bc832f807aa73dc81c242056cf6c227c1a2f655a9dc34495ce9aa20446002e0c",
+          "bytes": 35,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/semantic-diff/xml-nested-update/input-b.xml",
+          "sha256": "ad7404e405cffad9f42711c7cdee34e81640f3d8dfece7ccf986e1f16caf5579",
+          "bytes": 35,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "profile": "default",
+        "algorithm": "semantic"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/semantic-diff/xml-nested-update/expected.json",
+          "sha256": "0fb5eebf0cdc5a0ff4a770b9f9f22480c63df0593144f3c441a681b7b65460d2",
+          "bytes": 1878,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/xml",
+        "operation/diff",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json semantic_diff/xml-nested-update)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "semantic-diff/xml-pi-change",
+      "operation": "diff",
+      "spec": {
+        "standard": "canon semantic tree diff",
+        "section": "semantic tree diff result (operations, differences, statistics, matches)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/semantic-diff/xml-pi-change/input-a.xml",
+          "sha256": "3cee8ecef662ac91dae3e716ced31aabbb5ddb0e180083492bdea23c6c15d6c4",
+          "bytes": 36,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/semantic-diff/xml-pi-change/input-b.xml",
+          "sha256": "a31b5e38e228829b31ce845375c85b434f73484dade69bd34168f378b656aea0",
+          "bytes": 37,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "profile": "default",
+        "algorithm": "semantic"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/semantic-diff/xml-pi-change/expected.json",
+          "sha256": "9f12a84839b2b4376b77fec2c9a1df16b498c79b9bde2dba35a9cd748a7fdb8f",
+          "bytes": 1999,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/xml",
+        "operation/diff",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json semantic_diff/xml-pi-change)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "semantic-diff/xml-pi-insert",
+      "operation": "diff",
+      "spec": {
+        "standard": "canon semantic tree diff",
+        "section": "semantic tree diff result (operations, differences, statistics, matches)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/semantic-diff/xml-pi-insert/input-a.xml",
+          "sha256": "95b6b6677f2e62b38050556fad99aa5a0568ea10104205cc8cc276f4dd93549e",
+          "bytes": 21,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/semantic-diff/xml-pi-insert/input-b.xml",
+          "sha256": "3cee8ecef662ac91dae3e716ced31aabbb5ddb0e180083492bdea23c6c15d6c4",
+          "bytes": 36,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "profile": "default",
+        "algorithm": "semantic"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/semantic-diff/xml-pi-insert/expected.json",
+          "sha256": "6515768bb28ff712817b81515c7ce06dc7357fc0f05770038bdad2a1a8228b45",
+          "bytes": 1579,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/xml",
+        "operation/diff",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json semantic_diff/xml-pi-insert)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "semantic-diff/xml-reorder-siblings",
+      "operation": "diff",
+      "spec": {
+        "standard": "canon semantic tree diff",
+        "section": "semantic tree diff result (operations, differences, statistics, matches)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/semantic-diff/xml-reorder-siblings/input-a.xml",
+          "sha256": "7e6ebbb74357ba1739e401682872db41b6f5950e7a00cd764ecc25cf4fc425a2",
+          "bytes": 29,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/semantic-diff/xml-reorder-siblings/input-b.xml",
+          "sha256": "34e46fc2609a64c70513bef3df10e889fce595c1247686da3b582c1e63407c67",
+          "bytes": 29,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "profile": "default",
+        "algorithm": "semantic"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/semantic-diff/xml-reorder-siblings/expected.json",
+          "sha256": "45368c90c23cac60c6b88ffc06cc0ccb204dab77e15929a2b005d38493ac1527",
+          "bytes": 991,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/xml",
+        "operation/diff",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json semantic_diff/xml-reorder-siblings)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "semantic-diff/xml-root-rename",
+      "operation": "diff",
+      "spec": {
+        "standard": "canon semantic tree diff",
+        "section": "semantic tree diff result (operations, differences, statistics, matches)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/semantic-diff/xml-root-rename/input-a.xml",
+          "sha256": "23551dcb3411f7348fe6a603d7aaacd53fa521a6ad26dbfcd97d5bc3dd8e6d43",
+          "bytes": 15,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/semantic-diff/xml-root-rename/input-b.xml",
+          "sha256": "117294e1a79cde42dfa04071ac98db3655445281ec83b70e7d020ea8f1a9a775",
+          "bytes": 15,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "profile": "default",
+        "algorithm": "semantic"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/semantic-diff/xml-root-rename/expected.json",
+          "sha256": "3da370486c1f5809e54d10b6366b9934e86139d81ec351ccc1fd9ac510a77c77",
+          "bytes": 1475,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/xml",
+        "operation/diff",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json semantic_diff/xml-root-rename)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "semantic-diff/xml-strict-attr-order",
+      "operation": "diff",
+      "spec": {
+        "standard": "canon semantic tree diff",
+        "section": "semantic tree diff result (operations, differences, statistics, matches)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/semantic-diff/xml-strict-attr-order/input-a.xml",
+          "sha256": "323fd1f836f73499231d4ad08efdd8e69d89a09308247695d5a75dc33ac67f30",
+          "bytes": 33,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/semantic-diff/xml-strict-attr-order/input-b.xml",
+          "sha256": "b213e087161608fb3fd5e355cc54ed74c6152ca6c43d1b1f1d680f860712fbe6",
+          "bytes": 33,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "profile": "strict",
+        "algorithm": "semantic"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/semantic-diff/xml-strict-attr-order/expected.json",
+          "sha256": "b518da4e37807ddfc62c9112d096fd916c70c4a8d75c1ab22ba6e32822368fe0",
+          "bytes": 757,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/xml",
+        "operation/diff",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json semantic_diff/xml-strict-attr-order)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "semantic-diff/xml-update-text",
+      "operation": "diff",
+      "spec": {
+        "standard": "canon semantic tree diff",
+        "section": "semantic tree diff result (operations, differences, statistics, matches)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/semantic-diff/xml-update-text/input-a.xml",
+          "sha256": "874202c0e1dce78b970063efd5da7d17c4c945cc17c5ffcbe337c42bce779793",
+          "bytes": 31,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/semantic-diff/xml-update-text/input-b.xml",
+          "sha256": "98dabce39769d1f71788b84e7c4d27fcc55432feceda331ae627a0ab92b3ce3f",
+          "bytes": 31,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "profile": "default",
+        "algorithm": "semantic"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/semantic-diff/xml-update-text/expected.json",
+          "sha256": "02acf682134859fa05915adfa023abec646089db69747e2e123851c37721150c",
+          "bytes": 1640,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/xml",
+        "operation/diff",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json semantic_diff/xml-update-text)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "semantic-diff/xml-whitespace-default",
+      "operation": "diff",
+      "spec": {
+        "standard": "canon semantic tree diff",
+        "section": "semantic tree diff result (operations, differences, statistics, matches)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/semantic-diff/xml-whitespace-default/input-a.xml",
+          "sha256": "a2712de2fd6a92053c15a87da43c67e33df64396c505d4ab0b70b27465a2faac",
+          "bytes": 35,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/semantic-diff/xml-whitespace-default/input-b.xml",
+          "sha256": "119ac0d7edff32db3577fac5cedf5f900b32fd589f8b8e29c470374b024aae03",
+          "bytes": 31,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "profile": "default",
+        "algorithm": "semantic"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/semantic-diff/xml-whitespace-default/expected.json",
+          "sha256": "fc68a76b794135cb3526d6449a85dc589b8f6d284c8e9d52339d641844c53d2a",
+          "bytes": 1696,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/xml",
+        "operation/diff",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json semantic_diff/xml-whitespace-default)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "semantic-diff/xml-whitespace-spec-friendly",
+      "operation": "diff",
+      "spec": {
+        "standard": "canon semantic tree diff",
+        "section": "semantic tree diff result (operations, differences, statistics, matches)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/semantic-diff/xml-whitespace-spec-friendly/input-a.xml",
+          "sha256": "a2712de2fd6a92053c15a87da43c67e33df64396c505d4ab0b70b27465a2faac",
+          "bytes": 35,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/semantic-diff/xml-whitespace-spec-friendly/input-b.xml",
+          "sha256": "119ac0d7edff32db3577fac5cedf5f900b32fd589f8b8e29c470374b024aae03",
+          "bytes": 31,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "profile": "spec_friendly",
+        "algorithm": "semantic"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/semantic-diff/xml-whitespace-spec-friendly/expected.json",
+          "sha256": "b518da4e37807ddfc62c9112d096fd916c70c4a8d75c1ab22ba6e32822368fe0",
+          "bytes": 757,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/xml",
+        "operation/diff",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json semantic_diff/xml-whitespace-spec-friendly)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "semantic-diff/yaml-array-update",
+      "operation": "diff",
+      "spec": {
+        "standard": "canon semantic tree diff",
+        "section": "semantic tree diff result (operations, differences, statistics, matches)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/semantic-diff/yaml-array-update/input-a.yaml",
+          "sha256": "daf60f32d1a056d3ecffff4ab5f92376e5b106eb67ea7d4a9b5bbbffc8653348",
+          "bytes": 15,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/semantic-diff/yaml-array-update/input-b.yaml",
+          "sha256": "a0e6404e43f6d0012fbaa3b0bc0f29d0043d8878935f5ccedaf2b78bff7c9aaa",
+          "bytes": 15,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "profile": "default",
+        "algorithm": "semantic"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/semantic-diff/yaml-array-update/expected.json",
+          "sha256": "f35f338de80257926b13845103ced2f117515ac2a7e8c16299fc03ce238ce4e6",
+          "bytes": 2072,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/yaml",
+        "operation/diff",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json semantic_diff/yaml-array-update)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "semantic-diff/yaml-delete",
+      "operation": "diff",
+      "spec": {
+        "standard": "canon semantic tree diff",
+        "section": "semantic tree diff result (operations, differences, statistics, matches)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/semantic-diff/yaml-delete/input-a.yaml",
+          "sha256": "d02b8bb58aa82e872f709035f39b734b9f28dde0c3d305698a95d04aec594cfa",
+          "bytes": 10,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/semantic-diff/yaml-delete/input-b.yaml",
+          "sha256": "37b128c59f1f5097f73f82691cb519f1f568667faab5ced1b4ab979d36837eae",
+          "bytes": 5,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "profile": "default",
+        "algorithm": "semantic"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/semantic-diff/yaml-delete/expected.json",
+          "sha256": "6749049752dec4447d5a03a47eca9b05b2a556d6cd4d0cd485e69faeb4b9e160",
+          "bytes": 1525,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/yaml",
+        "operation/diff",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json semantic_diff/yaml-delete)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "semantic-diff/yaml-insert",
+      "operation": "diff",
+      "spec": {
+        "standard": "canon semantic tree diff",
+        "section": "semantic tree diff result (operations, differences, statistics, matches)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/semantic-diff/yaml-insert/input-a.yaml",
+          "sha256": "37b128c59f1f5097f73f82691cb519f1f568667faab5ced1b4ab979d36837eae",
+          "bytes": 5,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/semantic-diff/yaml-insert/input-b.yaml",
+          "sha256": "d02b8bb58aa82e872f709035f39b734b9f28dde0c3d305698a95d04aec594cfa",
+          "bytes": 10,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "profile": "default",
+        "algorithm": "semantic"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/semantic-diff/yaml-insert/expected.json",
+          "sha256": "2634bd0ded99fb79407d2a3c2c01bf02bfc5201273c5b1c985284bc25f749f6f",
+          "bytes": 1526,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/yaml",
+        "operation/diff",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json semantic_diff/yaml-insert)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "semantic-diff/yaml-key-reorder",
+      "operation": "diff",
+      "spec": {
+        "standard": "canon semantic tree diff",
+        "section": "semantic tree diff result (operations, differences, statistics, matches)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/semantic-diff/yaml-key-reorder/input-a.yaml",
+          "sha256": "d02b8bb58aa82e872f709035f39b734b9f28dde0c3d305698a95d04aec594cfa",
+          "bytes": 10,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/semantic-diff/yaml-key-reorder/input-b.yaml",
+          "sha256": "2ada5f19bba7d27d756007d4a5ac25e066e05cc4bea25e1618e12165beae48b6",
+          "bytes": 10,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "profile": "default",
+        "algorithm": "semantic"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/semantic-diff/yaml-key-reorder/expected.json",
+          "sha256": "01d72d7630faf266b0d247978f65e9e4468f8dcf5172e703e4091aa141bdd60c",
+          "bytes": 783,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/yaml",
+        "operation/diff",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json semantic_diff/yaml-key-reorder)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "semantic-diff/yaml-nested-update",
+      "operation": "diff",
+      "spec": {
+        "standard": "canon semantic tree diff",
+        "section": "semantic tree diff result (operations, differences, statistics, matches)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/semantic-diff/yaml-nested-update/input-a.yaml",
+          "sha256": "54023d2bcb877de6f23edb04a3bc88e51af8dd9d4410ecb50a8a793782caf7ea",
+          "bytes": 18,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/semantic-diff/yaml-nested-update/input-b.yaml",
+          "sha256": "8d126522e81ff23e8427ef1afc4ce67b0739ef864e08dfff50d6aec8bd2e0e2c",
+          "bytes": 18,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "profile": "default",
+        "algorithm": "semantic"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/semantic-diff/yaml-nested-update/expected.json",
+          "sha256": "6356d5ae48ee5f83a09326716f6996e439a69fbec9133535d381f8ef3d5c626a",
+          "bytes": 1956,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/yaml",
+        "operation/diff",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json semantic_diff/yaml-nested-update)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "semantic-diff/yaml-update",
+      "operation": "diff",
+      "spec": {
+        "standard": "canon semantic tree diff",
+        "section": "semantic tree diff result (operations, differences, statistics, matches)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/semantic-diff/yaml-update/input-a.yaml",
+          "sha256": "d02b8bb58aa82e872f709035f39b734b9f28dde0c3d305698a95d04aec594cfa",
+          "bytes": 10,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/semantic-diff/yaml-update/input-b.yaml",
+          "sha256": "d853ea06838b6ba43211bb1587a6575377f892d9402b6349e63bec15cf7159cf",
+          "bytes": 10,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "profile": "default",
+        "algorithm": "semantic"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/semantic-diff/yaml-update/expected.json",
+          "sha256": "b8fc5d565cd3abb2e6de1e6f074684ee264180a7db258f6506356b9363cf7cca",
+          "bytes": 1874,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/yaml",
+        "operation/diff",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json semantic_diff/yaml-update)"
+      },
+      "license": "BSD-2-Clause"
+    }
+  ]
+}

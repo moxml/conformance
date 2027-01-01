@@ -1,0 +1,82 @@
+{
+  "differences": [],
+  "equivalent": true,
+  "matches": [
+    {
+      "a": "/root",
+      "a_label": "root",
+      "b": "/root",
+      "b_label": "root"
+    },
+    {
+      "a": "/root/i[1]",
+      "a_label": "i",
+      "b": "/root/i[1]",
+      "b_label": "i"
+    },
+    {
+      "a": "/root/i[1]/v[1]",
+      "a_label": "v",
+      "b": "/root/i[1]/v[1]",
+      "b_label": "v"
+    },
+    {
+      "a": "/root/i[1]/v[1]/text[1]",
+      "a_label": "text",
+      "b": "/root/i[1]/v[1]/text[1]",
+      "b_label": "text"
+    },
+    {
+      "a": "/root/i[2]",
+      "a_label": "i",
+      "b": "/root/i[3]",
+      "b_label": "i"
+    },
+    {
+      "a": "/root/i[2]/v[1]",
+      "a_label": "v",
+      "b": "/root/i[3]/v[1]",
+      "b_label": "v"
+    },
+    {
+      "a": "/root/i[2]/v[1]/text[1]",
+      "a_label": "text",
+      "b": "/root/i[3]/v[1]/text[1]",
+      "b_label": "text"
+    },
+    {
+      "a": "/root/i[3]",
+      "a_label": "i",
+      "b": "/root/i[2]",
+      "b_label": "i"
+    },
+    {
+      "a": "/root/i[3]/v[1]",
+      "a_label": "v",
+      "b": "/root/i[2]/v[1]",
+      "b_label": "v"
+    },
+    {
+      "a": "/root/i[3]/v[1]/text[1]",
+      "a_label": "text",
+      "b": "/root/i[2]/v[1]/text[1]",
+      "b_label": "text"
+    }
+  ],
+  "operations": [],
+  "statistics": {
+    "hash_matches": 10,
+    "match_ratio_tree1": 1.0,
+    "match_ratio_tree2": 1.0,
+    "phases_executed": [
+      "hash_matching",
+      "similarity_matching",
+      "propagation"
+    ],
+    "propagation_matches": 0,
+    "similarity_matches": 0,
+    "total_matches": 10,
+    "tree1_nodes": 10,
+    "tree2_nodes": 10
+  }
+}

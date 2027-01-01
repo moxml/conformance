@@ -12,7 +12,7 @@
   },
   "corpus": {
     "version": "0.1.0",
-    "digest": "sha256:40566bf6707ef1b36cfd6cf36678f33bca094711b0e8619c501e2e05fce973f4"
+    "digest": "sha256:5345e818df0e1f073325f8635a310783e5afe55f3d81380d1f5c7fbd386e604e"
   },
   "summary": {
     "entries": 15,
@@ -118,9 +118,9 @@
           "jcs"
         ],
         "cases_by_family": {
-          "jcs": 81
+          "jcs": 90
         },
-        "case_count": 81,
+        "case_count": 90,
         "coverage": "covered",
         "gaps": []
       }
@@ -147,9 +147,9 @@
           "jcs"
         ],
         "cases_by_family": {
-          "jcs": 81
+          "jcs": 90
         },
-        "case_count": 81,
+        "case_count": 90,
         "coverage": "covered",
         "gaps": []
       }
@@ -244,9 +244,9 @@
           "rdfc10"
         ],
         "cases_by_family": {
-          "rdfc10": 85
+          "rdfc10": 87
         },
-        "case_count": 85,
+        "case_count": 87,
         "coverage": "covered",
         "gaps": []
       }
@@ -280,9 +280,9 @@
           "rdfc10"
         ],
         "cases_by_family": {
-          "rdfc10": 85
+          "rdfc10": 87
         },
-        "case_count": 85,
+        "case_count": 87,
         "coverage": "partial",
         "gaps": [
           "RDF 1.2 triple terms, reifiers and RDF-star are not covered; rdfc10 covers RDFC-1.0 over RDF 1.1 datasets"

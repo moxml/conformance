@@ -1,0 +1,118 @@
+{
+  "differences": [
+    {
+      "attributes_after": {
+        "key": "v",
+        "type": "integer"
+      },
+      "attributes_before": {
+        "key": "v",
+        "type": "integer"
+      },
+      "dimension": "text_content",
+      "normative": true,
+      "path": "/object[0]/array[0]/object[1]/value[1]",
+      "reason": "Text content changed: \"2\" → \"3\"",
+      "serialized_after": "",
+      "serialized_before": ""
+    }
+  ],
+  "equivalent": false,
+  "matches": [
+    {
+      "a": "/object",
+      "a_label": "object",
+      "b": "/object",
+      "b_label": "object"
+    },
+    {
+      "a": "/object/array[1]",
+      "a_label": "array",
+      "b": "/object/array[1]",
+      "b_label": "array"
+    },
+    {
+      "a": "/object/array[1]/object[1]",
+      "a_label": "object",
+      "b": "/object/array[1]/object[1]",
+      "b_label": "object"
+    },
+    {
+      "a": "/object/array[1]/object[1]/value[1]",
+      "a_label": "value",
+      "b": "/object/array[1]/object[1]/value[1]",
+      "b_label": "value"
+    },
+    {
+      "a": "/object/array[1]/object[1]/value[2]",
+      "a_label": "value",
+      "b": "/object/array[1]/object[1]/value[2]",
+      "b_label": "value"
+    },
+    {
+      "a": "/object/array[1]/object[2]",
+      "a_label": "object",
+      "b": "/object/array[1]/object[2]",
+      "b_label": "object"
+    },
+    {
+      "a": "/object/array[1]/object[2]/value[1]",
+      "a_label": "value",
+      "b": "/object/array[1]/object[2]/value[1]",
+      "b_label": "value"
+    },
+    {
+      "a": "/object/array[1]/object[2]/value[2]",
+      "a_label": "value",
+      "b": "/object/array[1]/object[2]/value[2]",
+      "b_label": "value"
+    }
+  ],
+  "operations": [
+    {
+      "changes": {
+        "value": {
+          "new": "3",
+          "old": "2"
+        }
+      },
+      "new_content": "<value> [key=\"v\" type=\"integer\"] \"3\"",
+      "node1": {
+        "attributes": {
+          "key": "v",
+          "type": "integer"
+        },
+        "label": "value",
+        "path": "/object/array[1]/object[2]/value[2]",
+        "value": "2"
+      },
+      "node2": {
+        "attributes": {
+          "key": "v",
+          "type": "integer"
+        },
+        "label": "value",
+        "path": "/object/array[1]/object[2]/value[2]",
+        "value": "3"
+      },
+      "old_content": "<value> [key=\"v\" type=\"integer\"] \"2\"",
+      "path": "/object/array[1]/object[2]/value[2]",
+      "type": "update"
+    }
+  ],
+  "statistics": {
+    "hash_matches": 7,
+    "match_ratio_tree1": 1.0,
+    "match_ratio_tree2": 1.0,
+    "phases_executed": [
+      "hash_matching",
+      "similarity_matching",
+      "propagation"
+    ],
+    "propagation_matches": 1,
+    "similarity_matches": 0,
+    "total_matches": 8,
+    "tree1_nodes": 8,
+    "tree2_nodes": 8
+  }
+}

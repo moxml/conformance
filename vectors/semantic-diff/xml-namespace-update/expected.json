@@ -1,0 +1,88 @@
+{
+  "differences": [
+    {
+      "attributes_after": {
+        "k": "2"
+      },
+      "attributes_before": {
+        "k": "1"
+      },
+      "dimension": "attribute_values",
+      "normative": true,
+      "path": "/r[0]/{urn:x}a[0]",
+      "reason": "Attributes differ (Changed: k=\"1\" → \"2\")",
+      "serialized_after": "<a k=\"2\">v</a>",
+      "serialized_before": "<a k=\"1\">v</a>"
+    }
+  ],
+  "equivalent": false,
+  "matches": [
+    {
+      "a": "/r",
+      "a_label": "r",
+      "b": "/r",
+      "b_label": "r"
+    },
+    {
+      "a": "/r/{urn:x}a[1]",
+      "a_label": "{urn:x}a",
+      "b": "/r/{urn:x}a[1]",
+      "b_label": "{urn:x}a"
+    },
+    {
+      "a": "/r/{urn:x}a[1]/text[1]",
+      "a_label": "text",
+      "b": "/r/{urn:x}a[1]/text[1]",
+      "b_label": "text"
+    }
+  ],
+  "operations": [
+    {
+      "changes": {
+        "attributes": {
+          "new": {
+            "k": "2"
+          },
+          "old": {
+            "k": "1"
+          }
+        }
+      },
+      "new_content": "<{urn:x}a> [k=\"2\"] (1 children)",
+      "node1": {
+        "attributes": {
+          "k": "1"
+        },
+        "label": "{urn:x}a",
+        "path": "/r/{urn:x}a[1]",
+        "value": null
+      },
+      "node2": {
+        "attributes": {
+          "k": "2"
+        },
+        "label": "{urn:x}a",
+        "path": "/r/{urn:x}a[1]",
+        "value": null
+      },
+      "old_content": "<{urn:x}a> [k=\"1\"] (1 children)",
+      "path": "/r/{urn:x}a[1]",
+      "type": "update"
+    }
+  ],
+  "statistics": {
+    "hash_matches": 1,
+    "match_ratio_tree1": 1.0,
+    "match_ratio_tree2": 1.0,
+    "phases_executed": [
+      "hash_matching",
+      "similarity_matching",
+      "propagation"
+    ],
+    "propagation_matches": 0,
+    "similarity_matches": 2,
+    "total_matches": 3,
+    "tree1_nodes": 3,
+    "tree2_nodes": 3
+  }
+}

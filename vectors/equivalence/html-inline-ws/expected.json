@@ -1,0 +1,9 @@
+{
+  "content_only": true,
+  "default": true,
+  "html4": true,
+  "html5": true,
+  "rendered": true,
+  "spec_friendly": true,
+  "strict": false
+}

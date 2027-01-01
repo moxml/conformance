@@ -1,0 +1,20 @@
+{
+  "differences": [
+    {
+      "code": "missing_hash_key",
+      "dimension": null,
+      "path": "c"
+    },
+    {
+      "code": "missing_hash_key",
+      "dimension": null,
+      "path": "d"
+    },
+    {
+      "code": "unequal_primitives",
+      "dimension": null,
+      "path": "b"
+    }
+  ],
+  "equivalent": false
+}

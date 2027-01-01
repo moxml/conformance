@@ -1,0 +1,10 @@
+{
+  "differences": [
+    {
+      "code": "unequal_types",
+      "dimension": null,
+      "path": "a"
+    }
+  ],
+  "equivalent": false
+}

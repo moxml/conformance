@@ -1309,6 +1309,132 @@
       "compare": "digest"
     },
     {
+      "id": "jcs/empty-array",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "cross-runtime conformance ledger (conformance.json jcs/empty-array)",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/jcs/empty-array/input.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "bytes": 2,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/jcs/empty-array/expected.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "bytes": 2,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json jcs/empty-array)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "jcs/empty-object",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "cross-runtime conformance ledger (conformance.json jcs/empty-object)",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/jcs/empty-object/input.json",
+          "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "bytes": 2,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/jcs/empty-object/expected.json",
+          "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "bytes": 2,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json jcs/empty-object)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "jcs/escapes",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "cross-runtime conformance ledger (conformance.json jcs/escapes)",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/jcs/escapes/input.json",
+          "sha256": "0e3951ce62559311a9898cb3abe9a24627db8ee4726f71304a44d90897ee87f5",
+          "bytes": 129,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/jcs/escapes/expected.json",
+          "sha256": "ef30e9cf5f2974ce94e74874ee3488fe3c76c980b9af1afe7a9e7cb0e8129698",
+          "bytes": 124,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json jcs/escapes)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
       "id": "jcs/escaping-json-stringify-set",
       "operation": "canonicalize",
       "spec": {
@@ -1565,6 +1691,132 @@
       },
       "license": "BSD-2-Clause",
       "notes": "source kind: canonicalize"
+    },
+    {
+      "id": "jcs/idempotent-1",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "cross-runtime conformance ledger (conformance.json jcs/idempotent-1)",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/jcs/idempotent-1/input.json",
+          "sha256": "c7f5ca67a0fda11469ad7f504d5cbbff48fbb88fa6e8fd2dd34b585933e6f170",
+          "bytes": 37,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/jcs/idempotent-1/expected.json",
+          "sha256": "c7f5ca67a0fda11469ad7f504d5cbbff48fbb88fa6e8fd2dd34b585933e6f170",
+          "bytes": 37,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json jcs/idempotent-1)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "jcs/idempotent-2",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "cross-runtime conformance ledger (conformance.json jcs/idempotent-2)",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/jcs/idempotent-2/input.json",
+          "sha256": "a615eeaee21de5179de080de8c3052c8da901138406ba71c38c032845f7d54f4",
+          "bytes": 7,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/jcs/idempotent-2/expected.json",
+          "sha256": "a615eeaee21de5179de080de8c3052c8da901138406ba71c38c032845f7d54f4",
+          "bytes": 7,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json jcs/idempotent-2)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "jcs/idempotent-3",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "cross-runtime conformance ledger (conformance.json jcs/idempotent-3)",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/jcs/idempotent-3/input.json",
+          "sha256": "51f4add153c47c8b3a15161b8ee9a791adc104e6ad0f0b1ad8620941644d2da2",
+          "bytes": 50,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/jcs/idempotent-3/expected.json",
+          "sha256": "aec7ba3d270a92006f2077bb65a20445a20493386cfb7e3bca5f416c5d2b5d6c",
+          "bytes": 50,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json jcs/idempotent-3)"
+      },
+      "license": "BSD-2-Clause"
     },
     {
       "id": "jcs/key-order-empty-prefix",
@@ -2130,6 +2382,90 @@
       "license": "BSD-2-Clause",
       "notes": "source kind: canonicalize_number",
       "normalization": "input.bits is the big-endian IEEE 754 binary64 bit pattern; the canonical output is its ECMA-262 Number::toString serialization"
+    },
+    {
+      "id": "jcs/numbers",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "cross-runtime conformance ledger (conformance.json jcs/numbers)",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/jcs/numbers/input.json",
+          "sha256": "5b9d29c904c2b4f349aa268b1ec63ec6b047ee155bee956163a7fed991589c28",
+          "bytes": 130,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/jcs/numbers/expected.json",
+          "sha256": "fec98fda381d037fb1979467217f89397d63eec155c9fcb57a762ac3b90fdcf3",
+          "bytes": 126,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json jcs/numbers)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "jcs/pi-key",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "cross-runtime conformance ledger (conformance.json jcs/pi-key)",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/jcs/pi-key/input.json",
+          "sha256": "7f4bb85c2cfb7aa8b96427739f4269278e45a7b88f0f60ecb354bc14cd67e5e8",
+          "bytes": 14,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/jcs/pi-key/expected.json",
+          "sha256": "e40c3d724355675ffb85880cf221bf726369a7d6a08dabfedc72173259b24888",
+          "bytes": 14,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json jcs/pi-key)"
+      },
+      "license": "BSD-2-Clause"
     },
     {
       "id": "jcs/power-of-two-half",
@@ -3276,6 +3612,48 @@
       "notes": "source kind: refuse_json"
     },
     {
+      "id": "jcs/rfc8785-example",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "cross-runtime conformance ledger (conformance.json jcs/rfc8785-example)",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/jcs/rfc8785-example/input.json",
+          "sha256": "2942ffd5a38c4621988dcfb571a18bb4b719140a79ab507a96f0aabe86d6d5e3",
+          "bytes": 182,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/jcs/rfc8785-example/expected.json",
+          "sha256": "2d5e01a318d0f0879ab568c4be289c8b1f64ef8921a53c6277d5e069978baacb",
+          "bytes": 118,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json jcs/rfc8785-example)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
       "id": "jcs/utf16-astral-before-e000",
       "operation": "canonicalize",
       "spec": {
@@ -3491,5 +3869,5 @@
       "notes": "source kind: canonicalize"
     }
   ],
-  "description": "JSON Canonicalization Scheme vectors (RFC 8785 + OSTERA TS 1000 v1.0) migrated from the shared canon/canon-rs jcs_vectors fixture file (moxml/conformance#2)."
+  "description": "JSON Canonicalization Scheme vectors (RFC 8785 + OSTERA TS 1000 v1.0) migrated from the shared canon/canon-rs jcs_vectors fixture file (moxml/conformance#2). Includes the 10 cross-runtime ledger canonical rows (moxml/conformance#2); the ledger refusal rows are already carried by the jcs/refuse-* and hazard cases."
 }

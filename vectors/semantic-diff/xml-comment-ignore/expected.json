@@ -1,0 +1,40 @@
+{
+  "differences": [],
+  "equivalent": true,
+  "matches": [
+    {
+      "a": "/root",
+      "a_label": "root",
+      "b": "/root",
+      "b_label": "root"
+    },
+    {
+      "a": "/root/a[1]",
+      "a_label": "a",
+      "b": "/root/a[1]",
+      "b_label": "a"
+    },
+    {
+      "a": "/root/a[1]/text[1]",
+      "a_label": "text",
+      "b": "/root/a[1]/text[1]",
+      "b_label": "text"
+    }
+  ],
+  "operations": [],
+  "statistics": {
+    "hash_matches": 3,
+    "match_ratio_tree1": 1.0,
+    "match_ratio_tree2": 1.0,
+    "phases_executed": [
+      "hash_matching",
+      "similarity_matching",
+      "propagation"
+    ],
+    "propagation_matches": 0,
+    "similarity_matches": 0,
+    "total_matches": 3,
+    "tree1_nodes": 3,
+    "tree2_nodes": 3
+  }
+}

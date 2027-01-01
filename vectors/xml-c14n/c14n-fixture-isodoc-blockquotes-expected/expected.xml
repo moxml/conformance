@@ -1,0 +1,12 @@
+<iso-standard xmlns="http://riboseinc.com/isoxml" type="presentation"><preface><clause displayorder="1" id="_" type="toc"><fmt-title depth="1" id="_">Table of contents</fmt-title></clause><foreword displayorder="2" id="fwd"><title id="_">Foreword</title><fmt-title depth="1" id="_"><semx element="title" source="_">Foreword</semx></fmt-title><quote id="_"><source bibitemid="ISO7301" citeas="ISO 7301:2011" id="_" type="inline"><locality type="clause"><referenceFrom>1</referenceFrom></locality></source><author id="_">ISO</author><p id="_">
+               This International Standard gives the minimum specifications for rice (
+               <em>Oryza sativa</em>
+               L.) which is subject to international trade. It is applicable to the following types: husked rice and milled rice, parboiled or not, intended for direct human consumption. It is neither applicable to other products derived from rice, nor to waxy rice (glutinous rice).
+            </p><attribution><p>
+                  —
+                  <semx element="author" source="_">ISO</semx>
+                  ,
+                  <semx element="source" source="_"><fmt-eref bibitemid="ISO7301" citeas="ISO 7301:2011" type="inline"><locality type="clause"><referenceFrom>1</referenceFrom></locality>
+                        ISO 7301:2011, Clause 1
+                     </fmt-eref></semx>
+               </p></attribution></quote></foreword></preface></iso-standard>

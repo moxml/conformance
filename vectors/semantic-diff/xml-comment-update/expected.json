@@ -1,0 +1,82 @@
+{
+  "differences": [
+    {
+      "attributes_after": {},
+      "attributes_before": {},
+      "dimension": "comments",
+      "normative": true,
+      "path": "/root[0]/comment[0]",
+      "reason": "Text content changed: \" hi \" → \" bye \"",
+      "serialized_after": "<!-- bye -->",
+      "serialized_before": "<!-- hi -->"
+    }
+  ],
+  "equivalent": false,
+  "matches": [
+    {
+      "a": "/root",
+      "a_label": "root",
+      "b": "/root",
+      "b_label": "root"
+    },
+    {
+      "a": "/root/a[1]",
+      "a_label": "a",
+      "b": "/root/a[1]",
+      "b_label": "a"
+    },
+    {
+      "a": "/root/a[1]/text[1]",
+      "a_label": "text",
+      "b": "/root/a[1]/text[1]",
+      "b_label": "text"
+    },
+    {
+      "a": "/root/comment[1]",
+      "a_label": "comment",
+      "b": "/root/comment[1]",
+      "b_label": "comment"
+    }
+  ],
+  "operations": [
+    {
+      "changes": {
+        "value": {
+          "new": " bye ",
+          "old": " hi "
+        }
+      },
+      "new_content": "<comment> \" bye \"",
+      "node1": {
+        "attributes": {},
+        "label": "comment",
+        "path": "/root/comment[1]",
+        "value": " hi "
+      },
+      "node2": {
+        "attributes": {},
+        "label": "comment",
+        "path": "/root/comment[1]",
+        "value": " bye "
+      },
+      "old_content": "<comment> \" hi \"",
+      "path": "/root/comment[1]",
+      "type": "update"
+    }
+  ],
+  "statistics": {
+    "hash_matches": 3,
+    "match_ratio_tree1": 1.0,
+    "match_ratio_tree2": 1.0,
+    "phases_executed": [
+      "hash_matching",
+      "similarity_matching",
+      "propagation"
+    ],
+    "propagation_matches": 1,
+    "similarity_matches": 0,
+    "total_matches": 4,
+    "tree1_nodes": 4,
+    "tree2_nodes": 4
+  }
+}

@@ -1,0 +1,606 @@
+{
+  "schema": "moxml-conformance-manifest/1",
+  "family": "diffs",
+  "corpus_version": "0.1.0",
+  "title": "Structured document differences (JSON and YAML comparison profiles)",
+  "description": "Cross-runtime structured-diff vectors migrated from the canon conformance ledger (moxml/conformance#2): 7 JSON and 5 YAML comparison rows pinning the equivalent flag and the ordered (path, code, dimension) difference list.",
+  "spec": {
+    "standard": "canon structured diff",
+    "section": "comparison profile difference list (path, code, dimension)",
+    "url": "https://github.com/moxml/canon"
+  },
+  "provenance": {
+    "source": "canon cross-runtime contract vectors (conformance.json json_diffs, yaml_diffs)"
+  },
+  "license": "BSD-2-Clause",
+  "cases": [
+    {
+      "id": "diffs/json-array",
+      "operation": "diff",
+      "spec": {
+        "standard": "canon structured diff",
+        "section": "comparison profile difference list (path, code, dimension)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/diffs/json-array/input-a.json",
+          "sha256": "a615eeaee21de5179de080de8c3052c8da901138406ba71c38c032845f7d54f4",
+          "bytes": 7,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/diffs/json-array/input-b.json",
+          "sha256": "48dd67e2d74b9c9122da6de042a13983745bc424ca6322fe235eacbc50a08a83",
+          "bytes": 7,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "profile": "default"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/diffs/json-array/expected.json",
+          "sha256": "cc6baf128fe3c74ea9d3072a20d0433d05abd5ffdf48ab67b6433975318da3a1",
+          "bytes": 143,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/json",
+        "operation/diff",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json json_diffs/array)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "diffs/json-key-order-strict",
+      "operation": "diff",
+      "spec": {
+        "standard": "canon structured diff",
+        "section": "comparison profile difference list (path, code, dimension)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/diffs/json-key-order-strict/input-a.json",
+          "sha256": "43258cff783fe7036d8a43033f830adfc60ec037382473548ac742b888292777",
+          "bytes": 13,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/diffs/json-key-order-strict/input-b.json",
+          "sha256": "3fb75453225c732a76b7899ea2096dda1455189c89817239732182f73fe5a09f",
+          "bytes": 13,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "profile": "strict"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/diffs/json-key-order-strict/expected.json",
+          "sha256": "1235ae29395b1916770c11ffec8ea3e752ea6573ceaf5723cceebea747de33c2",
+          "bytes": 155,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/json",
+        "operation/diff",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json json_diffs/key-order-strict)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "diffs/json-missing",
+      "operation": "diff",
+      "spec": {
+        "standard": "canon structured diff",
+        "section": "comparison profile difference list (path, code, dimension)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/diffs/json-missing/input-a.json",
+          "sha256": "6e29412a2c54223e32ff910e87e9ec985ab91bb82e32ead77cb310659f94973a",
+          "bytes": 31,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/diffs/json-missing/input-b.json",
+          "sha256": "c4c00ed90c30fc4552af50ac4b1b47b19bbd5627128dbd8432f3260cc8d97150",
+          "bytes": 16,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "profile": "default"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/diffs/json-missing/expected.json",
+          "sha256": "674294553c0621562a29c7a4372db15a484eb580d90746cefe995a572707660d",
+          "bytes": 142,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/json",
+        "operation/diff",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json json_diffs/missing)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "diffs/json-multi",
+      "operation": "diff",
+      "spec": {
+        "standard": "canon structured diff",
+        "section": "comparison profile difference list (path, code, dimension)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/diffs/json-multi/input-a.json",
+          "sha256": "e6a3385fb77c287a712e7f406a451727f0625041823ecf23bea7ef39b2e39805",
+          "bytes": 19,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/diffs/json-multi/input-b.json",
+          "sha256": "158f32c2a8fbf0275aadd00ca3592cf53078eff71e2c747c999cf53e2de1a7e0",
+          "bytes": 19,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "profile": "default"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/diffs/json-multi/expected.json",
+          "sha256": "7388b734614abeddf3fff156e5617402317bf3c517374d68acd2554fb63767e1",
+          "bytes": 321,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/json",
+        "operation/diff",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json json_diffs/multi)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "diffs/json-nested",
+      "operation": "diff",
+      "spec": {
+        "standard": "canon structured diff",
+        "section": "comparison profile difference list (path, code, dimension)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/diffs/json-nested/input-a.json",
+          "sha256": "9a6cf8d2196cd66cf51f6cf8cac87113874b183f23f03d4958922dff12ec4ee9",
+          "bytes": 21,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/diffs/json-nested/input-b.json",
+          "sha256": "9c7995656f5aaabd7127d300c82abcfe74cd4a2ee012f7f161b7f492c24824a8",
+          "bytes": 21,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "profile": "default"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/diffs/json-nested/expected.json",
+          "sha256": "32534dafee73c013bfbecb2134d197f642d3aa70b3bba016eff2c56352ab5dd9",
+          "bytes": 151,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/json",
+        "operation/diff",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json json_diffs/nested)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "diffs/json-type",
+      "operation": "diff",
+      "spec": {
+        "standard": "canon structured diff",
+        "section": "comparison profile difference list (path, code, dimension)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/diffs/json-type/input-a.json",
+          "sha256": "015abd7f5cc57a2dd94b7590f04ad8084273905ee33ec5cebeae62276a97f862",
+          "bytes": 7,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/diffs/json-type/input-b.json",
+          "sha256": "9afeb0f2b203f254312ec8ded441d0318b7c34c57f8695ede42d2215a30c0960",
+          "bytes": 9,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "profile": "default"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/diffs/json-type/expected.json",
+          "sha256": "d8930aa6c418497cb3d53c539e62453a08370ff6885ec0159f461fc4beda066b",
+          "bytes": 136,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/json",
+        "operation/diff",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json json_diffs/type)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "diffs/json-value",
+      "operation": "diff",
+      "spec": {
+        "standard": "canon structured diff",
+        "section": "comparison profile difference list (path, code, dimension)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/diffs/json-value/input-a.json",
+          "sha256": "dfada72ccc2244e8c7aef8f0dbe7c026a6553bc5bda3f7654f3d0b94dd51a23b",
+          "bytes": 16,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/diffs/json-value/input-b.json",
+          "sha256": "711db6965d4867a7c0f6f20864ae49896b97ba3616a9aa53b536a773468f662e",
+          "bytes": 16,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "profile": "default"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/diffs/json-value/expected.json",
+          "sha256": "b003ec36c1c81146460c7bcff298e720790b30f8a2a2bde3aac5894d3e4d3131",
+          "bytes": 143,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/json",
+        "operation/diff",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json json_diffs/value)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "diffs/yaml-array",
+      "operation": "diff",
+      "spec": {
+        "standard": "canon structured diff",
+        "section": "comparison profile difference list (path, code, dimension)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/diffs/yaml-array/input-a.yaml",
+          "sha256": "084a614c428e278d8689b954eb2ad1da2be517572897f01fd7bff9aa95f66443",
+          "bytes": 11,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/diffs/yaml-array/input-b.yaml",
+          "sha256": "4a496e8877495c1eee1d17a9e51808371b6a1f6ff179782f67c07ce6ecc9a930",
+          "bytes": 11,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "profile": "default"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/diffs/yaml-array/expected.json",
+          "sha256": "cc6baf128fe3c74ea9d3072a20d0433d05abd5ffdf48ab67b6433975318da3a1",
+          "bytes": 143,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/yaml",
+        "operation/diff",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json yaml_diffs/array)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "diffs/yaml-key-order-strict",
+      "operation": "diff",
+      "spec": {
+        "standard": "canon structured diff",
+        "section": "comparison profile difference list (path, code, dimension)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/diffs/yaml-key-order-strict/input-a.yaml",
+          "sha256": "9cb0e8763a801fa766f48b03c6ab7f104e9f529d1f99c1b644b9d67a460d8d90",
+          "bytes": 9,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/diffs/yaml-key-order-strict/input-b.yaml",
+          "sha256": "f2066d9cb132784c617229b413b71435d373d71db6b7d29c0573b5e619b2e743",
+          "bytes": 9,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "profile": "strict"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/diffs/yaml-key-order-strict/expected.json",
+          "sha256": "1235ae29395b1916770c11ffec8ea3e752ea6573ceaf5723cceebea747de33c2",
+          "bytes": 155,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/yaml",
+        "operation/diff",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json yaml_diffs/key-order-strict)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "diffs/yaml-missing",
+      "operation": "diff",
+      "spec": {
+        "standard": "canon structured diff",
+        "section": "comparison profile difference list (path, code, dimension)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/diffs/yaml-missing/input-a.yaml",
+          "sha256": "ee361523db84a7835fc0e7fa3354dce237cd868efe9cc18af77346df11e4d82c",
+          "bytes": 23,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/diffs/yaml-missing/input-b.yaml",
+          "sha256": "a61bd79eb4cf56e2e6d8ed92858d0bbe53abd5eb792d5b7c043eff4efbd0dd59",
+          "bytes": 11,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "profile": "default"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/diffs/yaml-missing/expected.json",
+          "sha256": "674294553c0621562a29c7a4372db15a484eb580d90746cefe995a572707660d",
+          "bytes": 142,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/yaml",
+        "operation/diff",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json yaml_diffs/missing)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "diffs/yaml-nested",
+      "operation": "diff",
+      "spec": {
+        "standard": "canon structured diff",
+        "section": "comparison profile difference list (path, code, dimension)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/diffs/yaml-nested/input-a.yaml",
+          "sha256": "cc7518fb8eaa0c487e8ebfc762774a254f5fa15f1338aadaa5ec8f727565b47f",
+          "bytes": 17,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/diffs/yaml-nested/input-b.yaml",
+          "sha256": "f60e4ca8d47d3c4cbbaf58026077ecf53ba7d898d2d410308e7aee89ec03f3fc",
+          "bytes": 17,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "profile": "default"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/diffs/yaml-nested/expected.json",
+          "sha256": "32534dafee73c013bfbecb2134d197f642d3aa70b3bba016eff2c56352ab5dd9",
+          "bytes": 151,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/yaml",
+        "operation/diff",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json yaml_diffs/nested)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "diffs/yaml-value",
+      "operation": "diff",
+      "spec": {
+        "standard": "canon structured diff",
+        "section": "comparison profile difference list (path, code, dimension)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/diffs/yaml-value/input-a.yaml",
+          "sha256": "b4262375d62cf5f644be149ac303534da3713d7f6a54b94fd51f961e5d36ff07",
+          "bytes": 11,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/diffs/yaml-value/input-b.yaml",
+          "sha256": "c80974ff0879112789e2b4df024d75e795f61938f10a54ea6cf52214f5f84b34",
+          "bytes": 11,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "profile": "default"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/diffs/yaml-value/expected.json",
+          "sha256": "b003ec36c1c81146460c7bcff298e720790b30f8a2a2bde3aac5894d3e4d3131",
+          "bytes": 143,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/yaml",
+        "operation/diff",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json yaml_diffs/value)"
+      },
+      "license": "BSD-2-Clause"
+    }
+  ]
+}

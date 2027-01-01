@@ -1,0 +1,94 @@
+{
+  "differences": [
+    {
+      "attributes_after": {},
+      "attributes_before": {},
+      "dimension": "text_content",
+      "normative": true,
+      "path": "/root[0]/p[0]/b[0]/b/text()[0]",
+      "reason": "Text content changed: \"world\" → \"there\"",
+      "serialized_after": "there",
+      "serialized_before": "world"
+    }
+  ],
+  "equivalent": false,
+  "matches": [
+    {
+      "a": "/root",
+      "a_label": "root",
+      "b": "/root",
+      "b_label": "root"
+    },
+    {
+      "a": "/root/p[1]",
+      "a_label": "p",
+      "b": "/root/p[1]",
+      "b_label": "p"
+    },
+    {
+      "a": "/root/p[1]/b[1]",
+      "a_label": "b",
+      "b": "/root/p[1]/b[1]",
+      "b_label": "b"
+    },
+    {
+      "a": "/root/p[1]/b[1]/text[1]",
+      "a_label": "text",
+      "b": "/root/p[1]/b[1]/text[1]",
+      "b_label": "text"
+    },
+    {
+      "a": "/root/p[1]/text[1]",
+      "a_label": "text",
+      "b": "/root/p[1]/text[1]",
+      "b_label": "text"
+    },
+    {
+      "a": "/root/p[1]/text[2]",
+      "a_label": "text",
+      "b": "/root/p[1]/text[2]",
+      "b_label": "text"
+    }
+  ],
+  "operations": [
+    {
+      "changes": {
+        "value": {
+          "new": "there",
+          "old": "world"
+        }
+      },
+      "new_content": "<text> \"there\"",
+      "node1": {
+        "attributes": {},
+        "label": "text",
+        "path": "/root/p[1]/b[1]/text[1]",
+        "value": "world"
+      },
+      "node2": {
+        "attributes": {},
+        "label": "text",
+        "path": "/root/p[1]/b[1]/text[1]",
+        "value": "there"
+      },
+      "old_content": "<text> \"world\"",
+      "path": "/root/p[1]/b[1]/text[1]",
+      "type": "update"
+    }
+  ],
+  "statistics": {
+    "hash_matches": 4,
+    "match_ratio_tree1": 1.0,
+    "match_ratio_tree2": 1.0,
+    "phases_executed": [
+      "hash_matching",
+      "similarity_matching",
+      "propagation"
+    ],
+    "propagation_matches": 1,
+    "similarity_matches": 1,
+    "total_matches": 6,
+    "tree1_nodes": 6,
+    "tree2_nodes": 6
+  }
+}
