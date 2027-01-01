@@ -90,11 +90,11 @@
       "consumer_repo": "moxml/canon-rs",
       "dependency": "yeptris-rs",
       "dependency_package": "yeptris",
-      "dependency_version": "0.6.128",
+      "dependency_version": "0.6.129",
       "kind": "cargo-dependency",
       "policy": "range-satisfied-by-current",
       "file": "Cargo.toml",
-      "snippet": "yeptris = \"0.6.128\""
+      "snippet": "yeptris = \"0.6.129\""
     },
     {
       "id": "canon-rs-teptris",
@@ -126,11 +126,11 @@
       "consumer_repo": "moxml/moxml-rs",
       "dependency": "yeptris-rs",
       "dependency_package": "yeptris",
-      "dependency_version": "0.6.128",
+      "dependency_version": "0.6.129",
       "kind": "cargo-dependency",
       "policy": "range-satisfied-by-current",
       "file": "Cargo.toml",
-      "snippet": "yeptris = \"0.6.128\""
+      "snippet": "yeptris = \"0.6.129\""
     },
     {
       "id": "moxml-rs-teptris",
