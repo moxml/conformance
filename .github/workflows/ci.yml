@@ -35,6 +35,23 @@ jobs:
       - name: Validate corpus.json, manifests, vectors and hashes
         run: python3 tools/conformance_runner.py validate --require-schema
 
+  horizon:
+    name: Standards horizon registry and coverage
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install jsonschema
+        run: python3 -m pip install jsonschema
+      - name: Validate the registry and check generated coverage/docs are current
+        run: python3 tools/generate_horizon_coverage.py --check --require-schema
+      - name: Horizon generator unit tests
+        env:
+          PYTHONPATH: tools
+        run: python3 -m unittest discover -s tools/tests -p 'test_horizon.py' -v
+
   runner:
     name: Runner unit tests
     runs-on: ubuntu-latest

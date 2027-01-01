@@ -20,15 +20,22 @@ moxml/conformance#1 (bootstrap), #2 (migration and consumer pinning),
 corpus.json                      corpus index: version, families, counts
 manifests/<family>.json          one vector manifest per family
 vectors/<family>/<case>/         raw input and expected bytes, one dir per case
+registry/
+  standards-horizon.json         standards-horizon registry (moxml/conformance#4)
+  standards-horizon.coverage.json generated coverage report (do not edit)
+docs/standards-horizon.md        generated standards-horizon page (do not edit)
+docs/standards-horizon-review.md quarterly review process
 schema/
   corpus-index.schema.json       JSON Schema (draft 2020-12) for corpus.json
   vector-manifest.schema.json    JSON Schema (draft 2020-12) for manifests
   conformance-report.schema.json JSON Schema (draft 2020-12) for reports
+  standards-horizon.schema.json  JSON Schema (draft 2020-12) for the horizon registry
 tools/
   conformance_runner.py          reference runner (stdlib-only Python 3.9+)
   verify_report.py               report verification and release-gate check
+  generate_horizon_coverage.py   horizon coverage/docs generator + cross-check
   adapters/canon_ruby.rb         reference adapter over the Ruby canon gem
-  tests/                         runner unit tests (unittest)
+  tests/                         runner and registry unit tests (unittest)
 .github/workflows/ci.yml         schema validation, unit tests, reference run
 .github/workflows/release.yml    tag-triggered corpus release
 ```
@@ -53,6 +60,48 @@ python3 tools/verify_report.py conformance-report.json --corpus . --strict
 The runner needs no third-party packages (Python 3.9+ standard library
 only). `jsonschema` is installed in CI and recommended locally for schema
 validation.
+
+## Registries
+
+### Standards horizon (`registry/standards-horizon.json`)
+
+The standards-horizon registry is the single source of truth for 2027
+standards versions, publication status, enforcement deadlines and corpus
+coverage (moxml/conformance#4). Roadmaps, corpus coverage, tests and the
+website (moxml/moxml.github.io#78) read it instead of hard-coded dates.
+
+Each entry carries `id`, `family`, `standard`, `version`, `status`,
+`publication_date`, `target_date`, `deadlines[]` (`date`, `kind`,
+`jurisdiction`, `note`), `jurisdictions`, `url`, `corpus` (`families`,
+`coverage`, `gaps`), `owner` and `last_reviewed`. The schema is
+`schema/standards-horizon.schema.json`.
+
+`tools/generate_horizon_coverage.py` cross-checks every entry's declared
+coverage against the corpus manifests and regenerates the derived
+artifacts:
+
+```bash
+python3 tools/generate_horizon_coverage.py --require-schema   # regenerate
+python3 tools/generate_horizon_coverage.py --check --require-schema
+```
+
+- `registry/standards-horizon.coverage.json` — machine-readable coverage
+  report (`moxml-standards-horizon-coverage/1`): per-entry case counts by
+  family, computed coverage, gaps, sorted deadlines, plus the corpus
+  version/digest it was computed against.
+- `docs/standards-horizon.md` — generated human-readable view.
+- Never edit the generated files by hand; CI fails on drift.
+
+Coverage is computed, not asserted: `covered` means the listed corpus
+families carry cases and no gaps are declared; `partial` means cases
+exist but gaps are declared; `none` means no listed family or no cases.
+A declared `corpus.coverage` that disagrees with the computation is an
+error.
+
+**Quarterly review.** The review cadence is quarterly; `review.
+next_review_due` in the registry is a hard CI gate — generation fails
+when the date passes until the review is performed and the review block
+advanced. The full procedure is in `docs/standards-horizon-review.md`.
 
 ## Vector model
 
