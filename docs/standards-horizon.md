@@ -12,7 +12,7 @@ Single source: `registry/standards-horizon.json` (moxml/conformance#4). Coverage
 - Next review due: 2027-04-01
 - Owner: moxml conformance maintainers
 - Process: `docs/standards-horizon-review.md`
-- Corpus: version 0.1.0, digest `sha256:739873d485f4e4fb978dbddaf1fb1b9c2251ccfd49f5453e9b42c792738cb186`
+- Corpus: version 0.1.0, digest `sha256:f3a1dbb5c13f1cb419d6fc6b17554cd36a6c1a3fcaf7fea17f920615bb5add1b`
 
 ## Coverage summary
 
@@ -29,8 +29,8 @@ Coverage is defined by the registry generator: *covered* = the listed corpus fam
 
 | Entry | Family | Standard | Version | Status | Publication | Target | Corpus families | Cases | Coverage |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [`rfc-8785-jcs`](https://www.rfc-editor.org/rfc/rfc8785) | canonicalization | RFC 8785 | RFC 8785 (June 2020) | superseded | 2020-06 | — | `jcs` | 90 | covered |
-| [`ostera-ts-1000`](https://pub.ostera.org/jcs/v1.0/) | canonicalization | OSTERA TS 1000 | 1.0 | published | 2026-12-30 | — | `jcs` | 90 | covered |
+| [`rfc-8785-jcs`](https://www.rfc-editor.org/rfc/rfc8785) | canonicalization | RFC 8785 | RFC 8785 (June 2020) | superseded | 2020-06 | — | `jcs` | 91 | covered |
+| [`ostera-ts-1000`](https://pub.ostera.org/jcs/v1.0/) | canonicalization | OSTERA TS 1000 | 1.0 | published | 2026-12-30 | — | `jcs` | 91 | covered |
 | [`w3c-json-ld-1-2`](https://www.w3.org/groups/wg/json-ld/) | linked-data | W3C JSON-LD 1.2 | 1.2 (draft) | draft | — | 2027-Q4 | `jsonld11`, `jsonld12` | 81 | partial |
 | [`cbor-ld-1-0`](https://w3c.github.io/cbor-ld/) | linked-data | W3C CBOR-LD 1.0 | 1.0 (draft) | draft | — | 2027-Q1 | — | 0 | none |
 | [`rdfc-1-0`](https://www.w3.org/TR/rdf-canon/) | rdf | W3C RDF Dataset Canonicalization 1.0 (RDFC-1.0) | 1.0 | recommendation | 2024-05-21 | — | `rdfc10` | 87 | covered |

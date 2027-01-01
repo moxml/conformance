@@ -53,6 +53,7 @@ tools/
   check_skew.py                  cross-repo version and pin skew check
   check_no_vendored_vectors.py   duplicate fixture-copy audit/enforcement (#2)
   vendored_vectors.json          rules for the duplicate fixture-copy guard
+  export_legacy_views.py         reconstruct legacy conformance.json views from the corpus (#2)
   migrations/                    reproducible corpus migration converters (#2)
   update_registry_releases.py    refresh released state from package registries
   adapters/canon_ruby.rb         reference adapter over the Ruby canon gem
@@ -391,7 +392,7 @@ A run emits a report matching `schema/conformance-report.schema.json`:
   "capabilities": ["format/json", "…"],
   "selection": { "families": [], "operations": [], "capabilities": [],
                  "hazards": "include", "timeout_seconds": 15.0 },
-  "summary": { "total": 946, "passed": 943, "failed": 0, "skipped": 3 },
+  "summary": { "total": 947, "passed": 944, "failed": 0, "skipped": 3 },
   "results": [
     { "id": "jcs/worked-example", "family": "jcs",
       "operation": "canonicalize", "status": "pass", "reason": null,
@@ -519,10 +520,10 @@ is migrated into dedicated families (moxml/conformance#2):
   patch documents are compared as JSON; refusals are `patch_error` and
   `unrepresentable` with the ledger message substring.
 * `jcs` and `rdfc10` — extended with the ledger rows: 9 additional JCS
-  canonical rows (`jcs/astral-keys` is already carried by the vector
-  suite) and the two N-Quads lexical-escaping rows; the ledger refusal
-  rows and `test074` poison clique are already carried by the `jcs` and
-  `hazard` families.
+  canonical rows plus the `jcs/astral-keys` malformed-JSON refusal
+  (`\u{...}` Ruby-style escape), and the two N-Quads lexical-escaping
+  rows; the other 4 JCS refusal rows and `test074` poison clique are
+  already carried by the `jcs` and `hazard` families.
 * `jsonld12` — the 3 expected-pass cases of the vendored W3C JSON-LD 1.2
   draft toRdf delta subset (`moxml/canon` `spec/fixtures/jsonld/draft12`,
   upstream `specVersion: json-ld-1.1`); the 5 draft tests exercising new

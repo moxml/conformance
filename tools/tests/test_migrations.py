@@ -52,7 +52,7 @@ class MigrationInvariantsTest(unittest.TestCase):
     def test_jcs_family_covers_the_full_vector_file(self):
         manifest = load_manifest("jcs")
         cases = manifest["cases"]
-        self.assertEqual(len(cases), 90)  # 80 source vectors + digest seed + 9 ledger rows
+        self.assertEqual(len(cases), 91)  # 80 source vectors + digest seed + 10 ledger rows
         ids = {c["id"] for c in cases}
         self.assertIn("jcs/digest-worked-example", ids)
         self.assertIn("jcs/worked-example", ids)
@@ -61,7 +61,8 @@ class MigrationInvariantsTest(unittest.TestCase):
         self.assertIn("jcs/refuse-number-nan", ids)
         # cross-runtime ledger rows (moxml/conformance#2)
         for ledger_id in ("jcs/rfc8785-example", "jcs/numbers", "jcs/pi-key",
-                          "jcs/escapes", "jcs/empty-object", "jcs/empty-array"):
+                          "jcs/escapes", "jcs/empty-object", "jcs/empty-array",
+                          "jcs/astral-keys"):
             self.assertIn(ledger_id, ids)
         # every seed-documented source kind is represented
         notes = " ".join(c.get("notes", "") for c in cases)

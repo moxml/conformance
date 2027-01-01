@@ -837,17 +837,51 @@ def extend_jcs(root: Path, ledger: dict) -> dict:
     }
     added = 0
     skipped = []
+    error_codes = {
+        "JSON::ParserError": "malformed_json",
+        "Canon::Json::JCS::Error": "malformed_json",
+    }
     for name, row in ledger["jcs"].items():
         input_bytes = row["input"].encode("utf-8")
+        case_slug = slug(name)
+        case_id = f"jcs/{case_slug}"
         if row.get("error"):
-            skipped.append(name)
+            if (sha(input_bytes), None) in fingerprints:
+                skipped.append(name)
+                continue
+            if case_id in existing_ids:
+                raise ValueError(f"case id collision: {case_id}")
+            code = error_codes.get(row["error"], "malformed_json")
+            case = {
+                "id": case_id,
+                "operation": "canonicalize",
+                "spec": dict(spec, section=f"cross-runtime conformance ledger refusal (conformance.json jcs/{name})"),
+                "inputs": {
+                    "input": vector(root, "jcs", case_slug, "input.json",
+                                    input_bytes, "application/json"),
+                },
+                "expected": {
+                    "error": {"kind": "refusal", "code": code},
+                },
+                "options": {"format": "json", "lane": "jcs"},
+                "capabilities": sorted([
+                    "format/json", "operation/canonicalize",
+                    "spec/oster-ts-1000", "spec/rfc8785",
+                ]),
+                "hazard": False,
+                "provenance": {
+                    "source": f"canon cross-runtime contract vector (conformance.json jcs/{name})",
+                },
+                "license": "BSD-2-Clause",
+                "notes": f"ledger refusal row (Ruby error {row['error']})",
+            }
+            manifest["cases"].append(case)
+            added += 1
             continue
         output_bytes = row["canonical"].encode("utf-8")
         if (sha(input_bytes), sha(output_bytes)) in fingerprints:
             skipped.append(name)
             continue
-        case_slug = slug(name)
-        case_id = f"jcs/{case_slug}"
         if case_id in existing_ids:
             raise ValueError(f"case id collision: {case_id}")
         case = {
@@ -877,11 +911,18 @@ def extend_jcs(root: Path, ledger: dict) -> dict:
         added += 1
     manifest["cases"].sort(key=lambda case: case["id"])
     description = manifest.get("description", "")
-    note = ("Includes the 10 cross-runtime ledger canonical rows "
-            "(moxml/conformance#2); the ledger refusal rows are already "
-            "carried by the jcs/refuse-* and hazard cases.")
-    if note not in description:
-        manifest["description"] = (description + " " + note).strip()
+    old_note = ("Includes the 10 cross-runtime ledger canonical rows "
+                "(moxml/conformance#2); the ledger refusal rows are already "
+                "carried by the jcs/refuse-* and hazard cases.")
+    note = ("Includes the 10 cross-runtime ledger canonical rows and the "
+            "non-duplicate ledger refusal row jcs/astral-keys (malformed_json); "
+            "the other 4 ledger refusal rows are carried by the jcs/refuse-* "
+            "and hazard cases (moxml/conformance#2).")
+    if old_note in description:
+        description = description.replace(old_note, note)
+    elif note not in description:
+        description = (description + " " + note).strip()
+    manifest["description"] = description
     write_manifest(root, "jcs", manifest)
     print(f"jcs: added {added} cases, skipped {skipped}")
     return manifest
