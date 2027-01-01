@@ -1,0 +1,3 @@
+<diff xmlns:p="urn:u">
+  <replace sel="p:r/p:a/text()[1]">new</replace>
+</diff>

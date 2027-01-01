@@ -1,0 +1,3 @@
+<diff xmlns:ns1="urn:u">
+  <add sel="ns1:root"><extra xmlns="urn:u" xmlns:x="urn:x" x:z="9"></extra></add>
+</diff>

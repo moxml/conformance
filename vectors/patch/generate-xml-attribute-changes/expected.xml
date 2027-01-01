@@ -1,0 +1,4 @@
+<diff>
+  <replace sel="doc/a/@x">2</replace>
+  <add sel="doc/a" type="@y">3</add>
+</diff>

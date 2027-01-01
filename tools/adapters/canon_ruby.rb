@@ -62,7 +62,7 @@ module ConformanceCanonAdapter
   ].freeze
 
   OPERATIONS = %w[
-    canonicalize digest preimage verify diff merge parse serialize validate
+    canonicalize digest preimage verify diff merge patch parse serialize validate
   ].freeze
 
   FORMATS = %w[
@@ -75,7 +75,7 @@ module ConformanceCanonAdapter
     canon-c14n-w1.1 rdfc-1.0 rfc8949 jsonld-1.1 rfc7515 rfc7638 rfc9052
     c2pa-2.2 a2a-1.0 scitt data-integrity toml-1.1
     canon-json-formatter canon-yaml-canonical canon-html-canonical
-    canon-equivalence
+    canon-equivalence rfc6902 rfc7396 rfc5261
   ].freeze
 
   # Digest lane features. lane/streaming gates the streaming-digest vectors
@@ -315,6 +315,16 @@ module ConformanceCanonAdapter
       return {
         "status" => "error",
         "error" => { "code" => "malformed_toml", "message" => error.message },
+      }
+    when Canon::PatchUnrepresentableError
+      return {
+        "status" => "error",
+        "error" => { "code" => "unrepresentable", "message" => error.message },
+      }
+    when Canon::PatchError
+      return {
+        "status" => "error",
+        "error" => { "code" => "patch_error", "message" => error.message },
       }
     when Canon::ValidationError
       return {
@@ -702,6 +712,70 @@ module ConformanceCanonAdapter
     ok_output(JSON.generate(payload).b, "application/json")
   end
 
+  # --- patch and merge-patch ------------------------------------------------
+
+  def media_for_format(format)
+    case format
+    when "json" then "application/json"
+    when "yaml" then "application/yaml"
+    when "xml" then "application/xml"
+    else "application/octet-stream"
+    end
+  end
+
+  # RFC 6902 / RFC 5261 patch generation and application.
+  #   kind: generate — inputs from, to -> patch operations (JSON text) or
+  #                    XML patch document (bytes)
+  #   kind: apply    — inputs document, patch -> canonical result bytes
+  #                    (XML results are rendered in canon W1.1 form)
+  def patch(case_params)
+    options = case_params["options"] || {}
+    inputs = case_params["inputs"] || {}
+    format = options.fetch("format")
+    fmt = format.to_sym
+    case options["kind"]
+    when "generate"
+      from = utf8(b64_decode(inputs.fetch("from")["data_b64"]))
+      to = utf8(b64_decode(inputs.fetch("to")["data_b64"]))
+      result = Canon::Patch.generate(from, to, format: fmt)
+      return ok_output(result.to_s.b, "application/xml") if fmt == :xml
+
+      return ok_output(JSON.generate(result).b, "application/json")
+    when "apply"
+      document = utf8(b64_decode(inputs.fetch("document")["data_b64"]))
+      patch_text = utf8(b64_decode(inputs.fetch("patch")["data_b64"]))
+      result = Canon::Patch.apply(document, patch_text, format: fmt)
+      if fmt == :xml
+        result = Canon::Xml::C14n.canonicalize(result)
+      end
+      return ok_output(result.b, media_for_format(format))
+    end
+    { "status" => "unsupported", "reason" => "patch kind #{options['kind'].inspect}" }
+  end
+
+  # RFC 7396 JSON Merge Patch application and generation.
+  #   kind: merge_patch_apply    — inputs target, patch -> canonical result
+  #   kind: merge_patch_generate — inputs from, to -> merge patch object (JSON)
+  def merge(case_params)
+    options = case_params["options"] || {}
+    inputs = case_params["inputs"] || {}
+    format = options.fetch("format")
+    fmt = format.to_sym
+    case options["kind"]
+    when "merge_patch_apply"
+      target = utf8(b64_decode(inputs.fetch("target")["data_b64"]))
+      patch_text = utf8(b64_decode(inputs.fetch("patch")["data_b64"]))
+      result = Canon::Patch.merge_patch(target, patch_text, format: fmt)
+      return ok_output(result.b, media_for_format(format))
+    when "merge_patch_generate"
+      from = utf8(b64_decode(inputs.fetch("from")["data_b64"]))
+      to = utf8(b64_decode(inputs.fetch("to")["data_b64"]))
+      result = Canon::Patch.merge_generate(from, to, format: fmt)
+      return ok_output(JSON.generate(result).b, "application/json")
+    end
+    { "status" => "unsupported", "reason" => "merge kind #{options['kind'].inspect}" }
+  end
+
   # --- dispatch -------------------------------------------------------------
 
   def execute(case_params)
@@ -712,6 +786,8 @@ module ConformanceCanonAdapter
     when "parse" then parse(case_params)
     when "verify" then verify(case_params)
     when "diff" then diff(case_params)
+    when "patch" then patch(case_params)
+    when "merge" then merge(case_params)
     else
       { "status" => "unsupported", "reason" => "operation #{case_params['operation'].inspect}" }
     end

@@ -193,7 +193,7 @@ Case fields (all required unless noted):
 | Field | Meaning |
 | --- | --- |
 | `id` | `<family>/<case>` — prefix must equal the family id; unique corpus-wide |
-| `operation` | one of `canonicalize`, `digest`, `verify`, `preimage`, `diff`, `merge`, `parse`, `serialize`, `validate` |
+| `operation` | one of `canonicalize`, `digest`, `verify`, `preimage`, `diff`, `merge`, `patch`, `parse`, `serialize`, `validate` |
 | `spec` | string or `{standard, section, url?}` — the normative source and section |
 | `inputs` | named input file refs (at least one); names are operation-defined (`input`, `header`, `payload`, `context:<url>`, `expand_context`, …) |
 | `options` | operation parameters, forwarded verbatim to the adapter (e.g. `format`, `lane`, `mode`, `with_comments`, `xpath`, `inclusive_ns_prefixes`, `base`, `rdfDirection`, `input_kind`) |
@@ -224,7 +224,8 @@ Capabilities are namespaced tokens `<namespace>/<name>`:
   `jsonld-1.1`, `jsonld-1.2`, `rfc7515`, `rfc7638`, `rfc9052`, `c2pa-2.2`,
   `a2a-1.0`, `scitt`, `data-integrity`, `toml-1.1`,
   `canon-json-formatter`, `canon-yaml-canonical`,
-  `canon-html-canonical`, `canon-equivalence`.
+  `canon-html-canonical`, `canon-equivalence`, `rfc6902`, `rfc7396`,
+  `rfc5261`.
 * `profile/<name>` — a canonical-form profile, where a case needs one.
   `profile/spec-bytes` means the implementation emits the specification's
   canonical bytes (for W3C C14N 1.1: inter-element whitespace retained and
@@ -254,8 +255,8 @@ Two expected-error kinds:
   strict surface. `code` is a refusal reason in snake_case: `duplicate_key`,
   `lone_surrogate`, `non_finite`, `integer_out_of_range`, `invalid_utf8`,
   `malformed_json`, `malformed_yaml`, `malformed_cbor`, `malformed_toml`,
-  `malformed_xml`, `invalid_namespace_uri`, `invalid_xpath`, `jsonld_error`,
-  `rdfc_work_budget`.
+  `malformed_xml`, `invalid_namespace_uri`, `invalid_xpath`, `patch_error`,
+  `unrepresentable`, `jsonld_error`, `rdfc_work_budget`.
 * `limit` — a resource bound was exceeded and the implementation must fail
   fast with a structured error naming the limit. `code` is the canonical
   limit name (uppercase), e.g. `CANON_MAX_FILE_SIZE`,
@@ -390,7 +391,7 @@ A run emits a report matching `schema/conformance-report.schema.json`:
   "capabilities": ["format/json", "…"],
   "selection": { "families": [], "operations": [], "capabilities": [],
                  "hazards": "include", "timeout_seconds": 15.0 },
-  "summary": { "total": 854, "passed": 851, "failed": 0, "skipped": 3 },
+  "summary": { "total": 943, "passed": 940, "failed": 0, "skipped": 3 },
   "results": [
     { "id": "jcs/worked-example", "family": "jcs",
       "operation": "canonicalize", "status": "pass", "reason": null,
@@ -481,9 +482,9 @@ those rows as capability skips instead of failing on output differences.
 
 ### Cross-runtime conformance-ledger families
 
-The remaining sections of the shared cross-runtime ledger
+Every section of the shared cross-runtime ledger
 (`canon-rs/tests/fixtures/conformance.json` and `html_conformance.json`)
-are migrated into dedicated families (moxml/conformance#2):
+is migrated into dedicated families (moxml/conformance#2):
 
 * `xml-c14n` — the complete cross-runtime matrix: canonical (`c14n-*`),
   Exclusive C14N (`exclusive-*`, including InclusiveNamespaces PrefixList
@@ -509,16 +510,19 @@ are migrated into dedicated families (moxml/conformance#2):
 * `semantic-diff` — semantic tree diff rows (`operation: "diff"` with
   `options.algorithm: "semantic"`): `{equivalent, operations,
   differences, statistics, matches}` with matches sorted by `(a, b)`.
+* `patch` — RFC 6902 JSON Patch over JSON and YAML (`operation: "patch"`,
+  `options.kind` `generate`/`apply`, 33 + 37 rows), RFC 5261 XML Patch
+  (the XML rows in the same counts; applied XML results are canon W1.1
+  canonical bytes and require `spec/canon-c14n-w1.1`) and RFC 7396 JSON
+  Merge Patch (`operation: "merge"`, `options.kind`
+  `merge_patch_apply`/`merge_patch_generate`, 12 + 7 rows). JSON/YAML
+  patch documents are compared as JSON; refusals are `patch_error` and
+  `unrepresentable` with the ledger message substring.
 * `jcs` and `rdfc10` — extended with the ledger rows: 9 additional JCS
   canonical rows (`jcs/astral-keys` is already carried by the vector
   suite) and the two N-Quads lexical-escaping rows; the ledger refusal
   rows and `test074` poison clique are already carried by the `jcs` and
   `hazard` families.
-
-The `patch` section (`patch_generate`, `patch_apply`, `merge_apply`,
-`merge_generate`) remains tracked on moxml/conformance#2: it needs
-dedicated `patch`/`merge-patch` operation vocabulary in the manifest
-schema before its rows can move into the corpus.
 
 ## Hazard vectors and limit-name mapping
 

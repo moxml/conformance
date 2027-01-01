@@ -1,0 +1,1 @@
+[{"op": "replace", "path": "/a", "value": 2}, {"op": "replace", "path": "/b/0", "value": 3}, {"op": "replace", "path": "/b/1", "value": 1}, {"op": "replace", "path": "/b/2", "value": 2}]

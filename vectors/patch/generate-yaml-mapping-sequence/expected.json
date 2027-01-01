@@ -1,0 +1,12 @@
+[
+  {
+    "op": "replace",
+    "path": "/a",
+    "value": 2
+  },
+  {
+    "from": "/b/2",
+    "op": "move",
+    "path": "/b/0"
+  }
+]
