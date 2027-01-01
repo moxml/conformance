@@ -76,6 +76,18 @@
         "preimage"
       ],
       "spec": "RFC 8785, RFC 7515 §5.1, RFC 7638, RFC 9052, RFC 8949 §4.2.1, C2PA 2.2 §10.1, A2A 1.0, SCITT"
+    },
+    {
+      "id": "hazard",
+      "title": "Adversarial and hazard vectors (poison graphs, depth bombs, entity expansion, zip bombs, size limits)",
+      "manifest": "manifests/hazard.json",
+      "case_count": 36,
+      "hazard_count": 36,
+      "operations": [
+        "canonicalize",
+        "parse"
+      ],
+      "spec": "canon hazard limits (moxml/canon#449) + referenced standards"
     }
   ]
 }

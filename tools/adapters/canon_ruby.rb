@@ -12,7 +12,6 @@
 # (`gem install canon --no-document`).
 
 require "json"
-require "base64"
 require "digest"
 
 begin
@@ -45,7 +44,21 @@ module ConformanceCanonAdapter
     multidoc_documents: "CANON_MAX_MULTIDOC_DOCUMENTS",
     jsonl_lines: "CANON_MAX_JSONL_LINES",
     jsonl_record_bytes: "CANON_MAX_JSONL_RECORD_BYTES",
+    package_part_count: "CANON_MAX_PACKAGE_PART_COUNT",
+    package_uncompressed_size: "CANON_MAX_PACKAGE_UNCOMPRESSED_SIZE",
+    package_compression_ratio: "CANON_MAX_PACKAGE_COMPRESSION_RATIO",
   }.freeze
+
+  # Hazard classes this adapter enforces and reports as structured limit
+  # errors (moxml/conformance#5). Stream-buffer caps (hazard/stream-buffer)
+  # are not declared: canon's streaming lanes have no max_buffer_bytes knob
+  # yet (tracked blocker in the corpus README).
+  HAZARD_CLASSES = %w[
+    entity-expansion external-entities depth size node-count duplicate-keys
+    non-finite integer-range utf8 yaml-alias multidoc cbor rdfc-poison
+    rdfc-depth rdfc-work-budget package-zip-bomb package-unsafe-entry
+    jsonld-depth
+  ].freeze
 
   OPERATIONS = %w[
     canonicalize digest preimage verify diff merge parse serialize validate
@@ -53,6 +66,7 @@ module ConformanceCanonAdapter
 
   FORMATS = %w[
     json xml html yaml toml cbor nquads jsonld jws jwk cose c2pa a2a scitt
+    package
   ].freeze
 
   SPECS = %w[
@@ -71,15 +85,29 @@ module ConformanceCanonAdapter
 
   # Capabilities this adapter declares. Only operations/formats the adapter
   # actually implements are listed: the runner skips cases whose required
-  # capability is absent.
+  # capability is absent. format/toml depends on the optional teptris gem
+  # (Canon::Toml.available?), so a Ruby install without teptris reports the
+  # TOML cases as capability skips instead of false failures.
   CAPABILITIES = (
     OPERATIONS.map { |op| "operation/#{op}" } +
-    FORMATS.map { |format| "format/#{format}" } +
+    FORMATS.reject { |format| format == "toml" && !Canon::Toml.available? }
+           .map { |format| "format/#{format}" } +
     SPECS.map { |spec| "spec/#{spec}" } +
-    SELECTION_FEATURES
+    SELECTION_FEATURES +
+    HAZARD_CLASSES.map { |klass| "hazard/#{klass}" }
   ).freeze
 
   module_function
+
+  # base64 via pack/unpack: the base64 gem is no longer a default gem in
+  # Ruby 3.4, and the adapter must run with only the canon gem installed.
+  def b64_encode(bytes)
+    [bytes].pack("m0")
+  end
+
+  def b64_decode(text)
+    text.unpack1("m0")
+  end
 
   def respond(id, result)
     $stdout.write(JSON.generate({ "jsonrpc" => "2.0", "id" => id, "result" => result }))
@@ -164,7 +192,46 @@ module ConformanceCanonAdapter
     when Canon::RdfcError
       return {
         "status" => "error",
-        "error" => { "code" => "rdfc_work_budget", "message" => error.message },
+        "error" => {
+          "code" => "CANON_MAX_RDFC_ITERATIONS",
+          "limit_type" => "rdfc_work_budget",
+          "message" => error.message,
+        },
+      }
+    when Canon::Package::UnsafeEntryError
+      code = error.message.start_with?("duplicate entry name") ? "duplicate_entry" : "unsafe_entry"
+      return {
+        "status" => "error",
+        "error" => { "code" => code, "message" => error.message },
+      }
+    when Canon::NQuadsParseError
+      return {
+        "status" => "error",
+        "error" => { "code" => "malformed_nquads", "message" => error.message },
+      }
+    when Moxml::ParseError
+      code = error.message =~ /encoding|UTF-8|invalid bytes/i ? "invalid_utf8" : "malformed_xml"
+      return {
+        "status" => "error",
+        "error" => { "code" => code, "message" => error.message },
+      }
+    when ArgumentError
+      if error.message =~ /invalid byte sequence|invalid encoding/i
+        return {
+          "status" => "error",
+          "error" => { "code" => "invalid_utf8", "message" => error.message },
+        }
+      end
+    when Canon::TomlUnavailableError
+      return {
+        "status" => "error",
+        "error" => { "code" => "engine_unavailable", "message" => error.message },
+      }
+    when Canon::TomlParseError
+      code = error.message =~ /duplicate key/ ? "duplicate_key" : "malformed_toml"
+      return {
+        "status" => "error",
+        "error" => { "code" => code, "message" => error.message },
       }
     when Canon::JsonLdError, Canon::JsonLdRemoteContextError
       return {
@@ -187,7 +254,7 @@ module ConformanceCanonAdapter
   end
 
   def ok_output(bytes, media_type = nil)
-    result = { "status" => "ok", "output_b64" => Base64.strict_encode64(bytes) }
+    result = { "status" => "ok", "output_b64" => b64_encode(bytes) }
     result["media_type"] = media_type if media_type
     result
   end
@@ -208,11 +275,11 @@ module ConformanceCanonAdapter
     inputs.each do |name, input|
       next unless name.start_with?("context:")
 
-      contexts[name.delete_prefix("context:")] = utf8(Base64.decode64(input["data_b64"]))
+      contexts[name.delete_prefix("context:")] = utf8(b64_decode(input["data_b64"]))
     end
     kwargs[:contexts] = contexts unless contexts.empty?
     if inputs["expand_context"]
-      kwargs[:expand_context] = utf8(Base64.decode64(inputs["expand_context"]["data_b64"]))
+      kwargs[:expand_context] = utf8(b64_decode(inputs["expand_context"]["data_b64"]))
     end
     kwargs
   end
@@ -222,7 +289,7 @@ module ConformanceCanonAdapter
   def canonicalize(case_params)
     options = case_params["options"] || {}
     inputs = case_params["inputs"] || {}
-    input = Base64.decode64(inputs.fetch("input")["data_b64"])
+    input = b64_decode(inputs.fetch("input")["data_b64"])
     format = options["format"]
     case format
     when "json"
@@ -272,6 +339,11 @@ module ConformanceCanonAdapter
     when "html"
       return ok_output(Canon.format_html(utf8(input)).b, "text/html")
     when "yaml"
+      if options["lane"] == "multidoc"
+        return ok_output(
+          Canon.yaml_multidoc_canonical_form(utf8(input)).b, "application/yaml"
+        )
+      end
       return ok_output(Canon.format_yaml(utf8(input)).b, "application/yaml")
     when "toml"
       return ok_output(Canon.toml_canonical_form(utf8(input)).b, "application/toml")
@@ -284,7 +356,7 @@ module ConformanceCanonAdapter
   def digest(case_params)
     options = case_params["options"] || {}
     inputs = case_params["inputs"] || {}
-    input = Base64.decode64(inputs.fetch("input")["data_b64"])
+    input = b64_decode(inputs.fetch("input")["data_b64"])
     case options["kind"]
     when "jwk_thumbprint"
       jwk = JSON.parse(utf8(input))
@@ -327,16 +399,16 @@ module ConformanceCanonAdapter
     inputs = case_params["inputs"] || {}
     case options["kind"]
     when "jcs"
-      input = Base64.decode64(inputs.fetch("input")["data_b64"])
+      input = b64_decode(inputs.fetch("input")["data_b64"])
       return ok_output(Canon::AgentPayload.jcs_preimage(input).b, "application/json")
     when "jwk_thumbprint_preimage"
-      jwk = JSON.parse(utf8(Base64.decode64(inputs.fetch("input")["data_b64"])))
+      jwk = JSON.parse(utf8(b64_decode(inputs.fetch("input")["data_b64"])))
       return ok_output(
         Canon::AgentPayload.jwk_thumbprint_preimage(jwk).b, "application/json"
       )
     when "jws_signing_input"
-      header = JSON.parse(utf8(Base64.decode64(inputs.fetch("header")["data_b64"])))
-      payload_bytes = Base64.decode64(inputs.fetch("payload")["data_b64"])
+      header = JSON.parse(utf8(b64_decode(inputs.fetch("header")["data_b64"])))
+      payload_bytes = b64_decode(inputs.fetch("payload")["data_b64"])
       payload = if options["payload_kind"] == "raw"
                   payload_bytes
                 else
@@ -346,10 +418,30 @@ module ConformanceCanonAdapter
         Canon::AgentPayload.jws_signing_input(header, payload).b, "text/plain"
       )
     when "cbor"
-      input = Base64.decode64(inputs.fetch("input")["data_b64"])
+      input = b64_decode(inputs.fetch("input")["data_b64"])
       return ok_output(Canon::AgentPayload.cbor_canonical_form(input), "application/cbor")
     end
     { "status" => "unsupported", "reason" => "preimage kind #{options['kind'].inspect}" }
+  end
+
+  # --- parse ----------------------------------------------------------------
+
+  def parse(case_params)
+    options = case_params["options"] || {}
+    inputs = case_params["inputs"] || {}
+    input = b64_decode(inputs.fetch("input")["data_b64"])
+    case options["format"]
+    when "html"
+      Canon.parse_html(utf8(input))
+      return ok_output("".b, "text/plain")
+    when "xml"
+      Canon.parse_xml(utf8(input))
+      return ok_output("".b, "application/xml")
+    when "package"
+      Canon::Package.open(input)
+      return ok_output("".b, "application/octet-stream")
+    end
+    { "status" => "unsupported", "reason" => "parse format #{options['format'].inspect}" }
   end
 
   # --- dispatch -------------------------------------------------------------
@@ -359,6 +451,7 @@ module ConformanceCanonAdapter
     when "canonicalize" then canonicalize(case_params)
     when "digest" then digest(case_params)
     when "preimage" then preimage(case_params)
+    when "parse" then parse(case_params)
     else
       { "status" => "unsupported", "reason" => "operation #{case_params['operation'].inspect}" }
     end

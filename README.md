@@ -66,7 +66,9 @@ python3 tools/conformance_runner.py run \
   --out conformance-report.json
 
 # 3. Verify the report and apply the release gate.
-python3 tools/verify_report.py conformance-report.json --corpus . --strict
+#    (canon declares every capability except hazard/stream-buffer, whose
+#    vector is a tracked blocker: one skip, zero failures.)
+python3 tools/verify_report.py conformance-report.json --corpus .
 ```
 
 The runner needs no third-party packages (Python 3.9+ standard library
@@ -242,8 +244,8 @@ Two expected-error kinds:
   limit name (uppercase), e.g. `CANON_MAX_FILE_SIZE`,
   `CANON_MAX_NODE_COUNT`, `CANON_MAX_DEPTH`, `CANON_MAX_ENTITY_EXPANSION`.
   `limit_type` is an optional finer taxonomy token (e.g. `document_depth`).
-  The engine → moxml → canon limit-name mapping lives in the hazard vector
-  family documentation (moxml/conformance#5).
+  The full vocabulary and the engine → moxml → canon limit-name mapping
+  are in [Hazard vectors and limit-name mapping](#hazard-vectors-and-limit-name-mapping).
 
 The adapter returns `{"status":"error","error":{"code":…,"limit_type"?…,"message"?…}}`;
 the runner compares `code` case-insensitively, `limit_type` when the case
@@ -371,7 +373,7 @@ A run emits a report matching `schema/conformance-report.schema.json`:
   "capabilities": ["format/json", "…"],
   "selection": { "families": [], "operations": [], "capabilities": [],
                  "hazards": "include", "timeout_seconds": 15.0 },
-  "summary": { "total": 55, "passed": 55, "failed": 0, "skipped": 0 },
+  "summary": { "total": 91, "passed": 90, "failed": 0, "skipped": 1 },
   "results": [
     { "id": "jcs/worked-example", "family": "jcs",
       "operation": "canonicalize", "status": "pass", "reason": null,
@@ -452,6 +454,105 @@ but not `profile/spec-bytes`: canon's reference run therefore reports the
 two W3C specification-bytes examples as skips and passes every other
 `xml-c14n` case, including Exclusive C14N (spec bytes: whitespace
 retained, DTD defaults applied) and subset canonicalization.
+
+## Hazard vectors and limit-name mapping
+
+The `hazard` family (moxml/conformance#5) is the shared normative corpus for
+bounded-resource behaviour: RDFC-1.0 poison graphs, XML entity expansion and
+external entities, deeply nested XML/HTML/JSON/YAML/TOML/CBOR, YAML alias
+and multi-document bombs, duplicate keys, NaN/Infinity/huge numbers,
+malformed UTF-8/surrogates, oversized documents, and ZIP package bombs /
+path traversal / overlapping entries.
+
+Every case is `hazard: true` and carries `limits` (`max_seconds` — the
+runner wait bound; `max_memory_bytes` — the expected memory ceiling) with a
+deterministic expected outcome:
+
+* a `limit` error naming the canonical limit (`kind: "limit"`, `code`,
+  `limit_type`), or
+* a `refusal` error for malformed input (`kind: "refusal"`, `code`), or
+* for external entities, the deterministic non-resolution output (the
+  entity reference stays literal; `/etc/passwd` or an external DTD is never
+  read).
+
+Hazard cases additionally require a `hazard/<class>` capability token
+(`entity-expansion`, `external-entities`, `depth`, `size`, `node-count`,
+`duplicate-keys`, `non-finite`, `integer-range`, `utf8`, `yaml-alias`,
+`multidoc`, `cbor`, `rdfc-poison`, `rdfc-depth`, `rdfc-work-budget`,
+`jsonld-depth`, `package-zip-bomb`, `package-unsafe-entry`, `stream-buffer`).
+An implementation that does not enforce a class does not claim its token, so
+the case is reported `skip` ("missing capability") instead of a false pass
+or a spurious failure.
+
+### Canonical limit codes
+
+| Canonical code (corpus `code`) | `limit_type` | Canon knob / constant | Default |
+| --- | --- | --- | --- |
+| `CANON_MAX_FILE_SIZE` | `file_size` | `max_file_size`, `CANON_MAX_FILE_SIZE` | 5,242,880 B (5 MiB) |
+| `CANON_MAX_NODE_COUNT` | `node_count` | `max_node_count`, `CANON_MAX_NODE_COUNT` | 10,000 |
+| `CANON_MAX_DEPTH` | `document_depth` | `max_depth`, `CANON_MAX_DEPTH` | 1,000 (XML clamped 256, JSON 999, YAML 1,000) |
+| `CANON_MAX_ENTITY_EXPANSION` | `entity_expansion` | `Canon::Limits::MAX_ENTITY_AMPLIFICATION` + `max_file_size` | ×10 raw input |
+| `CANON_MAX_CBOR_DEPTH` | `cbor_depth` | `Canon::Cbor::MAX_DEPTH` | 128 |
+| `CANON_MAX_CBOR_NODES` | `cbor_nodes` | `Canon::Cbor::MAX_NODES` | 1,000,000 |
+| `CANON_MAX_TOML_DEPTH` | `toml_depth` | `Canon::Toml::MAX_DEPTH` | 512 |
+| `CANON_MAX_TOML_NODES` | `toml_nodes` | `Canon::Toml::MAX_NODES` | 1,000,000 |
+| `CANON_MAX_RDFC_QUADS` | `rdfc_quads` | `Canon::Rdfc::MAX_QUADS` | 1,000,000 |
+| `CANON_MAX_RDFC_DEPTH` | `rdfc_depth` | `Canon::Rdfc::MAX_RECURSION_DEPTH` | 512 |
+| `CANON_MAX_RDFC_ITERATIONS` | `rdfc_work_budget` | Hash N-Degree Quads iteration budget (`Canon::RdfcError`) | 1,000 (512 on smaller symmetric graphs) |
+| `CANON_MAX_JSONLD_DEPTH` | `jsonld_depth` | `Canon::Jsonld::MAX_DEPTH` | 128 |
+| `CANON_MAX_JSONLD_NODES` | `jsonld_nodes` | `Canon::Jsonld::MAX_NODES` | 1,000,000 |
+| `CANON_MAX_JSONLD_QUADS` | `jsonld_quads` | `Canon::Jsonld::MAX_QUADS` | 1,000,000 |
+| `CANON_MAX_JSONLD_CONTEXT_DEPTH` | `jsonld_context_depth` | `Canon::Jsonld::MAX_CONTEXT_DEPTH` | 16 |
+| `CANON_MAX_MULTIDOC_DOCUMENTS` | `multidoc_documents` | `Canon::Multidoc::MAX_DOCUMENTS` | 1,000,000 |
+| `CANON_MAX_JSONL_LINES` | `jsonl_lines` | `Canon::Multidoc::MAX_RECORDS` | 1,000,000 |
+| `CANON_MAX_JSONL_RECORD_BYTES` | `jsonl_record_bytes` | `Canon::Multidoc::MAX_RECORD_BYTES` | 67,108,864 B (64 MiB) |
+| `CANON_MAX_PACKAGE_PART_COUNT` | `package_part_count` | `Canon::Package::MAX_PART_COUNT` | 10,000 |
+| `CANON_MAX_PACKAGE_UNCOMPRESSED_SIZE` | `package_uncompressed_size` | `Canon::Package::MAX_UNCOMPRESSED_SIZE` | 67,108,864 B (64 MiB) |
+| `CANON_MAX_PACKAGE_COMPRESSION_RATIO` | `package_compression_ratio` | `Canon::Package::MAX_COMPRESSION_RATIO` | 200 (entries ≥ 4,096 B) |
+| `MOXML_MAX_BUFFER_BYTES` | `stream_buffer` | moxml-rs `PipelineConfig.max_buffer_bytes` | 1,048,576 B (1 MiB) |
+
+### Engine → moxml → canon limit-name mapping
+
+One table across the layers (moxml/conformance#5):
+
+| Hazard class | Engine (leptris / yeptris / teptris) | moxml (`ParsePolicy` / pipeline) | canon | Corpus code |
+| --- | --- | --- | --- | --- |
+| XML nesting depth | `LEPTRIS_SAX_MAX_DEPTH` 256, `LEPTRIS_IL_MAX_DEPTH` 256, flat `DP_MAX_DEPTH` 256 | `max_depth` (256), moxml-rs `ParserPolicy` / moxml-py `parse(max_depth=)` | `CANON_MAX_DEPTH` (clamped to 256) | `CANON_MAX_DEPTH` |
+| Entity expansion / DOCTYPE | engine amplification threshold; `nonet`, no entity substitution | `allow_doctype: false`, `max_entity_expansion` (1,048,576) | `MAX_ENTITY_AMPLIFICATION` ×10 + `max_file_size` | `CANON_MAX_ENTITY_EXPANSION` |
+| External entities / DTD | never resolved (`nonet`, no `noent`) | untrusted profile rejects DOCTYPE/external entities | entities stay literal; external DTD never loaded | non-resolution output / `invalid_utf8` refusal |
+| Deep JSON | JSON engine container depth 999 | — | `CANON_MAX_DEPTH` (clamped to 999) | `CANON_MAX_DEPTH` |
+| YAML alias / depth | yeptris alias expansion bounded | — | alias-expanded `max_node_count`, `max_depth` (1,000) | `CANON_MAX_NODE_COUNT`, `CANON_MAX_DEPTH` |
+| Node count | — | — | `CANON_MAX_NODE_COUNT` (10,000) | `CANON_MAX_NODE_COUNT` |
+| File size | — | caller / streaming `max_buffer_bytes` (1 MiB) | `CANON_MAX_FILE_SIZE` (5 MiB) | `CANON_MAX_FILE_SIZE` |
+| CBOR depth / items | — | — | `Canon::Cbor::MAX_DEPTH` 128 / `MAX_NODES` 1,000,000 | `CANON_MAX_CBOR_DEPTH`, `CANON_MAX_CBOR_NODES` |
+| TOML depth / items | teptris parse-depth limit | — | `Canon::Toml::MAX_DEPTH` 512 / `MAX_NODES` 1,000,000 | `CANON_MAX_TOML_DEPTH`, `CANON_MAX_TOML_NODES` |
+| RDFC poison / depth | — | — | `MAX_QUADS`, `MAX_RECURSION_DEPTH` 512, iteration budget | `CANON_MAX_RDFC_QUADS`, `CANON_MAX_RDFC_DEPTH`, `CANON_MAX_RDFC_ITERATIONS` |
+| JSON-LD depth / nodes / quads / context | — | — | `Canon::Jsonld::MAX_*` | `CANON_MAX_JSONLD_*` |
+| YAML multi-doc stream | — | — | `Canon::Multidoc::MAX_DOCUMENTS` | `CANON_MAX_MULTIDOC_DOCUMENTS` |
+| JSON Lines records | — | moxml-rs pipeline records (`max_buffer_bytes` per token) | `MAX_RECORDS`, `MAX_RECORD_BYTES` | `CANON_MAX_JSONL_LINES`, `CANON_MAX_JSONL_RECORD_BYTES` |
+| ZIP package bombs | engine package SPI proposal (leptris/leptris#2689) | — | `MAX_PART_COUNT`, `MAX_UNCOMPRESSED_SIZE`, `MAX_COMPRESSION_RATIO` | `CANON_MAX_PACKAGE_*` |
+| ZIP path traversal / duplicate entries | — | — | `UnsafeEntryError` (never extracts to disk) | `unsafe_entry`, `duplicate_entry` |
+| Streaming buffer | — | moxml-rs `PipelineConfig.max_buffer_bytes` (1 MiB) | no streaming buffer knob yet | `MOXML_MAX_BUFFER_BYTES` |
+
+### Tracked blockers
+
+* `hazard/stream-max-buffer-bytes` is present in the corpus with the
+  expected `MOXML_MAX_BUFFER_BYTES` (`stream_buffer`) error, but the
+  reference canon adapter does not declare `hazard/stream-buffer`: canon's
+  streaming lanes (`Canon::Digest.digest_io` / `canonicalize_io`) enforce
+  engine caps and deliberately impose no `max_buffer_bytes` knob. The case
+  is reported `skip` in the reference run and turns into a failure as soon
+  as a streaming adapter that claims `hazard/stream-buffer` (for example
+  one over moxml-rs `PipelineConfig.max_buffer_bytes`) runs the corpus.
+* TOML node-count (`CANON_MAX_TOML_NODES`, 1,000,000) and XML comparison
+  node-count have no default-limit vector: the TOML default-limit input
+  takes ~60 s in the reference runtime (the limit is documented in the
+  table but not CI-gated), and XML node count is only enforced on the
+  comparison paths. JSON, YAML, HTML, CBOR, RDFC, JSON-LD and package
+  node/item limits are covered.
+* moxml/engine adapters for the hazard family (beyond the canon reference
+  adapter) are follow-up wiring; the vectors and capability tokens are
+  already in place for them.
 
 ## Versioning
 
