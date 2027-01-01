@@ -1,0 +1,146 @@
+{
+  "schema": "moxml-conformance-manifest/1",
+  "family": "jsonld12",
+  "corpus_version": "0.1.0",
+  "title": "W3C JSON-LD 1.2 draft toRdf delta subset (expected-pass cases)",
+  "description": "The 3 expected-pass tests of the vendored W3C JSON-LD 1.2 draft toRdf delta subset (moxml/canon#529; upstream specVersion json-ld-1.1). The other 5 draft tests exercise new JSON-LD 1.2 features (container_null 1, graph_container_array 4) and are ledgered canon divergences, not seeded here (tracked in moxml/canon-rs#68 and the standards-horizon registry).",
+  "spec": {
+    "standard": "W3C JSON-LD 1.2 draft toRdf delta subset",
+    "section": "toRdf evaluation (expected-pass cases; upstream specVersion json-ld-1.1)",
+    "url": "https://w3c.github.io/json-ld-api/tests/"
+  },
+  "provenance": {
+    "source": "W3C JSON-LD 1.2 draft toRdf delta subset (moxml/canon#529)",
+    "url": "https://github.com/w3c/json-ld-api",
+    "note": "vendored in moxml/canon spec/fixtures/jsonld/draft12 (PR #529), retrieved 2026-12-31"
+  },
+  "license": "W3C-Software-and-Document-License",
+  "cases": [
+    {
+      "id": "jsonld12/tc039",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "W3C JSON-LD 1.2 draft delta subset (toRdf)",
+        "section": "Type-scoped context defined in an embedded context (#tc039)",
+        "url": "https://w3c.github.io/json-ld-api/tests/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/jsonld12/tc039/c039-in.jsonld",
+          "sha256": "4885ec6ad9796592fb19d332e3cdccd9bb0b627a50398259d4a5440c85f5a0c3",
+          "bytes": 342,
+          "media_type": "application/ld+json",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/jsonld12/tc039/expected.nq",
+          "sha256": "9e4f896f837dcc4dc558edeebc67d5d3df0d6249cb22bbf444debbdf4c576e12",
+          "bytes": 249,
+          "media_type": "application/n-quads",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "jsonld",
+        "base": "https://w3c.github.io/json-ld-api/tests/toRdf/c039-in.jsonld"
+      },
+      "capabilities": [
+        "format/jsonld",
+        "operation/canonicalize",
+        "spec/jsonld-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "W3C JSON-LD 1.2 draft toRdf delta subset (moxml/canon#529); upstream w3c/json-ld-api PR #720 (branch skydudie:test/embedded-and-isolated-type-scoped-contexts)"
+      },
+      "license": "W3C-Software-and-Document-License",
+      "notes": "upstream option specVersion: json-ld-1.1; upstream source: w3c/json-ld-api PR #720 (branch skydudie:test/embedded-and-isolated-type-scoped-contexts)"
+    },
+    {
+      "id": "jsonld12/tc040",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "W3C JSON-LD 1.2 draft delta subset (toRdf)",
+        "section": "Outer type-scoped context does not survive a property-scoped context null reset (#tc040)",
+        "url": "https://w3c.github.io/json-ld-api/tests/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/jsonld12/tc040/c040-in.jsonld",
+          "sha256": "71b5f6f9279683fbc66feffe3043000b72f836215a06caa022c93f62dba7b1d5",
+          "bytes": 536,
+          "media_type": "application/ld+json",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/jsonld12/tc040/expected.nq",
+          "sha256": "232ce89fb4dc0ec32e4a2d06d33c923f60d1e96f0bb088710528633c840dcb29",
+          "bytes": 258,
+          "media_type": "application/n-quads",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "jsonld",
+        "base": "https://w3c.github.io/json-ld-api/tests/toRdf/c040-in.jsonld"
+      },
+      "capabilities": [
+        "format/jsonld",
+        "operation/canonicalize",
+        "spec/jsonld-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "W3C JSON-LD 1.2 draft toRdf delta subset (moxml/canon#529); upstream w3c/json-ld-api PR #720 (branch skydudie:test/embedded-and-isolated-type-scoped-contexts)"
+      },
+      "license": "W3C-Software-and-Document-License",
+      "notes": "upstream option specVersion: json-ld-1.1; upstream source: w3c/json-ld-api PR #720 (branch skydudie:test/embedded-and-isolated-type-scoped-contexts)"
+    },
+    {
+      "id": "jsonld12/tpr44",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "W3C JSON-LD 1.2 draft delta subset (toRdf)",
+        "section": "Allows protected redefinition of equivalent terms across IRI spellings (#tpr44)",
+        "url": "https://w3c.github.io/json-ld-api/tests/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/jsonld12/tpr44/pr44-in.jsonld",
+          "sha256": "c568f33ccdd05272873d0d3e7ddfd5db0492856f80eb2da1d61f7f9949027a3e",
+          "bytes": 489,
+          "media_type": "application/ld+json",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/jsonld12/tpr44/expected.nq",
+          "sha256": "bfaf313ae996bdae9446011996616f9ad7cdc6f7acca5da2812c64c4f8c87ee4",
+          "bytes": 133,
+          "media_type": "application/n-quads",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "jsonld",
+        "base": "https://w3c.github.io/json-ld-api/tests/toRdf/pr44-in.jsonld"
+      },
+      "capabilities": [
+        "format/jsonld",
+        "operation/canonicalize",
+        "spec/jsonld-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "W3C JSON-LD 1.2 draft toRdf delta subset (moxml/canon#529); upstream w3c/json-ld-api PR #721 (branch skydudie:test/protected-term-redefinition-spellings)"
+      },
+      "license": "W3C-Software-and-Document-License",
+      "notes": "upstream option specVersion: json-ld-1.1; upstream source: w3c/json-ld-api PR #721 (branch skydudie:test/protected-term-redefinition-spellings)"
+    }
+  ]
+}

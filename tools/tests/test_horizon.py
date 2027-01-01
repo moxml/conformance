@@ -82,8 +82,8 @@ class HorizonRegistryTest(unittest.TestCase):
         self.assertEqual(coverage["corpus"]["digest"], self.corpus.corpus_digest())
         self.assertEqual(coverage["summary"]["entries"], 15)
         self.assertEqual(coverage["summary"]["covered"], 3)
-        self.assertEqual(coverage["summary"]["partial"], 5)
-        self.assertEqual(coverage["summary"]["none"], 7)
+        self.assertEqual(coverage["summary"]["partial"], 6)
+        self.assertEqual(coverage["summary"]["none"], 6)
         by_id = {entry["id"]: entry for entry in coverage["entries"]}
         cases_by_family = {}
         for entry in self.corpus.cases:
@@ -97,6 +97,8 @@ class HorizonRegistryTest(unittest.TestCase):
         self.assertEqual(by_id["ostera-ts-1000"]["corpus"]["coverage"], "covered")
         self.assertEqual(by_id["rdfc-1-0"]["corpus"]["coverage"], "covered")
         self.assertEqual(by_id["c2pa-2-2"]["corpus"]["coverage"], "partial")
+        self.assertEqual(by_id["w3c-json-ld-1-2"]["corpus"]["coverage"], "partial")
+        self.assertIn("jsonld12", by_id["w3c-json-ld-1-2"]["corpus"]["families"])
         self.assertEqual(by_id["eu-ai-act-annex-iii-i"]["corpus"]["coverage"], "none")
         # deadlines are sorted by date then id
         deadlines = coverage["deadlines"]

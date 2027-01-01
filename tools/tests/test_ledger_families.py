@@ -261,5 +261,29 @@ class LedgerFamiliesTest(unittest.TestCase):
         )
 
 
+    def test_jsonld12_draft_family(self):
+        manifest = load_manifest("jsonld12")
+        cases = manifest["cases"]
+        self.assertEqual(len(cases), 3)
+        self.assertEqual(
+            [case["id"] for case in cases],
+            ["jsonld12/tc039", "jsonld12/tc040", "jsonld12/tpr44"],
+        )
+        for case in cases:
+            self.assertEqual(case["operation"], "canonicalize")
+            self.assertEqual(case["options"]["format"], "jsonld")
+            self.assertTrue(
+                case["options"]["base"].startswith(
+                    "https://w3c.github.io/json-ld-api/tests/toRdf/"
+                ),
+                case["id"],
+            )
+            self.assertIn("spec/jsonld-1.1", case["capabilities"])
+            self.assertEqual(case["license"], "W3C-Software-and-Document-License")
+        self.assertIn("5 draft tests", manifest["description"])
+        self.assertIn("container_null", manifest["description"])
+        self.assertIn("graph_container_array", manifest["description"])
+
+
 if __name__ == "__main__":
     unittest.main()

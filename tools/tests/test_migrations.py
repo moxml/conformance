@@ -170,9 +170,9 @@ class MigrationInvariantsTest(unittest.TestCase):
         self.assertEqual(
             sorted(families),
             ["cbor", "diffs", "digests", "equivalence", "hazard",
-             "html-canonical", "jcs", "json-formatter", "jsonld11", "patch",
-             "rdfc10", "semantic-diff", "signing-preimages", "toml",
-             "xml-c14n", "yaml-canon"],
+             "html-canonical", "jcs", "json-formatter", "jsonld11",
+             "jsonld12", "patch", "rdfc10", "semantic-diff",
+             "signing-preimages", "toml", "xml-c14n", "yaml-canon"],
         )
         for family_id in families:
             manifest = load_manifest(family_id)
