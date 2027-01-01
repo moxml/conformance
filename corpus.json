@@ -77,7 +77,7 @@
       "id": "jcs",
       "title": "JSON Canonicalization Scheme (RFC 8785 / OSTERA TS 1000 v1.0)",
       "manifest": "manifests/jcs.json",
-      "case_count": 90,
+      "case_count": 91,
       "hazard_count": 0,
       "operations": [
         "canonicalize",

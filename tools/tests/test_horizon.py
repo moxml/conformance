@@ -92,7 +92,7 @@ class HorizonRegistryTest(unittest.TestCase):
             by_id["rfc-8785-jcs"]["corpus"]["case_count"], cases_by_family["jcs"]
         )
         self.assertEqual(
-            by_id["rfc-8785-jcs"]["corpus"]["case_count"], 90
+            by_id["rfc-8785-jcs"]["corpus"]["case_count"], 91
         )
         self.assertEqual(by_id["ostera-ts-1000"]["corpus"]["coverage"], "covered")
         self.assertEqual(by_id["rdfc-1-0"]["corpus"]["coverage"], "covered")

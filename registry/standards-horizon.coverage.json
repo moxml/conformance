@@ -12,7 +12,7 @@
   },
   "corpus": {
     "version": "0.1.0",
-    "digest": "sha256:739873d485f4e4fb978dbddaf1fb1b9c2251ccfd49f5453e9b42c792738cb186"
+    "digest": "sha256:f3a1dbb5c13f1cb419d6fc6b17554cd36a6c1a3fcaf7fea17f920615bb5add1b"
   },
   "summary": {
     "entries": 15,
@@ -118,9 +118,9 @@
           "jcs"
         ],
         "cases_by_family": {
-          "jcs": 90
+          "jcs": 91
         },
-        "case_count": 90,
+        "case_count": 91,
         "coverage": "covered",
         "gaps": []
       }
@@ -147,9 +147,9 @@
           "jcs"
         ],
         "cases_by_family": {
-          "jcs": 90
+          "jcs": 91
         },
-        "case_count": 90,
+        "case_count": 91,
         "coverage": "covered",
         "gaps": []
       }

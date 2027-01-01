@@ -1267,6 +1267,46 @@
       "notes": "source kind: canonicalize"
     },
     {
+      "id": "jcs/astral-keys",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "cross-runtime conformance ledger refusal (conformance.json jcs/astral-keys)",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/jcs/astral-keys/input.json",
+          "sha256": "c3b345cb31ffe6b35a5f78f67c8447cd57ec23581f68e9bf945a605ce8ac8aae",
+          "bytes": 28,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "malformed_json"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs"
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json jcs/astral-keys)"
+      },
+      "license": "BSD-2-Clause",
+      "notes": "ledger refusal row (Ruby error JSON::ParserError)"
+    },
+    {
       "id": "jcs/digest-worked-example",
       "operation": "digest",
       "spec": {
@@ -3869,5 +3909,5 @@
       "notes": "source kind: canonicalize"
     }
   ],
-  "description": "JSON Canonicalization Scheme vectors (RFC 8785 + OSTERA TS 1000 v1.0) migrated from the shared canon/canon-rs jcs_vectors fixture file (moxml/conformance#2). Includes the 10 cross-runtime ledger canonical rows (moxml/conformance#2); the ledger refusal rows are already carried by the jcs/refuse-* and hazard cases."
+  "description": "JSON Canonicalization Scheme vectors (RFC 8785 + OSTERA TS 1000 v1.0) migrated from the shared canon/canon-rs jcs_vectors fixture file (moxml/conformance#2). Includes the 10 cross-runtime ledger canonical rows and the non-duplicate ledger refusal row jcs/astral-keys (malformed_json); the other 4 ledger refusal rows are carried by the jcs/refuse-* and hazard cases (moxml/conformance#2)."
 }
