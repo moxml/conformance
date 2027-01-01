@@ -153,14 +153,14 @@ clean):
 
 * published at the source version (`released_status: current`):
   `canon-ruby` 0.3.159, `canon-rs` 0.1.13, `canon-py` 0.1.4,
-  `canon-ts` 0.1.0, `moxml-rs` 0.1.28, `moxml-ts` 0.1.20,
-  `leptris-rs` 1.10.39, `leptris-ts` 0.1.142 and `yeptris-rs` 0.6.129;
+  `canon-ts` 0.1.0, `moxml-ts` 0.1.20, `leptris-rs` 1.10.39,
+  `leptris-ruby` 1.10.35.0, `leptris-py` 1.10.35.0,
+  `leptris-ts` 0.1.142 and `yeptris-rs` 0.6.129;
 * source ahead of the published release (`released_status: behind`):
-  `moxml-py` (source 0.1.12, published 0.1.11), `leptris-ruby`
-  (source 1.10.35.0, published 1.10.34.0), `leptris-py`
-  (source 1.10.35.0, published 1.10.32.0) and `yeptris-ts`
+  `moxml-rs` (source 0.1.29, published 0.1.28), `moxml-py`
+  (source 0.1.12, published 0.1.11) and `yeptris-ts`
   (source 0.6.128, published 0.6.127);
-* `leptris-c` (source 1.10.36) and `yeptris-c` are `source-only`.
+* `leptris-c` (source 1.10.37) and `yeptris-c` are `source-only`.
 
 The canon-py and canon-ts dependency pins resolve to canon-rs 0.1.13, and
 `tools/check_skew.py --github` reports zero findings. The scheduled skew
