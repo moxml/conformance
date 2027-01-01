@@ -42,11 +42,11 @@
       "consumer_repo": "moxml/canon",
       "dependency": "leptris-ruby",
       "dependency_package": "leptris",
-      "dependency_version": "1.10.34.0",
+      "dependency_version": "1.10.35.0",
       "kind": "gemspec-dependency",
       "policy": "range-satisfied-by-current",
       "file": "canon.gemspec",
-      "snippet": "spec.add_dependency \"leptris\", \"~> 1.10.34.0\""
+      "snippet": "spec.add_dependency \"leptris\", \"~> 1.10.35.0\""
     },
     {
       "id": "canon-yeptris",
@@ -78,11 +78,11 @@
       "consumer_repo": "moxml/canon-rs",
       "dependency": "leptris-rs",
       "dependency_package": "leptris",
-      "dependency_version": "1.10.37",
+      "dependency_version": "1.10.39",
       "kind": "cargo-dependency",
       "policy": "range-satisfied-by-current",
       "file": "Cargo.toml",
-      "snippet": "leptris = \"1.10.37\""
+      "snippet": "leptris = \"1.10.39\""
     },
     {
       "id": "canon-rs-yeptris",
@@ -114,11 +114,11 @@
       "consumer_repo": "moxml/moxml-rs",
       "dependency": "leptris-rs",
       "dependency_package": "leptris",
-      "dependency_version": "1.10.37",
+      "dependency_version": "1.10.39",
       "kind": "cargo-dependency",
       "policy": "range-satisfied-by-current",
       "file": "Cargo.toml",
-      "snippet": "leptris = \"1.10.37\""
+      "snippet": "leptris = \"1.10.39\""
     },
     {
       "id": "moxml-rs-yeptris",
