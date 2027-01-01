@@ -75,15 +75,18 @@
       "jurisdictions": ["W3C"],
       "url": "https://www.w3.org/groups/wg/json-ld/",
       "corpus": {
-        "families": [],
-        "coverage": "none",
+        "families": [
+          "jsonld11",
+          "jsonld12"
+        ],
+        "coverage": "partial",
         "gaps": [
-          "JSON-LD 1.2 drafts are not covered; the jsonld11 family carries JSON-LD 1.1 toRdf vectors only"
+          "5 ledgered JSON-LD 1.2 draft toRdf delta tests (container_null 1, graph_container_array 4) do not yet pass in canon; the full JSON-LD 1.2 Recommendation surface is not covered"
         ]
       },
       "owner": "moxml conformance maintainers",
       "last_reviewed": "2027-01-01",
-      "notes": "canon implements JSON-LD 1.1 only; JSON-LD 1.2 compatibility is tracked as canon-rs R5 (moxml/canon-rs#68)."
+      "notes": "canon implements JSON-LD 1.1 only; the corpus jsonld12 family carries the 3 expected-pass cases of the W3C JSON-LD 1.2 draft delta subset, while 5 draft tests remain ledgered divergences tracked as canon-rs R5 (moxml/canon-rs#68)."
     },
     {
       "id": "cbor-ld-1-0",

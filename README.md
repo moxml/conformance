@@ -391,7 +391,7 @@ A run emits a report matching `schema/conformance-report.schema.json`:
   "capabilities": ["format/json", "…"],
   "selection": { "families": [], "operations": [], "capabilities": [],
                  "hazards": "include", "timeout_seconds": 15.0 },
-  "summary": { "total": 943, "passed": 940, "failed": 0, "skipped": 3 },
+  "summary": { "total": 946, "passed": 943, "failed": 0, "skipped": 3 },
   "results": [
     { "id": "jcs/worked-example", "family": "jcs",
       "operation": "canonicalize", "status": "pass", "reason": null,
@@ -523,6 +523,12 @@ is migrated into dedicated families (moxml/conformance#2):
   suite) and the two N-Quads lexical-escaping rows; the ledger refusal
   rows and `test074` poison clique are already carried by the `jcs` and
   `hazard` families.
+* `jsonld12` — the 3 expected-pass cases of the vendored W3C JSON-LD 1.2
+  draft toRdf delta subset (`moxml/canon` `spec/fixtures/jsonld/draft12`,
+  upstream `specVersion: json-ld-1.1`); the 5 draft tests exercising new
+  JSON-LD 1.2 features (`container_null` 1, `graph_container_array` 4)
+  remain ledgered canon divergences (moxml/canon-rs#68) and are recorded
+  as horizon gaps rather than seeded.
 
 ## Hazard vectors and limit-name mapping
 

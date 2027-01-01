@@ -26,6 +26,7 @@ work, moxml/conformance#3).
 | `agent_payload/vectors.json` (+ PROVENANCE.md) | 2 | 44 KiB | corpus (shared, byte-identical with canon-rs) | **migrated** → `signing-preimages` (83 cases) by `tools/migrations/migrate_agent_payload_vectors.py`; vendored copy removal tracked below |
 | `rdfc10/` (W3C rdf-canon suite) | 153 | 55 KiB | corpus (shared; `manifest.csv` differs slightly from canon-rs copy) | **migrated** → `rdfc10` (63 SHA-256 eval + 20 identifiers-map + §4.4.2 example + digest seed = 85 cases) by `tools/migrations/migrate_rdfc10_vectors.py`; test074 is `hazard/rdfc-poison-clique`; test075 (SHA-384) documented gap |
 | `jsonld/` (W3C json-ld-api toRdf subset) | 149 | 63 KiB | corpus (shared, byte-identical with canon-rs) | **migrated** → `jsonld11` (78 cases: 64 positive, 14 negative, 4 context documents) by `tools/migrations/migrate_jsonld_vectors.py`; vendored copy removal tracked below |
+| `jsonld/draft12/` (W3C JSON-LD 1.2 draft toRdf delta subset) | 17 | 14 KiB | corpus (canon-only; added in moxml/canon#529) | **migrated** → `jsonld12` (3 expected-pass cases, upstream `specVersion: json-ld-1.1`) by `tools/migrations/migrate_jsonld12_draft.py`; the 5 ledgered divergences (`container_null` 1, `graph_container_array` 4) stay recorded as canon-rs R5 / horizon gaps |
 | `c14n/` (W3C C14N 1.0 examples 3.1, 3.3) | 4 | 1 KiB | corpus (W3C examples) | **migrated** → `xml-c14n` (`w3c-example-3-1-pis-comments`, `w3c-example-3-3-start-end-tags`; 3.3 corrected to the W3C specification bytes); the 3.3 canon comparison-form output is pinned by `canon-comparison-start-end-tags` |
 | `toml/toml-test/` (toml-test corpus) | 41 | 7 KiB | external suite (shared with canon-rs) | **external** — upstream `toml-test`; canon's `toml` family carries the 12 cross-runtime TOML canonical rows instead |
 | `corpora/xml-conformance/` (libxml2 instance corpus) | 971 total across `corpora/` | 795 KiB | external suite | **external** — upstream XML Conformance; gate remains in canon |
@@ -125,5 +126,5 @@ fails the conformance skew workflow.
    `docs/pin-bump.md`.
 
 All `conformance.json` and `html_conformance.json` sections are now in the
-corpus: the ledger migration is complete (16 families, 943 cases); only
+corpus: the ledger migration is complete (17 families, 946 cases); only
 the consumer adoption above and the pin-bump lane remain.

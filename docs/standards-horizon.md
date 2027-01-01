@@ -12,15 +12,15 @@ Single source: `registry/standards-horizon.json` (moxml/conformance#4). Coverage
 - Next review due: 2027-04-01
 - Owner: moxml conformance maintainers
 - Process: `docs/standards-horizon-review.md`
-- Corpus: version 0.1.0, digest `sha256:5b86df0d6dae44715d9611e0ec959b15b00e25d413bbacec9e1c2cd25d5ff090`
+- Corpus: version 0.1.0, digest `sha256:739873d485f4e4fb978dbddaf1fb1b9c2251ccfd49f5453e9b42c792738cb186`
 
 ## Coverage summary
 
 | Coverage | Entries |
 | --- | --- |
 | covered | 3 |
-| partial | 5 |
-| none | 7 |
+| partial | 6 |
+| none | 6 |
 | total | 15 |
 
 Coverage is defined by the registry generator: *covered* = the listed corpus families carry cases and no gaps are declared; *partial* = listed families have cases but gaps are declared; *none* = no listed family or no cases.
@@ -31,7 +31,7 @@ Coverage is defined by the registry generator: *covered* = the listed corpus fam
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [`rfc-8785-jcs`](https://www.rfc-editor.org/rfc/rfc8785) | canonicalization | RFC 8785 | RFC 8785 (June 2020) | superseded | 2020-06 | — | `jcs` | 90 | covered |
 | [`ostera-ts-1000`](https://pub.ostera.org/jcs/v1.0/) | canonicalization | OSTERA TS 1000 | 1.0 | published | 2026-12-30 | — | `jcs` | 90 | covered |
-| [`w3c-json-ld-1-2`](https://www.w3.org/groups/wg/json-ld/) | linked-data | W3C JSON-LD 1.2 | 1.2 (draft) | draft | — | 2027-Q4 | — | 0 | none |
+| [`w3c-json-ld-1-2`](https://www.w3.org/groups/wg/json-ld/) | linked-data | W3C JSON-LD 1.2 | 1.2 (draft) | draft | — | 2027-Q4 | `jsonld11`, `jsonld12` | 81 | partial |
 | [`cbor-ld-1-0`](https://w3c.github.io/cbor-ld/) | linked-data | W3C CBOR-LD 1.0 | 1.0 (draft) | draft | — | 2027-Q1 | — | 0 | none |
 | [`rdfc-1-0`](https://www.w3.org/TR/rdf-canon/) | rdf | W3C RDF Dataset Canonicalization 1.0 (RDFC-1.0) | 1.0 | recommendation | 2024-05-21 | — | `rdfc10` | 87 | covered |
 | [`rdf-1-2`](https://www.w3.org/TR/rdf12-concepts/) | rdf | W3C RDF 1.2 / RDF-star | 1.2 (Candidate Recommendation Draft) | candidate-recommendation | 2026-11-16 | 2027 | `rdfc10` | 87 | partial |
@@ -63,9 +63,9 @@ All enforcement, applicability and target dates in the registry, sorted by date.
 
 ## Coverage gaps
 
-### `w3c-json-ld-1-2` — W3C JSON-LD 1.2 (none)
+### `w3c-json-ld-1-2` — W3C JSON-LD 1.2 (partial)
 
-- JSON-LD 1.2 drafts are not covered; the jsonld11 family carries JSON-LD 1.1 toRdf vectors only
+- 5 ledgered JSON-LD 1.2 draft toRdf delta tests (container_null 1, graph_container_array 4) do not yet pass in canon; the full JSON-LD 1.2 Recommendation surface is not covered
 
 ### `cbor-ld-1-0` — W3C CBOR-LD 1.0 (none)
 

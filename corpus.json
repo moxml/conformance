@@ -108,6 +108,17 @@
       "spec": "W3C JSON-LD 1.1 Processing Algorithms and API"
     },
     {
+      "id": "jsonld12",
+      "title": "W3C JSON-LD 1.2 draft toRdf delta subset (expected-pass cases)",
+      "manifest": "manifests/jsonld12.json",
+      "case_count": 3,
+      "hazard_count": 0,
+      "operations": [
+        "canonicalize"
+      ],
+      "spec": "W3C JSON-LD 1.2 draft toRdf delta subset"
+    },
+    {
       "id": "patch",
       "title": "Document patch and merge-patch generation and application (JSON, YAML, XML)",
       "manifest": "manifests/patch.json",
