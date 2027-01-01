@@ -99,6 +99,27 @@ module ConformanceCanonAdapter
 
   module_function
 
+  # Digest of the installed canon gem artifact: SHA-256 over the sorted
+  # gemspec file list with each file's own SHA-256. Binds compatibility
+  # claims and conformance reports to the exact gem contents.
+  def implementation_digest
+    @implementation_digest ||= begin
+      spec = Gem.loaded_specs["canon"]
+      sha = Digest::SHA256.new
+      if spec
+        spec.files.sort.each do |file|
+          path = File.join(spec.full_gem_path, file)
+          next unless File.file?(path)
+
+          sha << file << "\0" << Digest::SHA256.file(path).hexdigest << "\n"
+        end
+        "sha256:#{sha.hexdigest}"
+      else
+        "sha256:#{Digest::SHA256.hexdigest("canon-#{Canon::VERSION}")}"
+      end
+    end
+  end
+
   # base64 via pack/unpack: the base64 gem is no longer a default gem in
   # Ruby 3.4, and the adapter must run with only the canon gem installed.
   def b64_encode(bytes)
@@ -518,6 +539,7 @@ $stdin.each_line do |line|
         "version" => Canon::VERSION,
         "language" => "ruby",
         "homepage" => "https://github.com/moxml/canon",
+        "digest" => ConformanceCanonAdapter.implementation_digest,
       },
       "capabilities" => ConformanceCanonAdapter::CAPABILITIES,
     })
