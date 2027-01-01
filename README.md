@@ -76,8 +76,9 @@ python3 tools/conformance_runner.py run \
   --out conformance-report.json
 
 # 3. Verify the report and apply the release gate.
-#    (canon declares every capability except hazard/stream-buffer, whose
-#    vector is a tracked blocker: one skip, zero failures.)
+#    (canon declares every capability except profile/spec-bytes and
+#    hazard/stream-buffer, whose vectors are tracked gaps: three skips,
+#    zero failures.)
 python3 tools/verify_report.py conformance-report.json --corpus .
 ```
 
@@ -221,13 +222,18 @@ Capabilities are namespaced tokens `<namespace>/<name>`:
 * `spec/<spec>` — `rfc8785`, `oster-ts-1000`, `c14n-1.0`, `c14n-1.1`,
   `exc-c14n`, `c14n-subset`, `canon-c14n-w1.1`, `rdfc-1.0`, `rfc8949`,
   `jsonld-1.1`, `jsonld-1.2`, `rfc7515`, `rfc7638`, `rfc9052`, `c2pa-2.2`,
-  `a2a-1.0`, `scitt`, `data-integrity`, `toml-1.1`.
+  `a2a-1.0`, `scitt`, `data-integrity`, `toml-1.1`,
+  `canon-json-formatter`, `canon-yaml-canonical`,
+  `canon-html-canonical`, `canon-equivalence`.
 * `profile/<name>` — a canonical-form profile, where a case needs one.
   `profile/spec-bytes` means the implementation emits the specification's
   canonical bytes (for W3C C14N 1.1: inter-element whitespace retained and
   DTD ATTLIST default attributes applied); an implementation whose canonical
   form normalizes those (e.g. canon's W1.1 comparison form) must not claim
   it, and the case is reported as a capability skip.
+* `lane/streaming` — the implementation provides the streaming digest lane
+  (`Canon::Digest.digest_io` over the canonical form) exercised by the
+  `streaming_digests` rows of the `digests` family.
 * `selection/xpath-subset` — node-set (XPath) subset canonicalization.
 * `hazard/bounded` — the implementation enforces the bounded-resource
   guarantee required by hazard vectors.
@@ -247,7 +253,8 @@ Two expected-error kinds:
 * `refusal` — the input is rejected by the specification or a documented
   strict surface. `code` is a refusal reason in snake_case: `duplicate_key`,
   `lone_surrogate`, `non_finite`, `integer_out_of_range`, `invalid_utf8`,
-  `malformed_json`, `malformed_cbor`, `malformed_toml`, `jsonld_error`,
+  `malformed_json`, `malformed_yaml`, `malformed_cbor`, `malformed_toml`,
+  `malformed_xml`, `invalid_namespace_uri`, `invalid_xpath`, `jsonld_error`,
   `rdfc_work_budget`.
 * `limit` — a resource bound was exceeded and the implementation must fail
   fast with a structured error naming the limit. `code` is the canonical
@@ -383,7 +390,7 @@ A run emits a report matching `schema/conformance-report.schema.json`:
   "capabilities": ["format/json", "…"],
   "selection": { "families": [], "operations": [], "capabilities": [],
                  "hazards": "include", "timeout_seconds": 15.0 },
-  "summary": { "total": 91, "passed": 90, "failed": 0, "skipped": 1 },
+  "summary": { "total": 854, "passed": 851, "failed": 0, "skipped": 3 },
   "results": [
     { "id": "jcs/worked-example", "family": "jcs",
       "operation": "canonicalize", "status": "pass", "reason": null,
@@ -464,6 +471,54 @@ but not `profile/spec-bytes`: canon's reference run therefore reports the
 two W3C specification-bytes examples as skips and passes every other
 `xml-c14n` case, including Exclusive C14N (spec bytes: whitespace
 retained, DTD defaults applied) and subset canonicalization.
+
+The cross-runtime ledger rows migrated into `xml-c14n` (`c14n-*`,
+`exclusive-*`, `subset-*`) pin canon's W1.1 comparison-form bytes (for
+example blank-run normalization and document-level comment/PI ordering),
+so they additionally require `spec/canon-c14n-w1.1`. An implementation
+that emits W3C specification bytes (such as the lxml kit adapter) reports
+those rows as capability skips instead of failing on output differences.
+
+### Cross-runtime conformance-ledger families
+
+The remaining sections of the shared cross-runtime ledger
+(`canon-rs/tests/fixtures/conformance.json` and `html_conformance.json`)
+are migrated into dedicated families (moxml/conformance#2):
+
+* `xml-c14n` — the complete cross-runtime matrix: canonical (`c14n-*`),
+  Exclusive C14N (`exclusive-*`, including InclusiveNamespaces PrefixList
+  and XPath selection) and XPath-subset (`subset-*`) rows, with the
+  `invalid_namespace_uri` and `invalid_xpath` refusals; rows already
+  carried by a seed case are not duplicated.
+* `digests` — whole-document digests, digest-stability pins and the
+  streaming-lane digests (`lane/streaming`; the JCS lane hashes RFC 8785
+  canonical bytes), compared with `compare: "digest"`.
+* `json-formatter`, `yaml-canon`, `html-canonical` — the canonical
+  formatted forms (`canon-json-formatter`, `canon-yaml-canonical`,
+  `canon-html-canonical`); `yaml-canon/bad-yaml` refuses malformed YAML
+  (`malformed_yaml`).
+* `equivalence` — XML/YAML/JSON/HTML pairs under every named comparison
+  profile (`default`, `strict`, `rendered`, `spec_friendly`,
+  `content_only`, `html4`, `html5`), using the `verify` operation: the
+  output is a JSON object mapping each profile to canon's boolean result
+  (`compare: "json"`, `spec/canon-equivalence`).
+* `diffs` — structured DOM differences for JSON and YAML rows
+  (`operation: "diff"`): `{equivalent, differences:[{path, code,
+  dimension}]}`; integer comparison codes are emitted as the canonical
+  snake_case names.
+* `semantic-diff` — semantic tree diff rows (`operation: "diff"` with
+  `options.algorithm: "semantic"`): `{equivalent, operations,
+  differences, statistics, matches}` with matches sorted by `(a, b)`.
+* `jcs` and `rdfc10` — extended with the ledger rows: 9 additional JCS
+  canonical rows (`jcs/astral-keys` is already carried by the vector
+  suite) and the two N-Quads lexical-escaping rows; the ledger refusal
+  rows and `test074` poison clique are already carried by the `jcs` and
+  `hazard` families.
+
+The `patch` section (`patch_generate`, `patch_apply`, `merge_apply`,
+`merge_generate`) remains tracked on moxml/conformance#2: it needs
+dedicated `patch`/`merge-patch` operation vocabulary in the manifest
+schema before its rows can move into the corpus.
 
 ## Hazard vectors and limit-name mapping
 

@@ -1,0 +1,6 @@
+1: one
+true: yes
+"1": str
+null: nilv
+2.5: float
+:foo: sym

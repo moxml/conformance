@@ -1,0 +1,70 @@
+{
+  "differences": [
+    {
+      "attributes_after": null,
+      "attributes_before": {
+        "key": "b",
+        "type": "integer"
+      },
+      "dimension": "element_structure",
+      "normative": true,
+      "path": "/object[0]/value[1]",
+      "reason": "Element deleted: <value> [key=\"b\" type=\"integer\"] \"2\"",
+      "serialized_after": null,
+      "serialized_before": ""
+    }
+  ],
+  "equivalent": false,
+  "matches": [
+    {
+      "a": "/object",
+      "a_label": "object",
+      "b": "/object",
+      "b_label": "object"
+    },
+    {
+      "a": "/object/value[1]",
+      "a_label": "value",
+      "b": "/object/value[1]",
+      "b_label": "value"
+    }
+  ],
+  "operations": [
+    {
+      "content": "<value> [key=\"b\" type=\"integer\"] \"2\"",
+      "node": {
+        "attributes": {
+          "key": "b",
+          "type": "integer"
+        },
+        "label": "value",
+        "path": "/object/value[2]",
+        "value": "2"
+      },
+      "parent": {
+        "attributes": {},
+        "label": "object",
+        "path": "/object",
+        "value": null
+      },
+      "path": "/object/value[2]",
+      "position": 1,
+      "type": "delete"
+    }
+  ],
+  "statistics": {
+    "hash_matches": 2,
+    "match_ratio_tree1": 0.6666666666666666,
+    "match_ratio_tree2": 1.0,
+    "phases_executed": [
+      "hash_matching",
+      "similarity_matching",
+      "propagation"
+    ],
+    "propagation_matches": 0,
+    "similarity_matches": 0,
+    "total_matches": 2,
+    "tree1_nodes": 3,
+    "tree2_nodes": 2
+  }
+}

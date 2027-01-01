@@ -1,0 +1,10 @@
+{
+  "differences": [
+    {
+      "code": "unequal_primitives",
+      "dimension": null,
+      "path": "[1]"
+    }
+  ],
+  "equivalent": false
+}

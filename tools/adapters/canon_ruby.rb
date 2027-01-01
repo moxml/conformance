@@ -13,6 +13,7 @@
 
 require "json"
 require "digest"
+require "stringio"
 
 begin
   require "canon"
@@ -73,7 +74,34 @@ module ConformanceCanonAdapter
     rfc8785 oster-ts-1000 c14n-1.0 c14n-1.1 exc-c14n c14n-subset
     canon-c14n-w1.1 rdfc-1.0 rfc8949 jsonld-1.1 rfc7515 rfc7638 rfc9052
     c2pa-2.2 a2a-1.0 scitt data-integrity toml-1.1
+    canon-json-formatter canon-yaml-canonical canon-html-canonical
+    canon-equivalence
   ].freeze
+
+  # Digest lane features. lane/streaming gates the streaming-digest vectors
+  # (Canon::Digest.digest_io over the canonical form; the JCS lane hashes
+  # the RFC 8785 canonical bytes).
+  LANE_FEATURES = %w[lane/streaming].freeze
+
+  # Ruby Canon comparison-result integer constants -> canonical snake_case
+  # difference codes (the same names canon-rs emits).
+  DIFF_CODE_NAMES = {
+    Canon::Comparison::MISSING_ATTRIBUTE => "missing_attribute",
+    Canon::Comparison::MISSING_NODE => "missing_node",
+    Canon::Comparison::UNEQUAL_ATTRIBUTES => "unequal_attributes",
+    Canon::Comparison::UNEQUAL_COMMENTS => "unequal_comments",
+    Canon::Comparison::UNEQUAL_DOCUMENTS => "unequal_documents",
+    Canon::Comparison::UNEQUAL_ELEMENTS => "unequal_elements",
+    Canon::Comparison::UNEQUAL_NODES_TYPES => "unequal_node_types",
+    Canon::Comparison::UNEQUAL_TEXT_CONTENTS => "unequal_text_contents",
+    Canon::Comparison::MISSING_HASH_KEY => "missing_hash_key",
+    Canon::Comparison::UNEQUAL_HASH_VALUES => "unequal_hash_values",
+    Canon::Comparison::UNEQUAL_HASH_KEY_ORDER => "unequal_hash_key_order",
+    Canon::Comparison::UNEQUAL_ARRAY_LENGTHS => "unequal_array_lengths",
+    Canon::Comparison::UNEQUAL_ARRAY_ELEMENTS => "unequal_array_elements",
+    Canon::Comparison::UNEQUAL_TYPES => "unequal_types",
+    Canon::Comparison::UNEQUAL_PRIMITIVES => "unequal_primitives",
+  }.freeze
 
   # Node-set selection features. canon supports XPath subset selection for
   # C14N subset and Exclusive C14N (moxml/conformance xml-c14n family).
@@ -94,6 +122,7 @@ module ConformanceCanonAdapter
            .map { |format| "format/#{format}" } +
     SPECS.map { |spec| "spec/#{spec}" } +
     SELECTION_FEATURES +
+    LANE_FEATURES +
     HAZARD_CLASSES.map { |klass| "hazard/#{klass}" }
   ).freeze
 
@@ -260,6 +289,12 @@ module ConformanceCanonAdapter
           "error" => { "code" => "invalid_utf8", "message" => error.message },
         }
       end
+      if error.message =~ /XPath|predicate|xpath/i
+        return {
+          "status" => "error",
+          "error" => { "code" => "invalid_xpath", "message" => error.message },
+        }
+      end
     when Canon::TomlUnavailableError
       return {
         "status" => "error",
@@ -281,6 +316,21 @@ module ConformanceCanonAdapter
         "status" => "error",
         "error" => { "code" => "malformed_toml", "message" => error.message },
       }
+    when Canon::ValidationError
+      return {
+        "status" => "error",
+        "error" => {
+          "code" => error.message =~ /YAML/i ? "malformed_yaml" : "validation_error",
+          "message" => error.message,
+        },
+      }
+    when Canon::Error
+      if error.message =~ /Relative namespace URI/i
+        return {
+          "status" => "error",
+          "error" => { "code" => "invalid_namespace_uri", "message" => error.message },
+        }
+      end
     end
     {
       "status" => "error",
@@ -348,16 +398,26 @@ module ConformanceCanonAdapter
       case options["mode"]
       when "exclusive"
         prefixes = options["inclusive_ns_prefixes"] || []
-        output = Canon::Xml::ExclusiveC14n.canonicalize(
-          utf8(input), with_comments: with_comments,
-                       inclusive_ns_prefixes: prefixes,
-                       xpath: options["xpath"]
-        )
+        begin
+          output = Canon::Xml::ExclusiveC14n.canonicalize(
+            utf8(input), with_comments: with_comments,
+                         inclusive_ns_prefixes: prefixes,
+                         xpath: options["xpath"]
+          )
+        rescue ArgumentError => e
+          code = e.message =~ /invalid byte sequence|invalid encoding/i ? "invalid_utf8" : "invalid_xpath"
+          return { "status" => "error", "error" => { "code" => code, "message" => e.message } }
+        end
         return ok_output(output.b, "application/xml")
       when "subset"
-        output = Canon::Xml::C14n.canonicalize_subset(
-          utf8(input), options.fetch("xpath"), with_comments: with_comments
-        )
+        begin
+          output = Canon::Xml::C14n.canonicalize_subset(
+            utf8(input), options.fetch("xpath"), with_comments: with_comments
+          )
+        rescue ArgumentError => e
+          code = e.message =~ /invalid byte sequence|invalid encoding/i ? "invalid_utf8" : "invalid_xpath"
+          return { "status" => "error", "error" => { "code" => code, "message" => e.message } }
+        end
         return ok_output(output.b, "application/xml")
       else
         output = Canon::Xml::C14n.canonicalize(
@@ -415,6 +475,16 @@ module ConformanceCanonAdapter
       return ok_output(Canon::AgentPayload.jwk_thumbprint(jwk).b, "text/plain")
     when "jcs_digest"
       return ok_output(Canon::AgentPayload.digest(input).b, "text/plain")
+    end
+    if options["streaming"]
+      if options["format"] == "json" && options["lane"] == "jcs"
+        canonical = Canon::AgentPayload.jcs_preimage(input)
+        return ok_output(Digest::SHA256.hexdigest(canonical).b, "text/plain")
+      end
+      digest = Canon::Digest.digest_io(
+        StringIO.new(input), options.fetch("format").to_sym
+      )
+      return ok_output(digest.b, "text/plain")
     end
     case options["format"]
     when "json"
@@ -496,6 +566,142 @@ module ConformanceCanonAdapter
     { "status" => "unsupported", "reason" => "parse format #{options['format'].inspect}" }
   end
 
+  # --- verify ---------------------------------------------------------------
+
+  # Equivalence profiles: inputs `a` and `b`, option `format` and the
+  # `profiles` list; the output is a JSON object mapping every profile name
+  # to its boolean result (canon Canon::Comparison.equivalent? under each
+  # named profile; `default` passes no profile).
+  def verify(case_params)
+    options = case_params["options"] || {}
+    inputs = case_params["inputs"] || {}
+    format = options.fetch("format").to_sym
+    first = utf8(b64_decode(inputs.fetch("a")["data_b64"]))
+    second = utf8(b64_decode(inputs.fetch("b")["data_b64"]))
+    result = options.fetch("profiles").each_with_object({}) do |name, out|
+      opts = { format: format }
+      opts[:profile] = name.to_sym unless name == "default"
+      out[name] = Canon::Comparison.equivalent?(first, second, opts) ? true : false
+    end
+    ok_output(JSON.generate(result).b, "application/json")
+  end
+
+  # --- diff -----------------------------------------------------------------
+
+  def tree_node_payload(node)
+    {
+      "label" => node.label,
+      "value" => node.value,
+      "attributes" => node.attributes || {},
+      "path" => node.xpath,
+    }
+  end
+
+  def operation_payload(operation)
+    payload = { "type" => operation.type.to_s }
+    operation.metadata.each do |key, value|
+      next if value.nil?
+
+      payload[key.to_s] = if value.is_a?(Canon::TreeDiff::Core::TreeNode)
+                            tree_node_payload(value)
+                          else
+                            value
+                          end
+    end
+    payload
+  end
+
+  def semantic_difference_payload(difference)
+    {
+      "path" => difference.path,
+      "dimension" => difference.dimension&.to_s,
+      "reason" => difference.reason,
+      "normative" => difference.normative ? true : false,
+      "serialized_before" => difference.serialized_before,
+      "serialized_after" => difference.serialized_after,
+      "attributes_before" => difference.attributes_before,
+      "attributes_after" => difference.attributes_after,
+    }
+  end
+
+  def structured_difference_payload(difference)
+    if difference.is_a?(Hash)
+      code = difference[:diff_code]
+      return {
+        "path" => difference[:path].to_s,
+        "code" => DIFF_CODE_NAMES.fetch(code, code.to_s),
+        "dimension" => difference[:dimension]&.to_s,
+      }
+    end
+    {
+      "path" => difference.path.to_s,
+      "code" => difference.respond_to?(:code) ? difference.code.to_s : nil,
+      "dimension" => difference.dimension&.to_s,
+    }
+  end
+
+  def statistics_payload(statistics)
+    (statistics || {}).each_with_object({}) do |(key, value), out|
+      out[key.to_s] = value.is_a?(Array) ? value.map(&:to_s) : value
+    end
+  end
+
+  def matching_payload(matching)
+    return [] unless matching
+
+    matches = matching.pairs.map do |left, right|
+      {
+        "a" => left.xpath,
+        "b" => right.xpath,
+        "a_label" => left.label,
+        "b_label" => right.label,
+      }
+    end
+    matches.sort_by { |match| [match["a"].to_s, match["b"].to_s] }
+  end
+
+  # Difference operation. Options:
+  #   format   - xml / json / yaml / html
+  #   profile  - the comparison profile name (default passes none)
+  #   match    - optional custom match options (comments, attribute_order,
+  #              attribute_values, text_content)
+  #   algorithm - "semantic" selects the tree-diff result (operations,
+  #              differences, statistics and matches); otherwise the
+  #              structured DOM difference list (path, code, dimension).
+  def diff(case_params)
+    options = case_params["options"] || {}
+    inputs = case_params["inputs"] || {}
+    format = options.fetch("format").to_sym
+    first = utf8(b64_decode(inputs.fetch("a")["data_b64"]))
+    second = utf8(b64_decode(inputs.fetch("b")["data_b64"]))
+    opts = { format: format, verbose: true }
+    if options["profile"] && options["profile"] != "default"
+      opts[:profile] = options["profile"].to_sym
+    end
+    if options["match"]
+      opts[:match] = options["match"].transform_keys(&:to_sym)
+                                    .transform_values(&:to_sym)
+    end
+    if options["algorithm"] == "semantic"
+      opts[:diff_algorithm] = :semantic
+      result = Canon::Comparison.equivalent?(first, second, opts)
+      payload = {
+        "equivalent" => result.equivalent? ? true : false,
+        "operations" => result.operations.map { |op| operation_payload(op) },
+        "differences" => result.differences.map { |d| semantic_difference_payload(d) },
+        "statistics" => statistics_payload(result.match_options[:tree_diff_statistics]),
+        "matches" => matching_payload(result.match_options[:tree_diff_matching]),
+      }
+    else
+      result = Canon::Comparison.equivalent?(first, second, opts)
+      payload = {
+        "equivalent" => result.equivalent? ? true : false,
+        "differences" => result.differences.map { |d| structured_difference_payload(d) },
+      }
+    end
+    ok_output(JSON.generate(payload).b, "application/json")
+  end
+
   # --- dispatch -------------------------------------------------------------
 
   def execute(case_params)
@@ -504,6 +710,8 @@ module ConformanceCanonAdapter
     when "digest" then digest(case_params)
     when "preimage" then preimage(case_params)
     when "parse" then parse(case_params)
+    when "verify" then verify(case_params)
+    when "diff" then diff(case_params)
     else
       { "status" => "unsupported", "reason" => "operation #{case_params['operation'].inspect}" }
     end

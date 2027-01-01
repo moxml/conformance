@@ -1,0 +1,3821 @@
+{
+  "schema": "moxml-conformance-manifest/1",
+  "family": "equivalence",
+  "corpus_version": "0.1.0",
+  "title": "Cross-format document equivalence profiles (XML, YAML, JSON, HTML)",
+  "description": "Cross-runtime equivalence vectors migrated from the canon conformance ledger (moxml/conformance#2): 25 XML, 15 YAML, 12 JSON and 17 HTML pairs, each pinning the boolean result under every named comparison profile as a JSON result map.",
+  "spec": {
+    "standard": "canon document equivalence",
+    "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+    "url": "https://github.com/moxml/canon"
+  },
+  "provenance": {
+    "source": "canon cross-runtime contract vectors (conformance.json xml/yaml/json_equivalence; html_conformance.json html_equivalence)",
+    "note": "verify outputs a JSON object mapping each profile name in options.profiles to canon's equivalence result."
+  },
+  "license": "BSD-2-Clause",
+  "cases": [
+    {
+      "id": "equivalence/html-attr-order",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/html-attr-order/input-a.html",
+          "sha256": "c060819358b2d5c05775c0e64535b7f27a15905b3dee1c27a61116541c861ad8",
+          "bytes": 24,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/html-attr-order/input-b.html",
+          "sha256": "11473cfc742f317987d2fdf97c39e055cff85ea2c642f719a80cc924a0d98ef4",
+          "bytes": 24,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html",
+        "profiles": [
+          "content_only",
+          "default",
+          "html4",
+          "html5",
+          "rendered",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/html-attr-order/expected.json",
+          "sha256": "a2b074f673cdd9788f98534da3223fdad0bb24e49adae86cbb5e75d2e43f9ae1",
+          "bytes": 146,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/html",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (html_conformance.json html_equivalence/attr-order)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/html-attr-value-ws",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/html-attr-value-ws/input-a.html",
+          "sha256": "490baa42a97d0cd268b2768a02bba1cfbff4bb518031a7a487ebcc0cda43ed05",
+          "bytes": 25,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/html-attr-value-ws/input-b.html",
+          "sha256": "884521e385fc4c5d6a9c1b8880cddf5a45e12d119addd2d8b93059e56b6c024d",
+          "bytes": 24,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html",
+        "profiles": [
+          "content_only",
+          "default",
+          "html4",
+          "html5",
+          "rendered",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/html-attr-value-ws/expected.json",
+          "sha256": "4e23932250d9b45b744d6595395d1ab81dd398886932bded2ff0039ca5430771",
+          "bytes": 147,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/html",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (html_conformance.json html_equivalence/attr-value-ws)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/html-block-whitespace",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/html-block-whitespace/input-a.html",
+          "sha256": "ffe3cdeefb7b469a385d57c571ad282dfa5abd15e360d2599d144fca7161a357",
+          "bytes": 27,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/html-block-whitespace/input-b.html",
+          "sha256": "17335291eba073045005c22b578d15a31d32a6172daad3381e7907cd0e8c2d75",
+          "bytes": 28,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html",
+        "profiles": [
+          "content_only",
+          "default",
+          "html4",
+          "html5",
+          "rendered",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/html-block-whitespace/expected.json",
+          "sha256": "f9f769f8f47f8866299984a59c07ecdf6864cb96bc49613b0f715fd80947a5e9",
+          "bytes": 143,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/html",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (html_conformance.json html_equivalence/block-whitespace)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/html-case",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/html-case/input-a.html",
+          "sha256": "b8c95bce332e6b8a3e56007ce1472973312d6db6ddf081677e0bbf133c8500a2",
+          "bytes": 8,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/html-case/input-b.html",
+          "sha256": "31d8e07ec305ac4e2515d1f0b1c8c603b3858044eb7d97807d6d0970838cb0be",
+          "bytes": 8,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html",
+        "profiles": [
+          "content_only",
+          "default",
+          "html4",
+          "html5",
+          "rendered",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/html-case/expected.json",
+          "sha256": "f9f769f8f47f8866299984a59c07ecdf6864cb96bc49613b0f715fd80947a5e9",
+          "bytes": 143,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/html",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (html_conformance.json html_equivalence/case)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/html-comment-content",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/html-comment-content/input-a.html",
+          "sha256": "6b6219fe1dc298398b5fd1377d83124f29cbd301a9076c59df140513af213897",
+          "bytes": 18,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/html-comment-content/input-b.html",
+          "sha256": "3937c3ca789f8a3f490750217a5cad8a5b2115926a82113bdb4f908ffde3d4b0",
+          "bytes": 18,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html",
+        "profiles": [
+          "content_only",
+          "default",
+          "html4",
+          "html5",
+          "rendered",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/html-comment-content/expected.json",
+          "sha256": "28c1250de6ad90393063e9260bd13dc629f8da2a8603eaa234445531441f8263",
+          "bytes": 144,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/html",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (html_conformance.json html_equivalence/comment-content)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/html-comment-in-p",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/html-comment-in-p/input-a.html",
+          "sha256": "c5360c1e12a05592c83940010fa09ebc80fa3b9e7681506e4df3c459bdb08dc2",
+          "bytes": 18,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/html-comment-in-p/input-b.html",
+          "sha256": "31d8e07ec305ac4e2515d1f0b1c8c603b3858044eb7d97807d6d0970838cb0be",
+          "bytes": 8,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html",
+        "profiles": [
+          "content_only",
+          "default",
+          "html4",
+          "html5",
+          "rendered",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/html-comment-in-p/expected.json",
+          "sha256": "28c1250de6ad90393063e9260bd13dc629f8da2a8603eaa234445531441f8263",
+          "bytes": 144,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/html",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (html_conformance.json html_equivalence/comment-in-p)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/html-doctype-vs-none",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/html-doctype-vs-none/input-a.html",
+          "sha256": "e0ef8dd302e02bef2d153928ce96a127ff7718030fb78c048c34590810ee282e",
+          "bytes": 23,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/html-doctype-vs-none/input-b.html",
+          "sha256": "31d8e07ec305ac4e2515d1f0b1c8c603b3858044eb7d97807d6d0970838cb0be",
+          "bytes": 8,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html",
+        "profiles": [
+          "content_only",
+          "default",
+          "html4",
+          "html5",
+          "rendered",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/html-doctype-vs-none/expected.json",
+          "sha256": "f9f769f8f47f8866299984a59c07ecdf6864cb96bc49613b0f715fd80947a5e9",
+          "bytes": 143,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/html",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (html_conformance.json html_equivalence/doctype-vs-none)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/html-element-position",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/html-element-position/input-a.html",
+          "sha256": "ffe3cdeefb7b469a385d57c571ad282dfa5abd15e360d2599d144fca7161a357",
+          "bytes": 27,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/html-element-position/input-b.html",
+          "sha256": "bea90da322dfdd4c2217fd0cd9d3d7d0b7e206c83a928a76737fd488ab35005f",
+          "bytes": 27,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html",
+        "profiles": [
+          "content_only",
+          "default",
+          "html4",
+          "html5",
+          "rendered",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/html-element-position/expected.json",
+          "sha256": "0a142b879aa8368c987ef2636b909c7bdf5c732f7043ee99a9f73d2355dc9332",
+          "bytes": 150,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/html",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (html_conformance.json html_equivalence/element-position)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/html-entity",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/html-entity/input-a.html",
+          "sha256": "9d01a2f4885095a9a22c368c3ba93f990016ffbcebc803ea4a242c0b0aee005a",
+          "bytes": 12,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/html-entity/input-b.html",
+          "sha256": "d668c3711a2c9edfb2814d60e8451f2e99f9f6f3e0cbf7e2573c36857f51ee0f",
+          "bytes": 12,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html",
+        "profiles": [
+          "content_only",
+          "default",
+          "html4",
+          "html5",
+          "rendered",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/html-entity/expected.json",
+          "sha256": "f9f769f8f47f8866299984a59c07ecdf6864cb96bc49613b0f715fd80947a5e9",
+          "bytes": 143,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/html",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (html_conformance.json html_equivalence/entity)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/html-identical",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/html-identical/input-a.html",
+          "sha256": "0a4735281db700223af63abc387c351f64ea6961a1ef955631df08d96169e772",
+          "bytes": 9,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/html-identical/input-b.html",
+          "sha256": "0a4735281db700223af63abc387c351f64ea6961a1ef955631df08d96169e772",
+          "bytes": 9,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html",
+        "profiles": [
+          "content_only",
+          "default",
+          "html4",
+          "html5",
+          "rendered",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/html-identical/expected.json",
+          "sha256": "f9f769f8f47f8866299984a59c07ecdf6864cb96bc49613b0f715fd80947a5e9",
+          "bytes": 143,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/html",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (html_conformance.json html_equivalence/identical)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/html-inline-vs-block-ws",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/html-inline-vs-block-ws/input-a.html",
+          "sha256": "4913cd4aa66637bba39d531678af533453ac05380296ecdb228a15b2c6a99941",
+          "bytes": 23,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/html-inline-vs-block-ws/input-b.html",
+          "sha256": "186753a830a5d9af79696d4e656f15293b7aca33ea34d0cb2d2345f89a8fcf1a",
+          "bytes": 24,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html",
+        "profiles": [
+          "content_only",
+          "default",
+          "html4",
+          "html5",
+          "rendered",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/html-inline-vs-block-ws/expected.json",
+          "sha256": "28c1250de6ad90393063e9260bd13dc629f8da2a8603eaa234445531441f8263",
+          "bytes": 144,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/html",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (html_conformance.json html_equivalence/inline-vs-block-ws)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/html-inline-ws",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/html-inline-ws/input-a.html",
+          "sha256": "4425c70f65c458839b1aa5cdd4f69a4532c4da29d85871f218d4f2092df3fbe4",
+          "bytes": 17,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/html-inline-ws/input-b.html",
+          "sha256": "1355de26224acbd44c0dd8e4dcba9b9b9a6caa8250b1a3ccf2eb38a4a04be8d5",
+          "bytes": 16,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html",
+        "profiles": [
+          "content_only",
+          "default",
+          "html4",
+          "html5",
+          "rendered",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/html-inline-ws/expected.json",
+          "sha256": "28c1250de6ad90393063e9260bd13dc629f8da2a8603eaa234445531441f8263",
+          "bytes": 144,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/html",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (html_conformance.json html_equivalence/inline-ws)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/html-pre-vs-normal",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/html-pre-vs-normal/input-a.html",
+          "sha256": "7c807d2b8656fcb821ebe72be05b481bad73e1aaca78b8d8b7988831d83eb907",
+          "bytes": 15,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/html-pre-vs-normal/input-b.html",
+          "sha256": "82c84984b437012a5477f3421993ace72d68d1876e710f933cfc774bba016b6f",
+          "bytes": 11,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html",
+        "profiles": [
+          "content_only",
+          "default",
+          "html4",
+          "html5",
+          "rendered",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/html-pre-vs-normal/expected.json",
+          "sha256": "0a142b879aa8368c987ef2636b909c7bdf5c732f7043ee99a9f73d2355dc9332",
+          "bytes": 150,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/html",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (html_conformance.json html_equivalence/pre-vs-normal)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/html-pre-ws",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/html-pre-ws/input-a.html",
+          "sha256": "7c807d2b8656fcb821ebe72be05b481bad73e1aaca78b8d8b7988831d83eb907",
+          "bytes": 15,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/html-pre-ws/input-b.html",
+          "sha256": "f58858292203ab69b6469ab2d82d1749962132d65ca5ec0f9aa8625bbe819138",
+          "bytes": 14,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html",
+        "profiles": [
+          "content_only",
+          "default",
+          "html4",
+          "html5",
+          "rendered",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/html-pre-ws/expected.json",
+          "sha256": "0a142b879aa8368c987ef2636b909c7bdf5c732f7043ee99a9f73d2355dc9332",
+          "bytes": 150,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/html",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (html_conformance.json html_equivalence/pre-ws)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/html-structure",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/html-structure/input-a.html",
+          "sha256": "bfddfd6d623e7551aa9254bab12e5cf1b067f8140eb4c6d3c3f9ec93a1442190",
+          "bytes": 25,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/html-structure/input-b.html",
+          "sha256": "8e328646e71fd9902b569d970dd2e233583d6c8d7681f1308dc3dadb8c0e7ec6",
+          "bytes": 14,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html",
+        "profiles": [
+          "content_only",
+          "default",
+          "html4",
+          "html5",
+          "rendered",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/html-structure/expected.json",
+          "sha256": "0a142b879aa8368c987ef2636b909c7bdf5c732f7043ee99a9f73d2355dc9332",
+          "bytes": 150,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/html",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (html_conformance.json html_equivalence/structure)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/html-text-diff",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/html-text-diff/input-a.html",
+          "sha256": "df5ddd75e1e0e3fee2eb4c4d7a160f2673560df8afb145ba651b43f100c0dc57",
+          "bytes": 8,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/html-text-diff/input-b.html",
+          "sha256": "b8fa62ed9cd18a7750d99bdde44597f4579cb8c049fa244291ab2686d6c72c6e",
+          "bytes": 8,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html",
+        "profiles": [
+          "content_only",
+          "default",
+          "html4",
+          "html5",
+          "rendered",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/html-text-diff/expected.json",
+          "sha256": "0a142b879aa8368c987ef2636b909c7bdf5c732f7043ee99a9f73d2355dc9332",
+          "bytes": 150,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/html",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (html_conformance.json html_equivalence/text-diff)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/html-text-ws",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/html-text-ws/input-a.html",
+          "sha256": "82c84984b437012a5477f3421993ace72d68d1876e710f933cfc774bba016b6f",
+          "bytes": 11,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/html-text-ws/input-b.html",
+          "sha256": "c0404946a2faae16136c44e6f88d6fd7c6093a745921b2848695b0c564e1aa1f",
+          "bytes": 10,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html",
+        "profiles": [
+          "content_only",
+          "default",
+          "html4",
+          "html5",
+          "rendered",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/html-text-ws/expected.json",
+          "sha256": "28c1250de6ad90393063e9260bd13dc629f8da2a8603eaa234445531441f8263",
+          "bytes": 144,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/html",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (html_conformance.json html_equivalence/text-ws)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/json-array-len",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/json-array-len/input-a.json",
+          "sha256": "49a64717d5d4cb19952e6eac2946415cf6879adacf9908e7d872332d32c6e684",
+          "bytes": 5,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/json-array-len/input-b.json",
+          "sha256": "080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22",
+          "bytes": 3,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "profiles": [
+          "content_only",
+          "default",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/json-array-len/expected.json",
+          "sha256": "0ad7e0410fc7e6236cd5d9b02f201c09b25a0f686036329b1a17492106873de0",
+          "bytes": 93,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/json",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json json_equivalence/array-len)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/json-array-order",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/json-array-order/input-a.json",
+          "sha256": "49a64717d5d4cb19952e6eac2946415cf6879adacf9908e7d872332d32c6e684",
+          "bytes": 5,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/json-array-order/input-b.json",
+          "sha256": "af1a1fc110b6094c48582b0ef83553cb7908d7a4365424eef28e76ef6c88d630",
+          "bytes": 5,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "profiles": [
+          "content_only",
+          "default",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/json-array-order/expected.json",
+          "sha256": "0ad7e0410fc7e6236cd5d9b02f201c09b25a0f686036329b1a17492106873de0",
+          "bytes": 93,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/json",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json json_equivalence/array-order)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/json-int-vs-float-nested",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/json-int-vs-float-nested/input-a.json",
+          "sha256": "015abd7f5cc57a2dd94b7590f04ad8084273905ee33ec5cebeae62276a97f862",
+          "bytes": 7,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/json-int-vs-float-nested/input-b.json",
+          "sha256": "c29a44abc114a1d75486434c013102c9e736f526b4fd19658d9492b7b224de6d",
+          "bytes": 9,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "profiles": [
+          "content_only",
+          "default",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/json-int-vs-float-nested/expected.json",
+          "sha256": "5a30c996b34b322b702a7e98d3804dade3859c302af702d0d28d7bfd7d364d48",
+          "bytes": 89,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/json",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json json_equivalence/int-vs-float-nested)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/json-int-vs-float-top",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/json-int-vs-float-top/input-a.json",
+          "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+          "bytes": 1,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/json-int-vs-float-top/input-b.json",
+          "sha256": "d0ff5974b6aa52cf562bea5921840c032a860a91a3512f7fe8f768f6bbe005f6",
+          "bytes": 3,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "profiles": [
+          "content_only",
+          "default",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/json-int-vs-float-top/expected.json",
+          "sha256": "0ad7e0410fc7e6236cd5d9b02f201c09b25a0f686036329b1a17492106873de0",
+          "bytes": 93,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/json",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json json_equivalence/int-vs-float-top)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/json-int-vs-string",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/json-int-vs-string/input-a.json",
+          "sha256": "015abd7f5cc57a2dd94b7590f04ad8084273905ee33ec5cebeae62276a97f862",
+          "bytes": 7,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/json-int-vs-string/input-b.json",
+          "sha256": "9afeb0f2b203f254312ec8ded441d0318b7c34c57f8695ede42d2215a30c0960",
+          "bytes": 9,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "profiles": [
+          "content_only",
+          "default",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/json-int-vs-string/expected.json",
+          "sha256": "0ad7e0410fc7e6236cd5d9b02f201c09b25a0f686036329b1a17492106873de0",
+          "bytes": 93,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/json",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json json_equivalence/int-vs-string)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/json-key-order",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/json-key-order/input-a.json",
+          "sha256": "43258cff783fe7036d8a43033f830adfc60ec037382473548ac742b888292777",
+          "bytes": 13,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/json-key-order/input-b.json",
+          "sha256": "3fb75453225c732a76b7899ea2096dda1455189c89817239732182f73fe5a09f",
+          "bytes": 13,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "profiles": [
+          "content_only",
+          "default",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/json-key-order/expected.json",
+          "sha256": "e796569814f220b435029b64e65c13517cd073828d2c6a02c7d9c0b1ef227401",
+          "bytes": 90,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/json",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json json_equivalence/key-order)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/json-missing-key",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/json-missing-key/input-a.json",
+          "sha256": "43258cff783fe7036d8a43033f830adfc60ec037382473548ac742b888292777",
+          "bytes": 13,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/json-missing-key/input-b.json",
+          "sha256": "015abd7f5cc57a2dd94b7590f04ad8084273905ee33ec5cebeae62276a97f862",
+          "bytes": 7,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "profiles": [
+          "content_only",
+          "default",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/json-missing-key/expected.json",
+          "sha256": "0ad7e0410fc7e6236cd5d9b02f201c09b25a0f686036329b1a17492106873de0",
+          "bytes": 93,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/json",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json json_equivalence/missing-key)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/json-nested",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/json-nested/input-a.json",
+          "sha256": "815ce69073bf37a71afee34156192e1d9921dfc365dc653a02516902c3a5e2e7",
+          "bytes": 13,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/json-nested/input-b.json",
+          "sha256": "6377e7d18f737adcad5a0930c5d8ce72150fffe1fa2dc1c65d9c5f81d52346f5",
+          "bytes": 13,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "profiles": [
+          "content_only",
+          "default",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/json-nested/expected.json",
+          "sha256": "0ad7e0410fc7e6236cd5d9b02f201c09b25a0f686036329b1a17492106873de0",
+          "bytes": 93,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/json",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json json_equivalence/nested)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/json-string-escape",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/json-string-escape/input-a.json",
+          "sha256": "721c53020aeda4d77194d23825ba038e478629bec6c09e8d1d6bcecd445f7c77",
+          "bytes": 14,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/json-string-escape/input-b.json",
+          "sha256": "de425648c641cb17dfdaa7d8755a6b8533489ba7d9a6af63f6d226656dc6ed43",
+          "bytes": 9,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "profiles": [
+          "content_only",
+          "default",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/json-string-escape/expected.json",
+          "sha256": "5a30c996b34b322b702a7e98d3804dade3859c302af702d0d28d7bfd7d364d48",
+          "bytes": 89,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/json",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json json_equivalence/string-escape)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/json-types",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/json-types/input-a.json",
+          "sha256": "015abd7f5cc57a2dd94b7590f04ad8084273905ee33ec5cebeae62276a97f862",
+          "bytes": 7,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/json-types/input-b.json",
+          "sha256": "0eb5b8d6f81bc677da8a08567cc4fa9a06a57e9ec8da85ed73a7f62727996002",
+          "bytes": 5,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "profiles": [
+          "content_only",
+          "default",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/json-types/expected.json",
+          "sha256": "0ad7e0410fc7e6236cd5d9b02f201c09b25a0f686036329b1a17492106873de0",
+          "bytes": 93,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/json",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json json_equivalence/types)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/json-value-diff",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/json-value-diff/input-a.json",
+          "sha256": "015abd7f5cc57a2dd94b7590f04ad8084273905ee33ec5cebeae62276a97f862",
+          "bytes": 7,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/json-value-diff/input-b.json",
+          "sha256": "7e8059f495589fcd981232cc11d00b00da3802c01d688fa1cf1f6bed6e5bb33c",
+          "bytes": 7,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "profiles": [
+          "content_only",
+          "default",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/json-value-diff/expected.json",
+          "sha256": "0ad7e0410fc7e6236cd5d9b02f201c09b25a0f686036329b1a17492106873de0",
+          "bytes": 93,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/json",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json json_equivalence/value-diff)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/json-whitespace",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/json-whitespace/input-a.json",
+          "sha256": "8baa73198470c7bb4c3ce142a8fd651affc0310d878bb9bd159e37a573fb4874",
+          "bytes": 17,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/json-whitespace/input-b.json",
+          "sha256": "f2bf1e2411a9a58f52ab01f628013d1f316e6b91dcc296621162ffdae361e4cd",
+          "bytes": 27,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "profiles": [
+          "content_only",
+          "default",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/json-whitespace/expected.json",
+          "sha256": "e796569814f220b435029b64e65c13517cd073828d2c6a02c7d9c0b1ef227401",
+          "bytes": 90,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/json",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json json_equivalence/whitespace)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/xml-attr-missing",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/xml-attr-missing/input-a.xml",
+          "sha256": "f9b7675d7f9d9a3015ca8ef6da2ee22c0d23e4176e0fad2d4c35f765025e0409",
+          "bytes": 19,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/xml-attr-missing/input-b.xml",
+          "sha256": "d3d5d52addba1794d39e61aa3b3d10a7f3de950c4178b45c2dee7cc36d05e7a3",
+          "bytes": 13,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "profiles": [
+          "content_only",
+          "default",
+          "rendered",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/xml-attr-missing/expected.json",
+          "sha256": "1c22854c93c9be473c86fb7cb959939b8cefb96b53003c424115e5552d181551",
+          "bytes": 114,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/xml",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json xml_equivalence/attr-missing)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/xml-attr-order",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/xml-attr-order/input-a.xml",
+          "sha256": "f9b7675d7f9d9a3015ca8ef6da2ee22c0d23e4176e0fad2d4c35f765025e0409",
+          "bytes": 19,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/xml-attr-order/input-b.xml",
+          "sha256": "6a7bcdcb6500bd220ed2cb9ab21b2cc3ea7f81ee6a22ced1658215a7fe41829c",
+          "bytes": 19,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "profiles": [
+          "content_only",
+          "default",
+          "rendered",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/xml-attr-order/expected.json",
+          "sha256": "245aa94c8e1828af031f5e75e320347c8efe7fd7c1510a4ce25671b39970db94",
+          "bytes": 110,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/xml",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json xml_equivalence/attr-order)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/xml-attr-value",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/xml-attr-value/input-a.xml",
+          "sha256": "d3d5d52addba1794d39e61aa3b3d10a7f3de950c4178b45c2dee7cc36d05e7a3",
+          "bytes": 13,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/xml-attr-value/input-b.xml",
+          "sha256": "3f34314bfde8442fe6339e9b2704e8f2963e5d74a8eb933cc31cee44c598d838",
+          "bytes": 13,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "profiles": [
+          "content_only",
+          "default",
+          "rendered",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/xml-attr-value/expected.json",
+          "sha256": "1c22854c93c9be473c86fb7cb959939b8cefb96b53003c424115e5552d181551",
+          "bytes": 114,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/xml",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json xml_equivalence/attr-value)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/xml-attr-ws",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/xml-attr-ws/input-a.xml",
+          "sha256": "2dbce3f9f70c798e9a2fd1d9dda4e7c3b9a5b97e142baaab86f3ee26bcd137c4",
+          "bytes": 24,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/xml-attr-ws/input-b.xml",
+          "sha256": "5afc371b6d5da72a937fa68e02259ae9170fe3109b1cf2aeb50003f8162937ac",
+          "bytes": 20,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "profiles": [
+          "content_only",
+          "default",
+          "rendered",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/xml-attr-ws/expected.json",
+          "sha256": "ef995de812ed073b432e88547006f0915f756d244b7cc47103566074e219ba2a",
+          "bytes": 112,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/xml",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json xml_equivalence/attr-ws)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/xml-cdata-vs-text",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/xml-cdata-vs-text/input-a.xml",
+          "sha256": "605ddae609ec723edc4b68208fbfc617ad751e782d2188223193e9a420463cbf",
+          "bytes": 24,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/xml-cdata-vs-text/input-b.xml",
+          "sha256": "7e4fd789c5b992517ce6184c5774e8c68d5d8e7e7f16c15e127b0dcb2e557d7e",
+          "bytes": 15,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "profiles": [
+          "content_only",
+          "default",
+          "rendered",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/xml-cdata-vs-text/expected.json",
+          "sha256": "d6896f258709bfe1f2db4d14dd50e415f92a4712df903f9dab73b4fd37e15ebc",
+          "bytes": 109,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/xml",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json xml_equivalence/cdata-vs-text)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/xml-comment-content",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/xml-comment-content/input-a.xml",
+          "sha256": "cbc395dd1ac3cc849240ca3ad2256e926576de4428897e87c99ef4e7a3dccf9d",
+          "bytes": 42,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/xml-comment-content/input-b.xml",
+          "sha256": "4b4d2e48f4b1944dc16ed09caa6b586b60556e92bb6edb9961dcc903349dd9b0",
+          "bytes": 42,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "profiles": [
+          "content_only",
+          "default",
+          "rendered",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/xml-comment-content/expected.json",
+          "sha256": "7b69574f8c1ff367a61a56095a68f5566e6022b927dde360af225cc6d69c34f1",
+          "bytes": 111,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/xml",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json xml_equivalence/comment-content)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/xml-comment-present",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/xml-comment-present/input-a.xml",
+          "sha256": "139c91dc4f12b597f110acf8575d9fd9515de98840cdc2e6bd2bb5659fc2dcd9",
+          "bytes": 46,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/xml-comment-present/input-b.xml",
+          "sha256": "915afd8d7f9950219ff43ee76c6a979cb7d0136c2660701273f628e479319bc3",
+          "bytes": 30,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "profiles": [
+          "content_only",
+          "default",
+          "rendered",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/xml-comment-present/expected.json",
+          "sha256": "7b69574f8c1ff367a61a56095a68f5566e6022b927dde360af225cc6d69c34f1",
+          "bytes": 111,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/xml",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json xml_equivalence/comment-present)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/xml-element-diff",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/xml-element-diff/input-a.xml",
+          "sha256": "915afd8d7f9950219ff43ee76c6a979cb7d0136c2660701273f628e479319bc3",
+          "bytes": 30,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/xml-element-diff/input-b.xml",
+          "sha256": "4976b76b5be19859ac1de11916bd26bf38acb3e04b6d2f2d43afa107e3a79817",
+          "bytes": 32,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "profiles": [
+          "content_only",
+          "default",
+          "rendered",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/xml-element-diff/expected.json",
+          "sha256": "1c22854c93c9be473c86fb7cb959939b8cefb96b53003c424115e5552d181551",
+          "bytes": 114,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/xml",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json xml_equivalence/element-diff)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/xml-element-reorder",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/xml-element-reorder/input-a.xml",
+          "sha256": "81a64f72aca72db90e7a2af7faac7e1a5a509cc70b5eec0ddb3dbeb916322f60",
+          "bytes": 15,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/xml-element-reorder/input-b.xml",
+          "sha256": "240c480f593ee386553822d79fcdc1b9af8d0247d780e7a321381d1213058008",
+          "bytes": 15,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "profiles": [
+          "content_only",
+          "default",
+          "rendered",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/xml-element-reorder/expected.json",
+          "sha256": "ef995de812ed073b432e88547006f0915f756d244b7cc47103566074e219ba2a",
+          "bytes": 112,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/xml",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json xml_equivalence/element-reorder)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/xml-element-reorder-ids",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/xml-element-reorder-ids/input-a.xml",
+          "sha256": "adb3a4941012ec5d35ac42605dd1f499bae0bee83f5297c696298f9a1ea187c3",
+          "bytes": 29,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/xml-element-reorder-ids/input-b.xml",
+          "sha256": "67652ec8c04f18683cb9167acb69b594188b1da80348603a441a8ebd20f14919",
+          "bytes": 29,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "profiles": [
+          "content_only",
+          "default",
+          "rendered",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/xml-element-reorder-ids/expected.json",
+          "sha256": "ef995de812ed073b432e88547006f0915f756d244b7cc47103566074e219ba2a",
+          "bytes": 112,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/xml",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json xml_equivalence/element-reorder-ids)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/xml-empty-element-form",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/xml-empty-element-form/input-a.xml",
+          "sha256": "6028c58614167764d4838677cbd2493609bb8a3f21ece31c6871e0b13bd64c4d",
+          "bytes": 11,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/xml-empty-element-form/input-b.xml",
+          "sha256": "5458a7b7e0b92570ffd8739df2392efa4a0cfc107beb78727c1f37587d2799a3",
+          "bytes": 12,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "profiles": [
+          "content_only",
+          "default",
+          "rendered",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/xml-empty-element-form/expected.json",
+          "sha256": "d6896f258709bfe1f2db4d14dd50e415f92a4712df903f9dab73b4fd37e15ebc",
+          "bytes": 109,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/xml",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json xml_equivalence/empty-element-form)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/xml-empty-vs-self-close-root",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/xml-empty-vs-self-close-root/input-a.xml",
+          "sha256": "5382511e672645156e2889ebc21c72a0e59377fcbe774abaa703e0a42b3d2006",
+          "bytes": 4,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/xml-empty-vs-self-close-root/input-b.xml",
+          "sha256": "20d13f6a6d17add4bb57119c483c110df7677045f874667a018ab2702e2f6247",
+          "bytes": 7,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "profiles": [
+          "content_only",
+          "default",
+          "rendered",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/xml-empty-vs-self-close-root/expected.json",
+          "sha256": "d6896f258709bfe1f2db4d14dd50e415f92a4712df903f9dab73b4fd37e15ebc",
+          "bytes": 109,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/xml",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json xml_equivalence/empty-vs-self-close-root)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/xml-entity-eq",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/xml-entity-eq/input-a.xml",
+          "sha256": "be19e0c4b4b779ce3706c31bc0584d053dd6a9cee422c215b821644156b916e4",
+          "bytes": 16,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/xml-entity-eq/input-b.xml",
+          "sha256": "799e91eda52b4379802f0f5faf3158fefd017ccc86cd557138e235b6fd781ffa",
+          "bytes": 16,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "profiles": [
+          "content_only",
+          "default",
+          "rendered",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/xml-entity-eq/expected.json",
+          "sha256": "d6896f258709bfe1f2db4d14dd50e415f92a4712df903f9dab73b4fd37e15ebc",
+          "bytes": 109,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/xml",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json xml_equivalence/entity-eq)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/xml-identical",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/xml-identical/input-a.xml",
+          "sha256": "915afd8d7f9950219ff43ee76c6a979cb7d0136c2660701273f628e479319bc3",
+          "bytes": 30,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/xml-identical/input-b.xml",
+          "sha256": "915afd8d7f9950219ff43ee76c6a979cb7d0136c2660701273f628e479319bc3",
+          "bytes": 30,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "profiles": [
+          "content_only",
+          "default",
+          "rendered",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/xml-identical/expected.json",
+          "sha256": "d6896f258709bfe1f2db4d14dd50e415f92a4712df903f9dab73b4fd37e15ebc",
+          "bytes": 109,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/xml",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json xml_equivalence/identical)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/xml-mixed-ws-adjacent",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/xml-mixed-ws-adjacent/input-a.xml",
+          "sha256": "2e6839681024edd05ed24fbedd8ba16895e8cb9d7965a347f52ac7f57c631b65",
+          "bytes": 12,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/xml-mixed-ws-adjacent/input-b.xml",
+          "sha256": "c440015a632f4c56f363f87960909eba67db975a170962436f6186d00cf0cbb1",
+          "bytes": 13,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "profiles": [
+          "content_only",
+          "default",
+          "rendered",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/xml-mixed-ws-adjacent/expected.json",
+          "sha256": "7b69574f8c1ff367a61a56095a68f5566e6022b927dde360af225cc6d69c34f1",
+          "bytes": 111,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/xml",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json xml_equivalence/mixed-ws-adjacent)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/xml-ns-default-vs-prefix",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/xml-ns-default-vs-prefix/input-a.xml",
+          "sha256": "f8e12d4d3171da3a2de8a79ae34bcb95048cf382cb12af7b8dd48ea92861176d",
+          "bytes": 158,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/xml-ns-default-vs-prefix/input-b.xml",
+          "sha256": "1d82f96674e7ca5267054755d81b7d7e2e162b3aeeedb1f30bb3a8437c9e4980",
+          "bytes": 162,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "profiles": [
+          "content_only",
+          "default",
+          "rendered",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/xml-ns-default-vs-prefix/expected.json",
+          "sha256": "1c22854c93c9be473c86fb7cb959939b8cefb96b53003c424115e5552d181551",
+          "bytes": 114,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/xml",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json xml_equivalence/ns-default-vs-prefix)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/xml-ns-missing-root",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/xml-ns-missing-root/input-a.xml",
+          "sha256": "22601349dc6365f845990da5c9c0541bf94b406e7282ee899095aee51e8ea705",
+          "bytes": 27,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/xml-ns-missing-root/input-b.xml",
+          "sha256": "269f67d81372f933f887c75130e3e418ac2fb71a2b6a0a01aa13599cd52599c6",
+          "bytes": 11,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "profiles": [
+          "content_only",
+          "default",
+          "rendered",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/xml-ns-missing-root/expected.json",
+          "sha256": "1c22854c93c9be473c86fb7cb959939b8cefb96b53003c424115e5552d181551",
+          "bytes": 114,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/xml",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json xml_equivalence/ns-missing-root)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/xml-ns-other-uri",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/xml-ns-other-uri/input-a.xml",
+          "sha256": "7dcbe57ec887ad20ff28f731fe27e72973f6fae38d533210b190e039fd3c5486",
+          "bytes": 41,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/xml-ns-other-uri/input-b.xml",
+          "sha256": "0cb768b68424389bdd2fa16c2c386a10312bbe7b2f5a27994d5cbf9969bc119c",
+          "bytes": 45,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "profiles": [
+          "content_only",
+          "default",
+          "rendered",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/xml-ns-other-uri/expected.json",
+          "sha256": "1c22854c93c9be473c86fb7cb959939b8cefb96b53003c424115e5552d181551",
+          "bytes": 114,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/xml",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json xml_equivalence/ns-other-uri)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/xml-ns-prefix-rename",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/xml-ns-prefix-rename/input-a.xml",
+          "sha256": "a43e85d2334f354861f2e41bdad89a871f3c21d659e3675423ff736ab5b276e2",
+          "bytes": 47,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/xml-ns-prefix-rename/input-b.xml",
+          "sha256": "3ccdb5aa4829dbb13505b03387b8690f69a5f073203a6d5437e6ae737d660604",
+          "bytes": 44,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "profiles": [
+          "content_only",
+          "default",
+          "rendered",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/xml-ns-prefix-rename/expected.json",
+          "sha256": "ef995de812ed073b432e88547006f0915f756d244b7cc47103566074e219ba2a",
+          "bytes": 112,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/xml",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json xml_equivalence/ns-prefix-rename)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/xml-ns-redundant-child",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/xml-ns-redundant-child/input-a.xml",
+          "sha256": "361ff429858cc2dea2538eb8df6f55f094ccc7659a3806a59cd09032c40cfd43",
+          "bytes": 43,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/xml-ns-redundant-child/input-b.xml",
+          "sha256": "22601349dc6365f845990da5c9c0541bf94b406e7282ee899095aee51e8ea705",
+          "bytes": 27,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "profiles": [
+          "content_only",
+          "default",
+          "rendered",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/xml-ns-redundant-child/expected.json",
+          "sha256": "d6896f258709bfe1f2db4d14dd50e415f92a4712df903f9dab73b4fd37e15ebc",
+          "bytes": 109,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/xml",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json xml_equivalence/ns-redundant-child)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/xml-pi-content",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/xml-pi-content/input-a.xml",
+          "sha256": "5e4ac5c9e399245b8c1e1ee21092843df0aae1a8f7b4689a0f14c181d3c18583",
+          "bytes": 17,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/xml-pi-content/input-b.xml",
+          "sha256": "b8e749980f3e2127b20b853a6da3f781f525ff1483ea30f3d914e0aa2a01e53c",
+          "bytes": 17,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "profiles": [
+          "content_only",
+          "default",
+          "rendered",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/xml-pi-content/expected.json",
+          "sha256": "1c22854c93c9be473c86fb7cb959939b8cefb96b53003c424115e5552d181551",
+          "bytes": 114,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/xml",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json xml_equivalence/pi-content)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/xml-structural-ws",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/xml-structural-ws/input-a.xml",
+          "sha256": "915afd8d7f9950219ff43ee76c6a979cb7d0136c2660701273f628e479319bc3",
+          "bytes": 30,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/xml-structural-ws/input-b.xml",
+          "sha256": "bd139403dccaeca3054f0b8a09d80a2512ae32bf32c47c912a7c3e9a2ee9bc41",
+          "bytes": 34,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "profiles": [
+          "content_only",
+          "default",
+          "rendered",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/xml-structural-ws/expected.json",
+          "sha256": "d6896f258709bfe1f2db4d14dd50e415f92a4712df903f9dab73b4fd37e15ebc",
+          "bytes": 109,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/xml",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json xml_equivalence/structural-ws)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/xml-text-diff",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/xml-text-diff/input-a.xml",
+          "sha256": "15cf0ca03e2e5ca49eb668e261e62113b541917eebcd99d245977d1ac9f7e4e9",
+          "bytes": 32,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/xml-text-diff/input-b.xml",
+          "sha256": "1de872277a91c6b41406ba0e825fb937966dc4686d191c6da2c2bfec37d63a37",
+          "bytes": 32,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "profiles": [
+          "content_only",
+          "default",
+          "rendered",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/xml-text-diff/expected.json",
+          "sha256": "1c22854c93c9be473c86fb7cb959939b8cefb96b53003c424115e5552d181551",
+          "bytes": 114,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/xml",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json xml_equivalence/text-diff)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/xml-text-ws",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/xml-text-ws/input-a.xml",
+          "sha256": "2d9a378581c0da3461c8d80a0a770f4213419c763ac790c85af7b8987144f18e",
+          "bytes": 40,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/xml-text-ws/input-b.xml",
+          "sha256": "26ab75ac2b137bdb1f12a63c11a0eae03068641951ee279f0818aa531c675cc4",
+          "bytes": 38,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "profiles": [
+          "content_only",
+          "default",
+          "rendered",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/xml-text-ws/expected.json",
+          "sha256": "7b69574f8c1ff367a61a56095a68f5566e6022b927dde360af225cc6d69c34f1",
+          "bytes": 111,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/xml",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json xml_equivalence/text-ws)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/xml-xml-space-blank",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/xml-xml-space-blank/input-a.xml",
+          "sha256": "e0f63bb7fce898fe9c0e078e8414a92ada5d1b2df7960a54fa9d44aa95143b4b",
+          "bytes": 56,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/xml-xml-space-blank/input-b.xml",
+          "sha256": "70c5656dcf8e89c9386c6ecf97ed657dc0d5aa1a59b15917c5b7050f19d57830",
+          "bytes": 52,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "xml",
+        "profiles": [
+          "content_only",
+          "default",
+          "rendered",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/xml-xml-space-blank/expected.json",
+          "sha256": "7b69574f8c1ff367a61a56095a68f5566e6022b927dde360af225cc6d69c34f1",
+          "bytes": 111,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/xml",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json xml_equivalence/xml-space-blank)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/yaml-anchors-merge",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/yaml-anchors-merge/input-a.yaml",
+          "sha256": "d3579fdfa128eaa2696727b2b17c3467fff1283e59ffe4e12c832ac472a37f43",
+          "bytes": 39,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/yaml-anchors-merge/input-b.yaml",
+          "sha256": "12ca430700fbce24586109d7e48a2a23d3fea84a00f06669af4dbc1281cab08d",
+          "bytes": 28,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "profiles": [
+          "content_only",
+          "default",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/yaml-anchors-merge/expected.json",
+          "sha256": "5a30c996b34b322b702a7e98d3804dade3859c302af702d0d28d7bfd7d364d48",
+          "bytes": 89,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/yaml",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json yaml_equivalence/anchors-merge)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/yaml-array-len",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/yaml-array-len/input-a.yaml",
+          "sha256": "ef1ef83fd26e1fe439ef0735e5052f48b917dee7cb3edc764a1d513bdf59dd1b",
+          "bytes": 7,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/yaml-array-len/input-b.yaml",
+          "sha256": "7ddef491eb2025250ec3dec3d98a10e1775028e5f64e3471612faf3582e566bf",
+          "bytes": 3,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "profiles": [
+          "content_only",
+          "default",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/yaml-array-len/expected.json",
+          "sha256": "0ad7e0410fc7e6236cd5d9b02f201c09b25a0f686036329b1a17492106873de0",
+          "bytes": 93,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/yaml",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json yaml_equivalence/array-len)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/yaml-array-of-maps",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/yaml-array-of-maps/input-a.yaml",
+          "sha256": "9b8a51d7ad2c1847f936e801df029511d5f6c9ea56c1593351753227e2e46be0",
+          "bytes": 25,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/yaml-array-of-maps/input-b.yaml",
+          "sha256": "9b8a51d7ad2c1847f936e801df029511d5f6c9ea56c1593351753227e2e46be0",
+          "bytes": 25,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "profiles": [
+          "content_only",
+          "default",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/yaml-array-of-maps/expected.json",
+          "sha256": "5a30c996b34b322b702a7e98d3804dade3859c302af702d0d28d7bfd7d364d48",
+          "bytes": 89,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/yaml",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json yaml_equivalence/array-of-maps)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/yaml-array-order",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/yaml-array-order/input-a.yaml",
+          "sha256": "ef1ef83fd26e1fe439ef0735e5052f48b917dee7cb3edc764a1d513bdf59dd1b",
+          "bytes": 7,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/yaml-array-order/input-b.yaml",
+          "sha256": "98f47939226000f6232e0195bb5383e8ea1227bc7f062aab554ceda373f5e51c",
+          "bytes": 7,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "profiles": [
+          "content_only",
+          "default",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/yaml-array-order/expected.json",
+          "sha256": "0ad7e0410fc7e6236cd5d9b02f201c09b25a0f686036329b1a17492106873de0",
+          "bytes": 93,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/yaml",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json yaml_equivalence/array-order)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/yaml-bool-forms",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/yaml-bool-forms/input-a.yaml",
+          "sha256": "6cccf6c80a22946977f32cdad9e9c646cddf00737e4ebb7ccebf16732fd55c5f",
+          "bytes": 6,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/yaml-bool-forms/input-b.yaml",
+          "sha256": "769347c6b546816fb2c13c187cb91f1c80ebdbec7efec711c037cfe0069832d8",
+          "bytes": 7,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "profiles": [
+          "content_only",
+          "default",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/yaml-bool-forms/expected.json",
+          "sha256": "5a30c996b34b322b702a7e98d3804dade3859c302af702d0d28d7bfd7d364d48",
+          "bytes": 89,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/yaml",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json yaml_equivalence/bool-forms)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/yaml-float-forms",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/yaml-float-forms/input-a.yaml",
+          "sha256": "9c6ffc8cbcbb14d5f422ee14879292430972dcabe6522647b33b3ba83650988c",
+          "bytes": 9,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/yaml-float-forms/input-b.yaml",
+          "sha256": "bdf8d9995aaae3a04c8ed6f47d9e20aa8b8fb9cc89a2166486db3379d620aaa1",
+          "bytes": 9,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "profiles": [
+          "content_only",
+          "default",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/yaml-float-forms/expected.json",
+          "sha256": "5a30c996b34b322b702a7e98d3804dade3859c302af702d0d28d7bfd7d364d48",
+          "bytes": 89,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/yaml",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json yaml_equivalence/float-forms)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/yaml-int-forms",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/yaml-int-forms/input-a.yaml",
+          "sha256": "7db9d87a4d5d4778a753a209ee512b3dfcda17d87c6b28d49e8d60152382c8e6",
+          "bytes": 8,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/yaml-int-forms/input-b.yaml",
+          "sha256": "6dd76b0a8d5b8554dcc94a585f72d42f536a6be8b5deaeb8eb11e9c6c61c44f3",
+          "bytes": 7,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "profiles": [
+          "content_only",
+          "default",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/yaml-int-forms/expected.json",
+          "sha256": "5a30c996b34b322b702a7e98d3804dade3859c302af702d0d28d7bfd7d364d48",
+          "bytes": 89,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/yaml",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json yaml_equivalence/int-forms)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/yaml-int-vs-float-nested",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/yaml-int-vs-float-nested/input-a.yaml",
+          "sha256": "16c3c6d78678d53d39ab2c7a5a7bc4596567b46a1a57000a2d707334f779b824",
+          "bytes": 4,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/yaml-int-vs-float-nested/input-b.yaml",
+          "sha256": "1b88cd0e9b6c6d7ca989ec59b88852720f6feaeb34808c4f49c616a82886c8a6",
+          "bytes": 6,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "profiles": [
+          "content_only",
+          "default",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/yaml-int-vs-float-nested/expected.json",
+          "sha256": "5a30c996b34b322b702a7e98d3804dade3859c302af702d0d28d7bfd7d364d48",
+          "bytes": 89,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/yaml",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json yaml_equivalence/int-vs-float-nested)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/yaml-int-vs-float-top",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/yaml-int-vs-float-top/input-a.yaml",
+          "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+          "bytes": 1,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/yaml-int-vs-float-top/input-b.yaml",
+          "sha256": "d0ff5974b6aa52cf562bea5921840c032a860a91a3512f7fe8f768f6bbe005f6",
+          "bytes": 3,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "profiles": [
+          "content_only",
+          "default",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/yaml-int-vs-float-top/expected.json",
+          "sha256": "0ad7e0410fc7e6236cd5d9b02f201c09b25a0f686036329b1a17492106873de0",
+          "bytes": 93,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/yaml",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json yaml_equivalence/int-vs-float-top)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/yaml-int-vs-string",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/yaml-int-vs-string/input-a.yaml",
+          "sha256": "16c3c6d78678d53d39ab2c7a5a7bc4596567b46a1a57000a2d707334f779b824",
+          "bytes": 4,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/yaml-int-vs-string/input-b.yaml",
+          "sha256": "18fa4f6ca5f0d9cdf4cae5d254401c8caf907d9dd03d4dcde5d927426ab63740",
+          "bytes": 6,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "profiles": [
+          "content_only",
+          "default",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/yaml-int-vs-string/expected.json",
+          "sha256": "0ad7e0410fc7e6236cd5d9b02f201c09b25a0f686036329b1a17492106873de0",
+          "bytes": 93,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/yaml",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json yaml_equivalence/int-vs-string)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/yaml-key-order",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/yaml-key-order/input-a.yaml",
+          "sha256": "9cb0e8763a801fa766f48b03c6ab7f104e9f529d1f99c1b644b9d67a460d8d90",
+          "bytes": 9,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/yaml-key-order/input-b.yaml",
+          "sha256": "f2066d9cb132784c617229b413b71435d373d71db6b7d29c0573b5e619b2e743",
+          "bytes": 9,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "profiles": [
+          "content_only",
+          "default",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/yaml-key-order/expected.json",
+          "sha256": "e796569814f220b435029b64e65c13517cd073828d2c6a02c7d9c0b1ef227401",
+          "bytes": 90,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/yaml",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json yaml_equivalence/key-order)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/yaml-missing-key",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/yaml-missing-key/input-a.yaml",
+          "sha256": "9cb0e8763a801fa766f48b03c6ab7f104e9f529d1f99c1b644b9d67a460d8d90",
+          "bytes": 9,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/yaml-missing-key/input-b.yaml",
+          "sha256": "16c3c6d78678d53d39ab2c7a5a7bc4596567b46a1a57000a2d707334f779b824",
+          "bytes": 4,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "profiles": [
+          "content_only",
+          "default",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/yaml-missing-key/expected.json",
+          "sha256": "0ad7e0410fc7e6236cd5d9b02f201c09b25a0f686036329b1a17492106873de0",
+          "bytes": 93,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/yaml",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json yaml_equivalence/missing-key)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/yaml-nested",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/yaml-nested/input-a.yaml",
+          "sha256": "5de21831a59c4055ad6820c517a9b1c237d4fe900a70ecbf6a7eba794f9cc414",
+          "bytes": 9,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/yaml-nested/input-b.yaml",
+          "sha256": "b799948b51c76e9a8b0eeb273124d632cfebdfaf8acccf0e824fd7820d967d84",
+          "bytes": 9,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "profiles": [
+          "content_only",
+          "default",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/yaml-nested/expected.json",
+          "sha256": "0ad7e0410fc7e6236cd5d9b02f201c09b25a0f686036329b1a17492106873de0",
+          "bytes": 93,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/yaml",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json yaml_equivalence/nested)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/yaml-null-forms",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/yaml-null-forms/input-a.yaml",
+          "sha256": "11d1dee51ea35b1c4d778140b312a9c7810cc5a26d0b65537074164572469367",
+          "bytes": 7,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/yaml-null-forms/input-b.yaml",
+          "sha256": "1975e6f9ef9840b4394cbb3fa121acb70bbb49f997965b1be2dfcf08b058518d",
+          "bytes": 4,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "profiles": [
+          "content_only",
+          "default",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/yaml-null-forms/expected.json",
+          "sha256": "5a30c996b34b322b702a7e98d3804dade3859c302af702d0d28d7bfd7d364d48",
+          "bytes": 89,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/yaml",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json yaml_equivalence/null-forms)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "equivalence/yaml-value-diff",
+      "operation": "verify",
+      "spec": {
+        "standard": "canon document equivalence",
+        "section": "comparison profiles (default, strict, rendered, spec_friendly, content_only, html4, html5)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "a": {
+          "path": "vectors/equivalence/yaml-value-diff/input-a.yaml",
+          "sha256": "16c3c6d78678d53d39ab2c7a5a7bc4596567b46a1a57000a2d707334f779b824",
+          "bytes": 4,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "b": {
+          "path": "vectors/equivalence/yaml-value-diff/input-b.yaml",
+          "sha256": "dd73f18054ef81a93958bd5f8ed9c732ec6429a2bd73447db87a8dd7262716e3",
+          "bytes": 4,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml",
+        "profiles": [
+          "content_only",
+          "default",
+          "spec_friendly",
+          "strict"
+        ]
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/equivalence/yaml-value-diff/expected.json",
+          "sha256": "0ad7e0410fc7e6236cd5d9b02f201c09b25a0f686036329b1a17492106873de0",
+          "bytes": 93,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "compare": "json",
+      "capabilities": [
+        "format/yaml",
+        "operation/verify",
+        "spec/canon-equivalence"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json yaml_equivalence/value-diff)"
+      },
+      "license": "BSD-2-Clause"
+    }
+  ]
+}

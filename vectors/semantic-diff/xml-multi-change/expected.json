@@ -1,0 +1,104 @@
+{
+  "differences": [
+    {
+      "attributes_after": {},
+      "attributes_before": null,
+      "dimension": "element_structure",
+      "normative": true,
+      "path": "/root[0]/new[0]",
+      "reason": "Element inserted: <new> (1 children)",
+      "serialized_after": "<new>Added</new>",
+      "serialized_before": null
+    },
+    {
+      "attributes_after": {},
+      "attributes_before": {},
+      "dimension": "text_content",
+      "normative": true,
+      "path": "/root[0]/item[0]/item/text()[0]",
+      "reason": "Text content changed: \"Test\" → \"Changed\"",
+      "serialized_after": "Changed",
+      "serialized_before": "Test"
+    }
+  ],
+  "equivalent": false,
+  "matches": [
+    {
+      "a": "/root",
+      "a_label": "root",
+      "b": "/root",
+      "b_label": "root"
+    },
+    {
+      "a": "/root/item[1]",
+      "a_label": "item",
+      "b": "/root/item[1]",
+      "b_label": "item"
+    },
+    {
+      "a": "/root/item[1]/text[1]",
+      "a_label": "text",
+      "b": "/root/item[1]/text[1]",
+      "b_label": "text"
+    }
+  ],
+  "operations": [
+    {
+      "content": "<new> (1 children)",
+      "node": {
+        "attributes": {},
+        "label": "new",
+        "path": "/root/new[1]",
+        "value": null
+      },
+      "parent": {
+        "attributes": {},
+        "label": "root",
+        "path": "/root",
+        "value": null
+      },
+      "path": "/root/new[1]",
+      "position": 1,
+      "type": "insert"
+    },
+    {
+      "changes": {
+        "value": {
+          "new": "Changed",
+          "old": "Test"
+        }
+      },
+      "new_content": "<text> \"Changed\"",
+      "node1": {
+        "attributes": {},
+        "label": "text",
+        "path": "/root/item[1]/text[1]",
+        "value": "Test"
+      },
+      "node2": {
+        "attributes": {},
+        "label": "text",
+        "path": "/root/item[1]/text[1]",
+        "value": "Changed"
+      },
+      "old_content": "<text> \"Test\"",
+      "path": "/root/item[1]/text[1]",
+      "type": "update"
+    }
+  ],
+  "statistics": {
+    "hash_matches": 0,
+    "match_ratio_tree1": 1.0,
+    "match_ratio_tree2": 0.6,
+    "phases_executed": [
+      "hash_matching",
+      "similarity_matching",
+      "propagation"
+    ],
+    "propagation_matches": 2,
+    "similarity_matches": 1,
+    "total_matches": 3,
+    "tree1_nodes": 3,
+    "tree2_nodes": 5
+  }
+}

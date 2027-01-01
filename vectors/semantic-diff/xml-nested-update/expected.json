@@ -1,0 +1,88 @@
+{
+  "differences": [
+    {
+      "attributes_after": {},
+      "attributes_before": {},
+      "dimension": "text_content",
+      "normative": true,
+      "path": "/root[0]/s[0]/t[0]/u[0]/u/text()[0]",
+      "reason": "Text content changed: \"a\" → \"b\"",
+      "serialized_after": "b",
+      "serialized_before": "a"
+    }
+  ],
+  "equivalent": false,
+  "matches": [
+    {
+      "a": "/root",
+      "a_label": "root",
+      "b": "/root",
+      "b_label": "root"
+    },
+    {
+      "a": "/root/s[1]",
+      "a_label": "s",
+      "b": "/root/s[1]",
+      "b_label": "s"
+    },
+    {
+      "a": "/root/s[1]/t[1]",
+      "a_label": "t",
+      "b": "/root/s[1]/t[1]",
+      "b_label": "t"
+    },
+    {
+      "a": "/root/s[1]/t[1]/u[1]",
+      "a_label": "u",
+      "b": "/root/s[1]/t[1]/u[1]",
+      "b_label": "u"
+    },
+    {
+      "a": "/root/s[1]/t[1]/u[1]/text[1]",
+      "a_label": "text",
+      "b": "/root/s[1]/t[1]/u[1]/text[1]",
+      "b_label": "text"
+    }
+  ],
+  "operations": [
+    {
+      "changes": {
+        "value": {
+          "new": "b",
+          "old": "a"
+        }
+      },
+      "new_content": "<text> \"b\"",
+      "node1": {
+        "attributes": {},
+        "label": "text",
+        "path": "/root/s[1]/t[1]/u[1]/text[1]",
+        "value": "a"
+      },
+      "node2": {
+        "attributes": {},
+        "label": "text",
+        "path": "/root/s[1]/t[1]/u[1]/text[1]",
+        "value": "b"
+      },
+      "old_content": "<text> \"a\"",
+      "path": "/root/s[1]/t[1]/u[1]/text[1]",
+      "type": "update"
+    }
+  ],
+  "statistics": {
+    "hash_matches": 0,
+    "match_ratio_tree1": 1.0,
+    "match_ratio_tree2": 1.0,
+    "phases_executed": [
+      "hash_matching",
+      "similarity_matching",
+      "propagation"
+    ],
+    "propagation_matches": 1,
+    "similarity_matches": 4,
+    "total_matches": 5,
+    "tree1_nodes": 5,
+    "tree2_nodes": 5
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "differences": [
+    {
+      "attributes_after": {},
+      "attributes_before": {},
+      "dimension": "text_content",
+      "normative": true,
+      "path": "/root[0]/child[0]/child/text()[0]",
+      "reason": "Text content changed: \"old\" → \"new\"",
+      "serialized_after": "new",
+      "serialized_before": "old"
+    }
+  ],
+  "equivalent": false,
+  "matches": [
+    {
+      "a": "/root",
+      "a_label": "root",
+      "b": "/root",
+      "b_label": "root"
+    },
+    {
+      "a": "/root/child[1]",
+      "a_label": "child",
+      "b": "/root/child[1]",
+      "b_label": "child"
+    },
+    {
+      "a": "/root/child[1]/text[1]",
+      "a_label": "text",
+      "b": "/root/child[1]/text[1]",
+      "b_label": "text"
+    }
+  ],
+  "operations": [
+    {
+      "changes": {
+        "value": {
+          "new": "new",
+          "old": "old"
+        }
+      },
+      "new_content": "<text> \"new\"",
+      "node1": {
+        "attributes": {},
+        "label": "text",
+        "path": "/root/child[1]/text[1]",
+        "value": "old"
+      },
+      "node2": {
+        "attributes": {},
+        "label": "text",
+        "path": "/root/child[1]/text[1]",
+        "value": "new"
+      },
+      "old_content": "<text> \"old\"",
+      "path": "/root/child[1]/text[1]",
+      "type": "update"
+    }
+  ],
+  "statistics": {
+    "hash_matches": 0,
+    "match_ratio_tree1": 1.0,
+    "match_ratio_tree2": 1.0,
+    "phases_executed": [
+      "hash_matching",
+      "similarity_matching",
+      "propagation"
+    ],
+    "propagation_matches": 1,
+    "similarity_matches": 2,
+    "total_matches": 3,
+    "tree1_nodes": 3,
+    "tree2_nodes": 3
+  }
+}

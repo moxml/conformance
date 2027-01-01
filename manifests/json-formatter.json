@@ -1,0 +1,603 @@
+{
+  "schema": "moxml-conformance-manifest/1",
+  "family": "json-formatter",
+  "corpus_version": "0.1.0",
+  "title": "canon JSON pretty-print formatter",
+  "description": "Cross-runtime JSON formatter vectors migrated from the canon conformance ledger (moxml/conformance#2): 13 formatted JSON forms with their canonical digests.",
+  "spec": {
+    "standard": "canon JSON formatter",
+    "section": "deterministic pretty-print form (Canon.format_json / digest_json)",
+    "url": "https://github.com/moxml/canon"
+  },
+  "provenance": {
+    "source": "canon cross-runtime contract vectors (conformance.json json_formatter)"
+  },
+  "license": "BSD-2-Clause",
+  "cases": [
+    {
+      "id": "json-formatter/0",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon JSON formatter",
+        "section": "deterministic pretty-print form (Canon.format_json / digest_json)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/json-formatter/0/input.json",
+          "sha256": "3fb75453225c732a76b7899ea2096dda1455189c89817239732182f73fe5a09f",
+          "bytes": 13,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "formatter"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/json-formatter/0/expected.json",
+          "sha256": "c81ded0f93b4c797225630516d7e3e02ada5e65cd20b7e91736767d4496793d3",
+          "bytes": 22,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "c81ded0f93b4c797225630516d7e3e02ada5e65cd20b7e91736767d4496793d3"
+        }
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/canon-json-formatter"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json json_formatter/0)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "json-formatter/1",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon JSON formatter",
+        "section": "deterministic pretty-print form (Canon.format_json / digest_json)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/json-formatter/1/input.json",
+          "sha256": "8baa73198470c7bb4c3ce142a8fd651affc0310d878bb9bd159e37a573fb4874",
+          "bytes": 17,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "formatter"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/json-formatter/1/expected.json",
+          "sha256": "3d7e3090834ae75ffb838a5d2a2085b9cbb9bfe4b1cb502f52256f9a003b99d9",
+          "bytes": 39,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "3d7e3090834ae75ffb838a5d2a2085b9cbb9bfe4b1cb502f52256f9a003b99d9"
+        }
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/canon-json-formatter"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json json_formatter/1)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "json-formatter/10",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon JSON formatter",
+        "section": "deterministic pretty-print form (Canon.format_json / digest_json)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/json-formatter/10/input.json",
+          "sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "bytes": 4,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "formatter"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/json-formatter/10/expected.json",
+          "sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "bytes": 4,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b"
+        }
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/canon-json-formatter"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json json_formatter/10)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "json-formatter/11",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon JSON formatter",
+        "section": "deterministic pretty-print form (Canon.format_json / digest_json)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/json-formatter/11/input.json",
+          "sha256": "a615eeaee21de5179de080de8c3052c8da901138406ba71c38c032845f7d54f4",
+          "bytes": 7,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "formatter"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/json-formatter/11/expected.json",
+          "sha256": "ee72f3be878d91cad8432a95515038c2649e8f04ff3e72f9188712694a8d785f",
+          "bytes": 17,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "ee72f3be878d91cad8432a95515038c2649e8f04ff3e72f9188712694a8d785f"
+        }
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/canon-json-formatter"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json json_formatter/11)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "json-formatter/12",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon JSON formatter",
+        "section": "deterministic pretty-print form (Canon.format_json / digest_json)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/json-formatter/12/input.json",
+          "sha256": "fbe694ed828bba579232d792a35c87f6e625d239a73526313171a87ad9663e65",
+          "bytes": 73,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "formatter"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/json-formatter/12/expected.json",
+          "sha256": "d0b93212e688f9d3358f56fe477c58c22cd134127f09e2a4c2943d885f363a59",
+          "bytes": 150,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "d0b93212e688f9d3358f56fe477c58c22cd134127f09e2a4c2943d885f363a59"
+        }
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/canon-json-formatter"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json json_formatter/12)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "json-formatter/2",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon JSON formatter",
+        "section": "deterministic pretty-print form (Canon.format_json / digest_json)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/json-formatter/2/input.json",
+          "sha256": "f2bf1e2411a9a58f52ab01f628013d1f316e6b91dcc296621162ffdae361e4cd",
+          "bytes": 27,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "formatter"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/json-formatter/2/expected.json",
+          "sha256": "3d7e3090834ae75ffb838a5d2a2085b9cbb9bfe4b1cb502f52256f9a003b99d9",
+          "bytes": 39,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "3d7e3090834ae75ffb838a5d2a2085b9cbb9bfe4b1cb502f52256f9a003b99d9"
+        }
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/canon-json-formatter"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json json_formatter/2)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "json-formatter/3",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon JSON formatter",
+        "section": "deterministic pretty-print form (Canon.format_json / digest_json)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/json-formatter/3/input.json",
+          "sha256": "3fc1098f151889cdc72097433c298896fe8705e5b7a66c5661ff8dd94e3cb676",
+          "bytes": 42,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "formatter"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/json-formatter/3/expected.json",
+          "sha256": "4b6b93028101887d26a822a7726a281255216ae6bd55d94a135464815424c0c6",
+          "bytes": 74,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "4b6b93028101887d26a822a7726a281255216ae6bd55d94a135464815424c0c6"
+        }
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/canon-json-formatter"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json json_formatter/3)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "json-formatter/4",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon JSON formatter",
+        "section": "deterministic pretty-print form (Canon.format_json / digest_json)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/json-formatter/4/input.json",
+          "sha256": "5afb322b46b99ccee1b3d2a594eb83fa269e33a71428970678028b1675e011c5",
+          "bytes": 65,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "formatter"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/json-formatter/4/expected.json",
+          "sha256": "b2c00bfc54945723d6be1022bc4513b7cd8ea7583366c008fdf8328d4f34f770",
+          "bytes": 117,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "b2c00bfc54945723d6be1022bc4513b7cd8ea7583366c008fdf8328d4f34f770"
+        }
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/canon-json-formatter"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json json_formatter/4)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "json-formatter/5",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon JSON formatter",
+        "section": "deterministic pretty-print form (Canon.format_json / digest_json)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/json-formatter/5/input.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "bytes": 2,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "formatter"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/json-formatter/5/expected.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "bytes": 2,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/canon-json-formatter"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json json_formatter/5)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "json-formatter/6",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon JSON formatter",
+        "section": "deterministic pretty-print form (Canon.format_json / digest_json)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/json-formatter/6/input.json",
+          "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "bytes": 2,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "formatter"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/json-formatter/6/expected.json",
+          "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "bytes": 2,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        }
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/canon-json-formatter"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json json_formatter/6)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "json-formatter/7",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon JSON formatter",
+        "section": "deterministic pretty-print form (Canon.format_json / digest_json)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/json-formatter/7/input.json",
+          "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+          "bytes": 1,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "formatter"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/json-formatter/7/expected.json",
+          "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+          "bytes": 1,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+        }
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/canon-json-formatter"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json json_formatter/7)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "json-formatter/8",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon JSON formatter",
+        "section": "deterministic pretty-print form (Canon.format_json / digest_json)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/json-formatter/8/input.json",
+          "sha256": "4d967a30111bf29f0eba01c448b375c1629b2fed01cdfcc3aed91f1b57d5dd5e",
+          "bytes": 6,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "formatter"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/json-formatter/8/expected.json",
+          "sha256": "4d967a30111bf29f0eba01c448b375c1629b2fed01cdfcc3aed91f1b57d5dd5e",
+          "bytes": 6,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "4d967a30111bf29f0eba01c448b375c1629b2fed01cdfcc3aed91f1b57d5dd5e"
+        }
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/canon-json-formatter"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json json_formatter/8)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "json-formatter/9",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon JSON formatter",
+        "section": "deterministic pretty-print form (Canon.format_json / digest_json)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/json-formatter/9/input.json",
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "bytes": 4,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "json",
+        "lane": "formatter"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/json-formatter/9/expected.json",
+          "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "bytes": 4,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        },
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        }
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/canon-json-formatter"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json json_formatter/9)"
+      },
+      "license": "BSD-2-Clause"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+<SamplePrefixedNamespacedModel xmlns:foo="http://example.com/foo" xmlns:bar="http://example.com/bar"><bar:Name>John Doe</bar:Name></SamplePrefixedNamespacedModel>

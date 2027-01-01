@@ -1,0 +1,1498 @@
+{
+  "schema": "moxml-conformance-manifest/1",
+  "family": "html-canonical",
+  "corpus_version": "0.1.0",
+  "title": "canon HTML canonical form",
+  "description": "Cross-runtime HTML canonical-form vectors migrated from the canon HTML conformance ledger (moxml/conformance#2): 37 canonical HTML forms.",
+  "spec": {
+    "standard": "canon HTML canonical form",
+    "section": "HTML5 parse and deterministic serialization (Canon.format_html)",
+    "url": "https://github.com/moxml/canon"
+  },
+  "provenance": {
+    "source": "canon cross-runtime HTML contract vectors (html_conformance.json html_canon)"
+  },
+  "license": "BSD-2-Clause",
+  "cases": [
+    {
+      "id": "html-canonical/adjacent-whitespace-text",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon HTML canonical form",
+        "section": "HTML5 parse and deterministic serialization (Canon.format_html)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/html-canonical/adjacent-whitespace-text/input.html",
+          "sha256": "e4f33437da0e14205cf50aac21868017364d7c299346976fcf4d72278ab274ac",
+          "bytes": 40,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/html-canonical/adjacent-whitespace-text/expected.html",
+          "sha256": "3cbecc2ccd477b33cede4942d727c80849819fb50c01a6b9985ef742d797b066",
+          "bytes": 52,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/html",
+        "operation/canonicalize",
+        "spec/canon-html-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (html_conformance.json html_canon/adjacent-whitespace-text)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "html-canonical/attr-sort",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon HTML canonical form",
+        "section": "HTML5 parse and deterministic serialization (Canon.format_html)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/html-canonical/attr-sort/input.html",
+          "sha256": "9d583b6cce9e239404178085e2a45edfda76e032ae280a5b2b4e058ca78436b1",
+          "bytes": 25,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/html-canonical/attr-sort/expected.html",
+          "sha256": "e7c9edac2c466b7c225bf7320ce06678602b600c09c50a6ecb2d1f0523b32c39",
+          "bytes": 63,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/html",
+        "operation/canonicalize",
+        "spec/canon-html-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (html_conformance.json html_canon/attr-sort)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "html-canonical/block-siblings",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon HTML canonical form",
+        "section": "HTML5 parse and deterministic serialization (Canon.format_html)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/html-canonical/block-siblings/input.html",
+          "sha256": "ffe3cdeefb7b469a385d57c571ad282dfa5abd15e360d2599d144fca7161a357",
+          "bytes": 27,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/html-canonical/block-siblings/expected.html",
+          "sha256": "eed1491196e74f7a68dcb6dfdc7dd6de40c56e578950ab6b1797e2e4f6438232",
+          "bytes": 67,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/html",
+        "operation/canonicalize",
+        "spec/canon-html-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (html_conformance.json html_canon/block-siblings)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "html-canonical/br-void",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon HTML canonical form",
+        "section": "HTML5 parse and deterministic serialization (Canon.format_html)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/html-canonical/br-void/input.html",
+          "sha256": "081965d19a3e8eeb8b776f0beed66ca8bcb6b1bcd74d049846e68b016105c07b",
+          "bytes": 13,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/html-canonical/br-void/expected.html",
+          "sha256": "1956dc0b9740ebd8098f47fd3c89013f7b4354fa587b63266f3ad23a96551b9b",
+          "bytes": 52,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/html",
+        "operation/canonicalize",
+        "spec/canon-html-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (html_conformance.json html_canon/br-void)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "html-canonical/comment",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon HTML canonical form",
+        "section": "HTML5 parse and deterministic serialization (Canon.format_html)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/html-canonical/comment/input.html",
+          "sha256": "49913166853bab68d90aceaaed3f714ba1361b125765185df97d635863301f7c",
+          "bytes": 18,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/html-canonical/comment/expected.html",
+          "sha256": "109aa6293d1c66184f9cb7d9daab979f464fd82c44b6d5db31d06c7f999419a1",
+          "bytes": 58,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/html",
+        "operation/canonicalize",
+        "spec/canon-html-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (html_conformance.json html_canon/comment)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "html-canonical/empty-p",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon HTML canonical form",
+        "section": "HTML5 parse and deterministic serialization (Canon.format_html)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/html-canonical/empty-p/input.html",
+          "sha256": "fe04a9dc88d3f3be8d4f6bc63a9a80f45a4c6d8460e7551dab849457c091920a",
+          "bytes": 7,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/html-canonical/empty-p/expected.html",
+          "sha256": "4ec82ea8d96d2cdaecc8dae02896ac43dd24bdccb8c60f8b844d5b9cba8ce67b",
+          "bytes": 46,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/html",
+        "operation/canonicalize",
+        "spec/canon-html-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (html_conformance.json html_canon/empty-p)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "html-canonical/entity",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon HTML canonical form",
+        "section": "HTML5 parse and deterministic serialization (Canon.format_html)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/html-canonical/entity/input.html",
+          "sha256": "6b4143521548b02ce8c1b25367c7f7db7a93892e2ef01f9422658a2804a04d76",
+          "bytes": 16,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/html-canonical/entity/expected.html",
+          "sha256": "3e6d5116a8012449ada2ffe4ed3d2706ca8c883451cf07f88f66d47ea21a6edd",
+          "bytes": 55,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/html",
+        "operation/canonicalize",
+        "spec/canon-html-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (html_conformance.json html_canon/entity)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "html-canonical/fixture-blocks-notes-actual",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon HTML canonical form",
+        "section": "HTML5 parse and deterministic serialization (Canon.format_html)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/html-canonical/fixture-blocks-notes-actual/input.html",
+          "sha256": "766a5c56c928988bc6cb9c798f4e6decf594fa7870f2becadc1ccb8fc4d7cb45",
+          "bytes": 1977,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/html-canonical/fixture-blocks-notes-actual/expected.html",
+          "sha256": "b33aec9f8f0888362bdf38d4d5f74776e452c03a0fdd44385255f1fc3280b261",
+          "bytes": 1932,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/html",
+        "operation/canonicalize",
+        "spec/canon-html-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (html_conformance.json html_canon/fixture-blocks-notes-actual)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "html-canonical/fixture-blocks-notes-expected",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon HTML canonical form",
+        "section": "HTML5 parse and deterministic serialization (Canon.format_html)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/html-canonical/fixture-blocks-notes-expected/input.html",
+          "sha256": "61e8d92aa80153739daa45f1fc37a3f46071f83a9456d616256a6772779a4f2f",
+          "bytes": 1693,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/html-canonical/fixture-blocks-notes-expected/expected.html",
+          "sha256": "b7b75aba7fd102813b8b6f59b135d0c8579fdac471ce80c563ef595c37264c42",
+          "bytes": 1648,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/html",
+        "operation/canonicalize",
+        "spec/canon-html-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (html_conformance.json html_canon/fixture-blocks-notes-expected)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "html-canonical/fixture-isodoc-cleanup-spec-1",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon HTML canonical form",
+        "section": "HTML5 parse and deterministic serialization (Canon.format_html)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/html-canonical/fixture-isodoc-cleanup-spec-1/input.html",
+          "sha256": "0724319c6d56145e0614588edb4342e511ccee5084aa463bc20267e4bb95d39c",
+          "bytes": 124,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/html-canonical/fixture-isodoc-cleanup-spec-1/expected.html",
+          "sha256": "702e7486e7268d19631bddb675e7d751e3dc127b0be7c40fc7eaeecac258e444",
+          "bytes": 120,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/html",
+        "operation/canonicalize",
+        "spec/canon-html-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (html_conformance.json html_canon/fixture-isodoc-cleanup-spec-1)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "html-canonical/fixture-isodoc-cleanup-spec-2",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon HTML canonical form",
+        "section": "HTML5 parse and deterministic serialization (Canon.format_html)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/html-canonical/fixture-isodoc-cleanup-spec-2/input.html",
+          "sha256": "0693df08438d916000fd8cb2dc78238b835a2bc154841854970453dd1b05d5a3",
+          "bytes": 806,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/html-canonical/fixture-isodoc-cleanup-spec-2/expected.html",
+          "sha256": "22a609807979e6ceb60e4d61c0a78c7f92bfa9b1e580ccb3af6d9c252495a43f",
+          "bytes": 885,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/html",
+        "operation/canonicalize",
+        "spec/canon-html-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (html_conformance.json html_canon/fixture-isodoc-cleanup-spec-2)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "html-canonical/fixture-isodoc-cleanup-spec-3",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon HTML canonical form",
+        "section": "HTML5 parse and deterministic serialization (Canon.format_html)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/html-canonical/fixture-isodoc-cleanup-spec-3/input.html",
+          "sha256": "0bbecceda6421019a86ec4991e6115ebe3a486d9d4a149c683cb1c2b507c4042",
+          "bytes": 1414,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/html-canonical/fixture-isodoc-cleanup-spec-3/expected.html",
+          "sha256": "b9bbbb52d311199767c492fb15e06fff5fe48483d043c3047b8604e159ee884e",
+          "bytes": 1262,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/html",
+        "operation/canonicalize",
+        "spec/canon-html-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (html_conformance.json html_canon/fixture-isodoc-cleanup-spec-3)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "html-canonical/fixture-isodoc-cleanup-spec-4",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon HTML canonical form",
+        "section": "HTML5 parse and deterministic serialization (Canon.format_html)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/html-canonical/fixture-isodoc-cleanup-spec-4/input.html",
+          "sha256": "370017d7dd4c63b7081ac2ba5e0bd85e1091d44e9c00746088f6fc56bbdb11b6",
+          "bytes": 4676,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/html-canonical/fixture-isodoc-cleanup-spec-4/expected.html",
+          "sha256": "18f5782b78058eaeb3743a6d19b25be2a0b319cbe7f9b0311668393529dde02c",
+          "bytes": 4915,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/html",
+        "operation/canonicalize",
+        "spec/canon-html-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (html_conformance.json html_canon/fixture-isodoc-cleanup-spec-4)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "html-canonical/fixture-isodoc-cleanup-spec-5",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon HTML canonical form",
+        "section": "HTML5 parse and deterministic serialization (Canon.format_html)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/html-canonical/fixture-isodoc-cleanup-spec-5/input.html",
+          "sha256": "5a67629075fc37c14a782ec69bda61d3a2356813d6418776a04afbed3ebef08b",
+          "bytes": 3998,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/html-canonical/fixture-isodoc-cleanup-spec-5/expected.html",
+          "sha256": "f607284306ec576613101d1970eb02c5958d6ba328408cde5a553e734a2f0766",
+          "bytes": 4251,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/html",
+        "operation/canonicalize",
+        "spec/canon-html-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (html_conformance.json html_canon/fixture-isodoc-cleanup-spec-5)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "html-canonical/fixture-isodoc-figures-spec-1-html",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon HTML canonical form",
+        "section": "HTML5 parse and deterministic serialization (Canon.format_html)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/html-canonical/fixture-isodoc-figures-spec-1-html/input.html",
+          "sha256": "8241ad3d5ce979b23a956542ec2ad1be7be779d6a054c0f0c0bdcd67dde115cf",
+          "bytes": 2544,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/html-canonical/fixture-isodoc-figures-spec-1-html/expected.html",
+          "sha256": "eb448b61ecc1268466200aeea6a5b6f47c6fdc321ea8d45ea5d49da283bcb751",
+          "bytes": 2135,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/html",
+        "operation/canonicalize",
+        "spec/canon-html-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (html_conformance.json html_canon/fixture-isodoc-figures-spec-1-html)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "html-canonical/fixture-isodoc-figures-spec-1-word",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon HTML canonical form",
+        "section": "HTML5 parse and deterministic serialization (Canon.format_html)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/html-canonical/fixture-isodoc-figures-spec-1-word/input.html",
+          "sha256": "3928ddaafc736b03c5ba0cb2f12a4cebeaaf2bd3816379fd9b47f3d1ba628726",
+          "bytes": 2799,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/html-canonical/fixture-isodoc-figures-spec-1-word/expected.html",
+          "sha256": "853e9b914ce19116396aec9b84ac61b6396affb0cf5a43bdd42d5c1c885937ac",
+          "bytes": 2585,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/html",
+        "operation/canonicalize",
+        "spec/canon-html-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (html_conformance.json html_canon/fixture-isodoc-figures-spec-1-word)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "html-canonical/fixture-isodoc-section-names-actual",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon HTML canonical form",
+        "section": "HTML5 parse and deterministic serialization (Canon.format_html)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/html-canonical/fixture-isodoc-section-names-actual/input.html",
+          "sha256": "ec8ecff13c96ece49be81176b81d35ab5cb40ee600f46328ecae3f51d9511bba",
+          "bytes": 228,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/html-canonical/fixture-isodoc-section-names-actual/expected.html",
+          "sha256": "7f63b1654685b292ce7923df826dbec30d27d80e05fa16dad25039c371ad0eb9",
+          "bytes": 267,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/html",
+        "operation/canonicalize",
+        "spec/canon-html-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (html_conformance.json html_canon/fixture-isodoc-section-names-actual)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "html-canonical/fixture-isodoc-section-names-expected",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon HTML canonical form",
+        "section": "HTML5 parse and deterministic serialization (Canon.format_html)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/html-canonical/fixture-isodoc-section-names-expected/input.html",
+          "sha256": "64c5e2a2c8e832ad0836a4d6f1d256d26806656c70a409d471552c7ba3f05e2f",
+          "bytes": 228,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/html-canonical/fixture-isodoc-section-names-expected/expected.html",
+          "sha256": "7f63b1654685b292ce7923df826dbec30d27d80e05fa16dad25039c371ad0eb9",
+          "bytes": 267,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/html",
+        "operation/canonicalize",
+        "spec/canon-html-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (html_conformance.json html_canon/fixture-isodoc-section-names-expected)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "html-canonical/full-doc",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon HTML canonical form",
+        "section": "HTML5 parse and deterministic serialization (Canon.format_html)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/html-canonical/full-doc/input.html",
+          "sha256": "1097dd612eec1be34228b0a41694ad9b34a9f2b8f45df23665a80aeac1cb7398",
+          "bytes": 78,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/html-canonical/full-doc/expected.html",
+          "sha256": "1097dd612eec1be34228b0a41694ad9b34a9f2b8f45df23665a80aeac1cb7398",
+          "bytes": 78,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/html",
+        "operation/canonicalize",
+        "spec/canon-html-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (html_conformance.json html_canon/full-doc)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "html-canonical/head-title",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon HTML canonical form",
+        "section": "HTML5 parse and deterministic serialization (Canon.format_html)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/html-canonical/head-title/input.html",
+          "sha256": "d8ff2b12d2dbf4f6dc00957d47c8043b776ef37800e663a6c52dc6c61ccbbf8c",
+          "bytes": 24,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/html-canonical/head-title/expected.html",
+          "sha256": "96755e18c0435ec50f84a35f7d6a869aa402e1306ba69750058d264e06bd5379",
+          "bytes": 63,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/html",
+        "operation/canonicalize",
+        "spec/canon-html-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (html_conformance.json html_canon/head-title)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "html-canonical/implied-li",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon HTML canonical form",
+        "section": "HTML5 parse and deterministic serialization (Canon.format_html)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/html-canonical/implied-li/input.html",
+          "sha256": "3c4d8cb2990210ef1137cf941f2e80ba85b900e31ecee561855ad0f8cbb53556",
+          "bytes": 23,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/html-canonical/implied-li/expected.html",
+          "sha256": "ba5f1d103b7f617de0bfb02efe145011e288fc5d3e8cb47576b0ce3c764b6871",
+          "bytes": 73,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/html",
+        "operation/canonicalize",
+        "spec/canon-html-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (html_conformance.json html_canon/implied-li)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "html-canonical/inline-spacing",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon HTML canonical form",
+        "section": "HTML5 parse and deterministic serialization (Canon.format_html)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/html-canonical/inline-spacing/input.html",
+          "sha256": "f58e78744a69ec28fd8d97958b67f59111abda5b47dcda59b7371059228067d7",
+          "bytes": 22,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/html-canonical/inline-spacing/expected.html",
+          "sha256": "24e58c61c4fde2da7a8ce956030581e1c7451832dabb1e101e8b1a1173f35f0f",
+          "bytes": 61,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/html",
+        "operation/canonicalize",
+        "spec/canon-html-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (html_conformance.json html_canon/inline-spacing)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "html-canonical/inline-tags",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon HTML canonical form",
+        "section": "HTML5 parse and deterministic serialization (Canon.format_html)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/html-canonical/inline-tags/input.html",
+          "sha256": "e0d71d860439ee130c84fb988f2f7f97ff575c5cc24c293bc05f5baa71a2c08b",
+          "bytes": 36,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/html-canonical/inline-tags/expected.html",
+          "sha256": "ca8b32d7032d50eeb48ccd0eb6d653b71dee3256c1ce08454651a2faca552ff1",
+          "bytes": 75,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/html",
+        "operation/canonicalize",
+        "spec/canon-html-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (html_conformance.json html_canon/inline-tags)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "html-canonical/multiline",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon HTML canonical form",
+        "section": "HTML5 parse and deterministic serialization (Canon.format_html)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/html-canonical/multiline/input.html",
+          "sha256": "4460cd6a22831c97628a760cade21d7653ec5a9641fccb35ed5bf36d4c048147",
+          "bytes": 34,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/html-canonical/multiline/expected.html",
+          "sha256": "e49232aec971edf64a8db2f22233fba565681cb0d48e6d9e5c9db27e90d5c5a2",
+          "bytes": 69,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/html",
+        "operation/canonicalize",
+        "spec/canon-html-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (html_conformance.json html_canon/multiline)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "html-canonical/nested-blocks",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon HTML canonical form",
+        "section": "HTML5 parse and deterministic serialization (Canon.format_html)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/html-canonical/nested-blocks/input.html",
+          "sha256": "8f7f5e84cf88feaedbfe70474eb70550db24ca67d9ac72094f3faa3094abbb12",
+          "bytes": 38,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/html-canonical/nested-blocks/expected.html",
+          "sha256": "4a7796d3475e0e85a3731705cdaeae65ea27375466a27aba3a3607f4a27c1b3e",
+          "bytes": 78,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/html",
+        "operation/canonicalize",
+        "spec/canon-html-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (html_conformance.json html_canon/nested-blocks)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "html-canonical/pre-ws",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon HTML canonical form",
+        "section": "HTML5 parse and deterministic serialization (Canon.format_html)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/html-canonical/pre-ws/input.html",
+          "sha256": "1e3c1d79967fd9e550bcac42fcec366af317572116c98d19e497067aefb63746",
+          "bytes": 19,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/html-canonical/pre-ws/expected.html",
+          "sha256": "9c22e83e8370b42249ade83ead2433c6fddff8bc4002ab1fff63bc10832539c9",
+          "bytes": 58,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/html",
+        "operation/canonicalize",
+        "spec/canon-html-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (html_conformance.json html_canon/pre-ws)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "html-canonical/script",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon HTML canonical form",
+        "section": "HTML5 parse and deterministic serialization (Canon.format_html)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/html-canonical/script/input.html",
+          "sha256": "8f0892dcb1674e1d5cd164dbcc0b4ac08518f301a309c291c9f3f3120a1afdc7",
+          "bytes": 44,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/html-canonical/script/expected.html",
+          "sha256": "85dbbe19361a5114c00381824129aa9e83014336dffa6963a874ba3d09ba6389",
+          "bytes": 83,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/html",
+        "operation/canonicalize",
+        "spec/canon-html-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (html_conformance.json html_canon/script)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "html-canonical/simple-p",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon HTML canonical form",
+        "section": "HTML5 parse and deterministic serialization (Canon.format_html)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/html-canonical/simple-p/input.html",
+          "sha256": "0a4735281db700223af63abc387c351f64ea6961a1ef955631df08d96169e772",
+          "bytes": 9,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/html-canonical/simple-p/expected.html",
+          "sha256": "4e6536be746d833c4309428adae5fd624126ffd370b0fc3fff5d89dde87188cb",
+          "bytes": 48,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/html",
+        "operation/canonicalize",
+        "spec/canon-html-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (html_conformance.json html_canon/simple-p)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "html-canonical/style",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon HTML canonical form",
+        "section": "HTML5 parse and deterministic serialization (Canon.format_html)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/html-canonical/style/input.html",
+          "sha256": "b6fc97e411baeb7aa06c170097b4893a22b2515ae0dc37d43428bbfaf32bae53",
+          "bytes": 40,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/html-canonical/style/expected.html",
+          "sha256": "5721fb3bb3c0fc6f599b354db5471292a1754c8d031ee5b96f223595b3313ef2",
+          "bytes": 79,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/html",
+        "operation/canonicalize",
+        "spec/canon-html-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (html_conformance.json html_canon/style)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "html-canonical/table",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon HTML canonical form",
+        "section": "HTML5 parse and deterministic serialization (Canon.format_html)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/html-canonical/table/input.html",
+          "sha256": "ad2c20c7338ece1ac482936d086854e5cf78a70af06470c4d2426f4132e24f81",
+          "bytes": 44,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/html-canonical/table/expected.html",
+          "sha256": "abffd2cf500850112042727da37dcc127e89250cad9f4593b8ce21736b8420eb",
+          "bytes": 99,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/html",
+        "operation/canonicalize",
+        "spec/canon-html-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (html_conformance.json html_canon/table)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "html-canonical/uppercase-ws",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon HTML canonical form",
+        "section": "HTML5 parse and deterministic serialization (Canon.format_html)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/html-canonical/uppercase-ws/input.html",
+          "sha256": "31d959c510568f9af507b7b4cdb1a129363b3d63432e867063f2d022f608403b",
+          "bytes": 20,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/html-canonical/uppercase-ws/expected.html",
+          "sha256": "d975a4d10fc15e88dca0c81aedd81cde2dbfc4073308b0c7accf6c1fd63e3c60",
+          "bytes": 57,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/html",
+        "operation/canonicalize",
+        "spec/canon-html-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (html_conformance.json html_canon/uppercase-ws)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "html-canonical/ws-between-inline",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon HTML canonical form",
+        "section": "HTML5 parse and deterministic serialization (Canon.format_html)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/html-canonical/ws-between-inline/input.html",
+          "sha256": "7054b4a234376504c0a1017202c261e12d702c9097917c6fc711328068d07a77",
+          "bytes": 19,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/html-canonical/ws-between-inline/expected.html",
+          "sha256": "ef1d4ee8c302422e5cb55261d545be29dd959bf5c189c30ca16f8e9332a4f82c",
+          "bytes": 56,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/html",
+        "operation/canonicalize",
+        "spec/canon-html-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (html_conformance.json html_canon/ws-between-inline)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "html-canonical/xhtml",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon HTML canonical form",
+        "section": "HTML5 parse and deterministic serialization (Canon.format_html)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/html-canonical/xhtml/input.html",
+          "sha256": "ace34457ca5f9166d6153d443d22fa9465660b100f399654c94b02986459f05e",
+          "bytes": 92,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/html-canonical/xhtml/expected.html",
+          "sha256": "38935ca10e403316825a45d37a7b993f1a57d654cd4c1745ad18b21e5dad5f2a",
+          "bytes": 122,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/html",
+        "operation/canonicalize",
+        "spec/canon-html-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (html_conformance.json html_canon/xhtml)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "html-canonical/xhtml-bom-before-declaration",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon HTML canonical form",
+        "section": "HTML5 parse and deterministic serialization (Canon.format_html)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/html-canonical/xhtml-bom-before-declaration/input.html",
+          "sha256": "8f160009a3783442263e830fb6722e0c4f85c3faef72be87d2ecc2d28077796f",
+          "bytes": 95,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/html-canonical/xhtml-bom-before-declaration/expected.html",
+          "sha256": "38935ca10e403316825a45d37a7b993f1a57d654cd4c1745ad18b21e5dad5f2a",
+          "bytes": 122,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/html",
+        "operation/canonicalize",
+        "spec/canon-html-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (html_conformance.json html_canon/xhtml-bom-before-declaration)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "html-canonical/xhtml-leading-before-declaration",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon HTML canonical form",
+        "section": "HTML5 parse and deterministic serialization (Canon.format_html)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/html-canonical/xhtml-leading-before-declaration/input.html",
+          "sha256": "20b20cca12ca3eddda751d49b93975830ee8fa5333d578b059a090dc7b7fc0e7",
+          "bytes": 97,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/html-canonical/xhtml-leading-before-declaration/expected.html",
+          "sha256": "38935ca10e403316825a45d37a7b993f1a57d654cd4c1745ad18b21e5dad5f2a",
+          "bytes": 122,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/html",
+        "operation/canonicalize",
+        "spec/canon-html-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (html_conformance.json html_canon/xhtml-leading-before-declaration)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "html-canonical/xhtml-namespaced-attribute-local-sort",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon HTML canonical form",
+        "section": "HTML5 parse and deterministic serialization (Canon.format_html)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/html-canonical/xhtml-namespaced-attribute-local-sort/input.html",
+          "sha256": "6fea3b057da305367c36c539e9ad73c8673d66d412f789c18aa7b7a5b8ad54bf",
+          "bytes": 122,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/html-canonical/xhtml-namespaced-attribute-local-sort/expected.html",
+          "sha256": "b3315e5ca88750177f6fca8fb1019d1afcb5e1cdf32b47d543e4394d9ce8e303",
+          "bytes": 146,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/html",
+        "operation/canonicalize",
+        "spec/canon-html-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (html_conformance.json html_canon/xhtml-namespaced-attribute-local-sort)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "html-canonical/xhtml-no-declaration",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon HTML canonical form",
+        "section": "HTML5 parse and deterministic serialization (Canon.format_html)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/html-canonical/xhtml-no-declaration/input.html",
+          "sha256": "6f7cb3172958b1a2bec5a0855c023882b4415045c9f03cbc10f2c8ec6356b0bf",
+          "bytes": 71,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "html"
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/html-canonical/xhtml-no-declaration/expected.html",
+          "sha256": "e8a6dcfe781a2906704c2045544dda6b0118faa69a280f10c6cf552f5b8cd8f0",
+          "bytes": 83,
+          "media_type": "text/html",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/html",
+        "operation/canonicalize",
+        "spec/canon-html-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (html_conformance.json html_canon/xhtml-no-declaration)"
+      },
+      "license": "BSD-2-Clause"
+    }
+  ]
+}

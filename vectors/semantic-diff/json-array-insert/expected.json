@@ -1,0 +1,84 @@
+{
+  "differences": [
+    {
+      "attributes_after": {
+        "key": "2",
+        "type": "integer"
+      },
+      "attributes_before": null,
+      "dimension": "element_structure",
+      "normative": true,
+      "path": "/object[0]/array[0]/value[2]",
+      "reason": "Element inserted: <value> [key=\"2\" type=\"integer\"] \"3\"",
+      "serialized_after": "",
+      "serialized_before": null
+    }
+  ],
+  "equivalent": false,
+  "matches": [
+    {
+      "a": "/object",
+      "a_label": "object",
+      "b": "/object",
+      "b_label": "object"
+    },
+    {
+      "a": "/object/array[1]",
+      "a_label": "array",
+      "b": "/object/array[1]",
+      "b_label": "array"
+    },
+    {
+      "a": "/object/array[1]/value[1]",
+      "a_label": "value",
+      "b": "/object/array[1]/value[1]",
+      "b_label": "value"
+    },
+    {
+      "a": "/object/array[1]/value[2]",
+      "a_label": "value",
+      "b": "/object/array[1]/value[2]",
+      "b_label": "value"
+    }
+  ],
+  "operations": [
+    {
+      "content": "<value> [key=\"2\" type=\"integer\"] \"3\"",
+      "node": {
+        "attributes": {
+          "key": "2",
+          "type": "integer"
+        },
+        "label": "value",
+        "path": "/object/array[1]/value[3]",
+        "value": "3"
+      },
+      "parent": {
+        "attributes": {
+          "key": "a"
+        },
+        "label": "array",
+        "path": "/object/array[1]",
+        "value": null
+      },
+      "path": "/object/array[1]/value[3]",
+      "position": 2,
+      "type": "insert"
+    }
+  ],
+  "statistics": {
+    "hash_matches": 4,
+    "match_ratio_tree1": 1.0,
+    "match_ratio_tree2": 0.8,
+    "phases_executed": [
+      "hash_matching",
+      "similarity_matching",
+      "propagation"
+    ],
+    "propagation_matches": 0,
+    "similarity_matches": 0,
+    "total_matches": 4,
+    "tree1_nodes": 4,
+    "tree2_nodes": 5
+  }
+}

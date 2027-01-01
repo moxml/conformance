@@ -16,6 +16,94 @@
   "license": "W3C-Test-Suite-License OR W3C-3-Clause-BSD",
   "cases": [
     {
+      "id": "rdfc10/canonical-nquads-iri-escaping",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "W3C RDF Dataset Canonicalization 1.0 (RDFC-1.0)",
+        "section": "cross-runtime conformance ledger (conformance.json rdfc_canonical/canonical-nquads-iri-escaping)",
+        "url": "https://www.w3.org/TR/rdf-canon/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/rdfc10/canonical-nquads-iri-escaping/input.nq",
+          "sha256": "61977ccfb168255ee2967506823ca5a55f735fea8a49f2dce90ba7ace19c2186",
+          "bytes": 82,
+          "media_type": "application/n-quads",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/rdfc10/canonical-nquads-iri-escaping/expected.nq",
+          "sha256": "b9b0fc83c824e51cc0b9cd576f2d84388555d0ebc1c49f8a56347a5f46dc4ba7",
+          "bytes": 77,
+          "media_type": "application/n-quads",
+          "encoding": "utf-8"
+        },
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "b9b0fc83c824e51cc0b9cd576f2d84388555d0ebc1c49f8a56347a5f46dc4ba7"
+        }
+      },
+      "options": {
+        "format": "nquads"
+      },
+      "capabilities": [
+        "format/nquads",
+        "operation/canonicalize",
+        "spec/rdfc-1.0"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json rdfc_canonical/canonical-nquads-iri-escaping)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
+      "id": "rdfc10/canonical-nquads-literal-escaping",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "W3C RDF Dataset Canonicalization 1.0 (RDFC-1.0)",
+        "section": "cross-runtime conformance ledger (conformance.json rdfc_canonical/canonical-nquads-literal-escaping)",
+        "url": "https://www.w3.org/TR/rdf-canon/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/rdfc10/canonical-nquads-literal-escaping/input.nq",
+          "sha256": "6bc85e00eb80238767891f2e25c1ded2149efd89c637dd9c04327b4427ab244d",
+          "bytes": 193,
+          "media_type": "application/n-quads",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/rdfc10/canonical-nquads-literal-escaping/expected.nq",
+          "sha256": "708dea88d6ff457b9158f6f4a5891deeaedf231ab08359bdcd4c8c5d618a8303",
+          "bytes": 150,
+          "media_type": "application/n-quads",
+          "encoding": "utf-8"
+        },
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "708dea88d6ff457b9158f6f4a5891deeaedf231ab08359bdcd4c8c5d618a8303"
+        }
+      },
+      "options": {
+        "format": "nquads"
+      },
+      "capabilities": [
+        "format/nquads",
+        "operation/canonicalize",
+        "spec/rdfc-1.0"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json rdfc_canonical/canonical-nquads-literal-escaping)"
+      },
+      "license": "BSD-2-Clause"
+    },
+    {
       "id": "rdfc10/digest-test003",
       "operation": "digest",
       "spec": {
@@ -3704,5 +3792,5 @@
       "notes": "W3C RDFC-1.0 evaluation test test077 (-in.nq -> -rdfc10.nq)"
     }
   ],
-  "description": "W3C RDF Dataset Canonicalization 1.0 (RDFC-1.0) evaluation vectors migrated from the shared canon/canon-rs rdfc10 suite (moxml/conformance#2): 63 SHA-256 evaluation cases, 20 issued-identifiers-map cases, the Recommendation §4.4.2 example and the digest seed. test074 (poison clique) is hazard/rdfc-poison-clique; test075 (SHA-384) is out of the SHA-256 contract."
+  "description": "W3C RDF Dataset Canonicalization 1.0 (RDFC-1.0) evaluation vectors migrated from the shared canon/canon-rs rdfc10 suite (moxml/conformance#2): 63 SHA-256 evaluation cases, 20 issued-identifiers-map cases, the Recommendation §4.4.2 example and the digest seed. test074 (poison clique) is hazard/rdfc-poison-clique; test075 (SHA-384) is out of the SHA-256 contract. Includes the two cross-runtime N-Quads lexical-escaping rows (moxml/conformance#2); the ledger test074 poison-clique row is carried by hazard/rdfc-poison-clique."
 }

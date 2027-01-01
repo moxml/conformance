@@ -1,0 +1,74 @@
+{
+  "differences": [
+    {
+      "attributes_after": null,
+      "attributes_before": {
+        "k": "2"
+      },
+      "dimension": "element_structure",
+      "normative": true,
+      "path": "/root[0]/b[0]",
+      "reason": "Element deleted: <b> [k=\"2\"] (1 children)",
+      "serialized_after": null,
+      "serialized_before": "<b k=\"2\">two</b>"
+    }
+  ],
+  "equivalent": false,
+  "matches": [
+    {
+      "a": "/root",
+      "a_label": "root",
+      "b": "/root",
+      "b_label": "root"
+    },
+    {
+      "a": "/root/a[1]",
+      "a_label": "a",
+      "b": "/root/a[1]",
+      "b_label": "a"
+    },
+    {
+      "a": "/root/a[1]/text[1]",
+      "a_label": "text",
+      "b": "/root/a[1]/text[1]",
+      "b_label": "text"
+    }
+  ],
+  "operations": [
+    {
+      "content": "<b> [k=\"2\"] (1 children)",
+      "node": {
+        "attributes": {
+          "k": "2"
+        },
+        "label": "b",
+        "path": "/root/b[1]",
+        "value": null
+      },
+      "parent": {
+        "attributes": {},
+        "label": "root",
+        "path": "/root",
+        "value": null
+      },
+      "path": "/root/b[1]",
+      "position": 1,
+      "type": "delete"
+    }
+  ],
+  "statistics": {
+    "hash_matches": 3,
+    "match_ratio_tree1": 0.6,
+    "match_ratio_tree2": 1.0,
+    "phases_executed": [
+      "hash_matching",
+      "similarity_matching",
+      "propagation"
+    ],
+    "propagation_matches": 0,
+    "similarity_matches": 0,
+    "total_matches": 3,
+    "tree1_nodes": 5,
+    "tree2_nodes": 3
+  }
+}

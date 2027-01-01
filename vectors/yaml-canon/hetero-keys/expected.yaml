@@ -1,0 +1,7 @@
+---
+2.5: float
+1: one
+! '': nilv
+'1': str
+:foo: sym
+true: true

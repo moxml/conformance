@@ -1,0 +1,82 @@
+{
+  "differences": [
+    {
+      "attributes_after": {},
+      "attributes_before": {},
+      "dimension": "text_content",
+      "normative": true,
+      "path": "/root[0]/processing-instruction[0]",
+      "reason": "Text content changed: \"target data\" → \"target other\"",
+      "serialized_after": "<?target other?>",
+      "serialized_before": "<?target data?>"
+    }
+  ],
+  "equivalent": false,
+  "matches": [
+    {
+      "a": "/root",
+      "a_label": "root",
+      "b": "/root",
+      "b_label": "root"
+    },
+    {
+      "a": "/root/a[1]",
+      "a_label": "a",
+      "b": "/root/a[1]",
+      "b_label": "a"
+    },
+    {
+      "a": "/root/a[1]/text[1]",
+      "a_label": "text",
+      "b": "/root/a[1]/text[1]",
+      "b_label": "text"
+    },
+    {
+      "a": "/root/processing-instruction[1]",
+      "a_label": "processing-instruction",
+      "b": "/root/processing-instruction[1]",
+      "b_label": "processing-instruction"
+    }
+  ],
+  "operations": [
+    {
+      "changes": {
+        "value": {
+          "new": "target other",
+          "old": "target data"
+        }
+      },
+      "new_content": "<processing-instruction> \"target other\"",
+      "node1": {
+        "attributes": {},
+        "label": "processing-instruction",
+        "path": "/root/processing-instruction[1]",
+        "value": "target data"
+      },
+      "node2": {
+        "attributes": {},
+        "label": "processing-instruction",
+        "path": "/root/processing-instruction[1]",
+        "value": "target other"
+      },
+      "old_content": "<processing-instruction> \"target data\"",
+      "path": "/root/processing-instruction[1]",
+      "type": "update"
+    }
+  ],
+  "statistics": {
+    "hash_matches": 3,
+    "match_ratio_tree1": 1.0,
+    "match_ratio_tree2": 1.0,
+    "phases_executed": [
+      "hash_matching",
+      "similarity_matching",
+      "propagation"
+    ],
+    "propagation_matches": 1,
+    "similarity_matches": 0,
+    "total_matches": 4,
+    "tree1_nodes": 4,
+    "tree2_nodes": 4
+  }
+}

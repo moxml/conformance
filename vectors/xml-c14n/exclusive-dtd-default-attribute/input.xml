@@ -1,0 +1,2 @@
+<!DOCTYPE doc [<!ATTLIST e attr CDATA "default">]>
+<doc><e/></doc>

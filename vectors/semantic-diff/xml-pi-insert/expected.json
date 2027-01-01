@@ -1,0 +1,70 @@
+{
+  "differences": [
+    {
+      "attributes_after": {},
+      "attributes_before": null,
+      "dimension": "element_structure",
+      "normative": true,
+      "path": "/root[0]/processing-instruction[0]",
+      "reason": "Element inserted: <processing-instruction> \"target data\"",
+      "serialized_after": "<?target data?>",
+      "serialized_before": null
+    }
+  ],
+  "equivalent": false,
+  "matches": [
+    {
+      "a": "/root",
+      "a_label": "root",
+      "b": "/root",
+      "b_label": "root"
+    },
+    {
+      "a": "/root/a[1]",
+      "a_label": "a",
+      "b": "/root/a[1]",
+      "b_label": "a"
+    },
+    {
+      "a": "/root/a[1]/text[1]",
+      "a_label": "text",
+      "b": "/root/a[1]/text[1]",
+      "b_label": "text"
+    }
+  ],
+  "operations": [
+    {
+      "content": "<processing-instruction> \"target data\"",
+      "node": {
+        "attributes": {},
+        "label": "processing-instruction",
+        "path": "/root/processing-instruction[1]",
+        "value": "target data"
+      },
+      "parent": {
+        "attributes": {},
+        "label": "root",
+        "path": "/root",
+        "value": null
+      },
+      "path": "/root/processing-instruction[1]",
+      "position": 0,
+      "type": "insert"
+    }
+  ],
+  "statistics": {
+    "hash_matches": 3,
+    "match_ratio_tree1": 1.0,
+    "match_ratio_tree2": 0.75,
+    "phases_executed": [
+      "hash_matching",
+      "similarity_matching",
+      "propagation"
+    ],
+    "propagation_matches": 0,
+    "similarity_matches": 0,
+    "total_matches": 3,
+    "tree1_nodes": 3,
+    "tree2_nodes": 4
+  }
+}

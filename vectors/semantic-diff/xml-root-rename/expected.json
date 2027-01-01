@@ -1,0 +1,67 @@
+{
+  "differences": [
+    {
+      "attributes_after": {},
+      "attributes_before": null,
+      "dimension": "element_structure",
+      "normative": true,
+      "path": "/c[0]",
+      "reason": "Element inserted: <c> (1 children)",
+      "serialized_after": "<c><b>1</b></c>",
+      "serialized_before": null
+    },
+    {
+      "attributes_after": null,
+      "attributes_before": {},
+      "dimension": "element_structure",
+      "normative": true,
+      "path": "/a[0]",
+      "reason": "Element deleted: <a> (1 children)",
+      "serialized_after": null,
+      "serialized_before": "<a><b>1</b></a>"
+    }
+  ],
+  "equivalent": false,
+  "matches": [],
+  "operations": [
+    {
+      "content": "<c> (1 children)",
+      "node": {
+        "attributes": {},
+        "label": "c",
+        "path": "/c",
+        "value": null
+      },
+      "path": "/c",
+      "position": 0,
+      "type": "insert"
+    },
+    {
+      "content": "<a> (1 children)",
+      "node": {
+        "attributes": {},
+        "label": "a",
+        "path": "/a",
+        "value": null
+      },
+      "path": "/a",
+      "position": 0,
+      "type": "delete"
+    }
+  ],
+  "statistics": {
+    "hash_matches": 0,
+    "match_ratio_tree1": 0.0,
+    "match_ratio_tree2": 0.0,
+    "phases_executed": [
+      "hash_matching",
+      "similarity_matching",
+      "propagation"
+    ],
+    "propagation_matches": 0,
+    "similarity_matches": 0,
+    "total_matches": 0,
+    "tree1_nodes": 3,
+    "tree2_nodes": 3
+  }
+}

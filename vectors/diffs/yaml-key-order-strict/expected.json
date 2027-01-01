@@ -1,0 +1,10 @@
+{
+  "differences": [
+    {
+      "code": "unequal_hash_key_order",
+      "dimension": null,
+      "path": "(key order)"
+    }
+  ],
+  "equivalent": false
+}

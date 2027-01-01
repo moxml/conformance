@@ -1,0 +1,10 @@
+{
+  "differences": [
+    {
+      "code": "missing_hash_key",
+      "dimension": null,
+      "path": "key2"
+    }
+  ],
+  "equivalent": false
+}

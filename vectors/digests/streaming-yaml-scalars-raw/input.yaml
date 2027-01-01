@@ -1,0 +1,44 @@
+k_y: "y"
+k_yes: yes
+k_true: true
+k_null: null
+k_num: 1
+k_float: 1.0
+k_exp: 1e3
+k_colon: "a: b"
+k_hash: a#b
+k_lead_hash: "#a"
+k_dash: "- a"
+k_hello: hello world
+k_multi: |
+  hello
+  world
+k_multi_strip: |-
+  hello
+  world
+k_lead: " lead"
+k_trail: "trail "
+k_quote: 'a"b'
+k_apos: "a'b"
+k_empty: ""
+k_unicode: "é"
+k_dashes: "---"
+k_dots: "..."
+k_comma: ", "
+k_bracket: "[x]"
+k_brace: "{x}"
+k_at: "@x"
+k_percent: "%x"
+k_bang: "!x"
+k_amp: "&x"
+k_star: "*x"
+k_pipe: "|x"
+k_gt: ">x"
+k_colon_end: "x:"
+k_space_hash: "x #y"
+k_hash_mid: foo#bar
+k_Null: "Null"
+k_Yes: "Yes"
+k_NO: "NO"
+k_Off: "Off"
+k_symbol: :foo

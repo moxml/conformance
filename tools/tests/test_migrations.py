@@ -52,13 +52,17 @@ class MigrationInvariantsTest(unittest.TestCase):
     def test_jcs_family_covers_the_full_vector_file(self):
         manifest = load_manifest("jcs")
         cases = manifest["cases"]
-        self.assertEqual(len(cases), 81)  # 80 source vectors + digest seed
+        self.assertEqual(len(cases), 90)  # 80 source vectors + digest seed + 9 ledger rows
         ids = {c["id"] for c in cases}
         self.assertIn("jcs/digest-worked-example", ids)
         self.assertIn("jcs/worked-example", ids)
         self.assertIn("jcs/refuse-invalid-utf8", ids)  # seed id preserved
         self.assertIn("jcs/refuse-invalid-utf8-overlong", ids)
         self.assertIn("jcs/refuse-number-nan", ids)
+        # cross-runtime ledger rows (moxml/conformance#2)
+        for ledger_id in ("jcs/rfc8785-example", "jcs/numbers", "jcs/pi-key",
+                          "jcs/escapes", "jcs/empty-object", "jcs/empty-array"):
+            self.assertIn(ledger_id, ids)
         # every seed-documented source kind is represented
         notes = " ".join(c.get("notes", "") for c in cases)
         for kind in ("canonicalize", "canonicalize_number", "refuse_json",
@@ -103,16 +107,18 @@ class MigrationInvariantsTest(unittest.TestCase):
     def test_rdfc10_family_covers_w3c_suite(self):
         manifest = load_manifest("rdfc10")
         cases = manifest["cases"]
-        self.assertEqual(len(cases), 85)
+        self.assertEqual(len(cases), 87)
         maps = [c for c in cases if (c.get("options") or {}).get("output") == "identifiers-map"]
         self.assertEqual(len(maps), 20)
         self.assertTrue(all(c["compare"] == "json" for c in maps))
         eval_cases = [c for c in cases if c["id"] not in {
             "rdfc10/spec-example-unique-hashes", "rdfc10/digest-test003"} and not (c.get("options") or {}).get("output")]
-        self.assertEqual(len(eval_cases), 63)
+        self.assertEqual(len(eval_cases), 65)  # 63 W3C SHA-256 + 2 ledger N-Quads escaping rows
         ids = {c["id"] for c in cases}
         self.assertNotIn("rdfc10/test074", ids)  # hazard/rdfc-poison-clique
         self.assertNotIn("rdfc10/test075", ids)  # SHA-384, out of contract
+        self.assertIn("rdfc10/canonical-nquads-literal-escaping", ids)
+        self.assertIn("rdfc10/canonical-nquads-iri-escaping", ids)
 
     def test_jsonld11_family_covers_w3c_subset(self):
         manifest = load_manifest("jsonld11")
@@ -163,8 +169,10 @@ class MigrationInvariantsTest(unittest.TestCase):
         families = {f["id"]: f for f in index["families"]}
         self.assertEqual(
             sorted(families),
-            ["cbor", "hazard", "jcs", "jsonld11", "rdfc10", "signing-preimages",
-             "toml", "xml-c14n"],
+            ["cbor", "diffs", "digests", "equivalence", "hazard",
+             "html-canonical", "jcs", "json-formatter", "jsonld11", "rdfc10",
+             "semantic-diff", "signing-preimages", "toml", "xml-c14n",
+             "yaml-canon"],
         )
         for family_id in families:
             manifest = load_manifest(family_id)

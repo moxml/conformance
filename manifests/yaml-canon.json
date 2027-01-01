@@ -1,0 +1,804 @@
+{
+  "schema": "moxml-conformance-manifest/1",
+  "family": "yaml-canon",
+  "corpus_version": "0.1.0",
+  "title": "canon YAML canonical form",
+  "description": "Cross-runtime YAML canonical-form vectors migrated from the canon conformance ledger (moxml/conformance#2): 17 canonical YAML forms and 1 refusal row.",
+  "spec": {
+    "standard": "canon YAML canonical form",
+    "section": "sorted-key YAML canonical serialization (Canon.format_yaml)",
+    "url": "https://github.com/moxml/canon"
+  },
+  "provenance": {
+    "source": "canon cross-runtime contract vectors (conformance.json yaml_canon)"
+  },
+  "license": "BSD-2-Clause",
+  "cases": [
+    {
+      "id": "yaml-canon/aliases",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon YAML canonical form",
+        "section": "sorted-key YAML canonical serialization (Canon.format_yaml)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/yaml-canon/aliases/input.yaml",
+          "sha256": "d98a35cabadbd9a68363549b3ae6e93a65917926a66ae3d9922c23dd6764b7ab",
+          "bytes": 34,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml"
+      },
+      "capabilities": [
+        "format/yaml",
+        "operation/canonicalize",
+        "spec/canon-yaml-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json yaml_canon/aliases)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/yaml-canon/aliases/expected.yaml",
+          "sha256": "fa2196ce5de8a710dc1ec35749f15e0594a3676dcb8c0cc3eea65da419a24538",
+          "bytes": 33,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "fa2196ce5de8a710dc1ec35749f15e0594a3676dcb8c0cc3eea65da419a24538"
+        }
+      }
+    },
+    {
+      "id": "yaml-canon/bad-yaml",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon YAML canonical form",
+        "section": "sorted-key YAML canonical serialization (Canon.format_yaml)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/yaml-canon/bad-yaml/input.yaml",
+          "sha256": "7349a648899146e1e8814d176f5b5b0941d66306bd139f64e087f2504c18276b",
+          "bytes": 9,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml"
+      },
+      "capabilities": [
+        "format/yaml",
+        "operation/canonicalize",
+        "spec/canon-yaml-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json yaml_canon/bad-yaml)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "malformed_yaml"
+        }
+      },
+      "notes": "malformed YAML input must be refused"
+    },
+    {
+      "id": "yaml-canon/bools",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon YAML canonical form",
+        "section": "sorted-key YAML canonical serialization (Canon.format_yaml)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/yaml-canon/bools/input.yaml",
+          "sha256": "320dea544fea2a1079e00f8d783581266b69628637b91d108f53a0fd1d7b3174",
+          "bytes": 43,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml"
+      },
+      "capabilities": [
+        "format/yaml",
+        "operation/canonicalize",
+        "spec/canon-yaml-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json yaml_canon/bools)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/yaml-canon/bools/expected.yaml",
+          "sha256": "7848c0a3b9298d339dba61a73d54d49ad725b7e0093d59caa79ad7809cdcd1ae",
+          "bytes": 55,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "7848c0a3b9298d339dba61a73d54d49ad725b7e0093d59caa79ad7809cdcd1ae"
+        }
+      }
+    },
+    {
+      "id": "yaml-canon/date-symbol",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon YAML canonical form",
+        "section": "sorted-key YAML canonical serialization (Canon.format_yaml)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/yaml-canon/date-symbol/input.yaml",
+          "sha256": "41baebb6b8d0534401cf70d1c5ec0971bb31702e42400f05308b5fa48fd42fa1",
+          "bytes": 22,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml"
+      },
+      "capabilities": [
+        "format/yaml",
+        "operation/canonicalize",
+        "spec/canon-yaml-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json yaml_canon/date-symbol)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/yaml-canon/date-symbol/expected.yaml",
+          "sha256": "5c19ac34de21ef1cf5c4ef0e6dcdad6634a3c1f5caf2e60b8d3ac4a8f96f99a7",
+          "bytes": 26,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "5c19ac34de21ef1cf5c4ef0e6dcdad6634a3c1f5caf2e60b8d3ac4a8f96f99a7"
+        }
+      }
+    },
+    {
+      "id": "yaml-canon/duplicate-keys",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon YAML canonical form",
+        "section": "sorted-key YAML canonical serialization (Canon.format_yaml)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/yaml-canon/duplicate-keys/input.yaml",
+          "sha256": "db2e99c8225d56560ecdf70a39e6d1e7623b17e52679454c71914b7341d31045",
+          "bytes": 10,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml"
+      },
+      "capabilities": [
+        "format/yaml",
+        "operation/canonicalize",
+        "spec/canon-yaml-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json yaml_canon/duplicate-keys)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/yaml-canon/duplicate-keys/expected.yaml",
+          "sha256": "727b0924b3805f0fc964905608248d97bbe1eae7a44aa12042f6bb1a9d1539b5",
+          "bytes": 9,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "727b0924b3805f0fc964905608248d97bbe1eae7a44aa12042f6bb1a9d1539b5"
+        }
+      }
+    },
+    {
+      "id": "yaml-canon/empty-collections",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon YAML canonical form",
+        "section": "sorted-key YAML canonical serialization (Canon.format_yaml)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/yaml-canon/empty-collections/input.yaml",
+          "sha256": "c7796f61f4212f632966e5be644c29f3cda1252aa09d5e87fd2c42ff89e13bc4",
+          "bytes": 15,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml"
+      },
+      "capabilities": [
+        "format/yaml",
+        "operation/canonicalize",
+        "spec/canon-yaml-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json yaml_canon/empty-collections)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/yaml-canon/empty-collections/expected.yaml",
+          "sha256": "0f6b315d9efbe994b62d8967465f65364d1888d835c71b7e5308e9a2d3e8b08d",
+          "bytes": 19,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "0f6b315d9efbe994b62d8967465f65364d1888d835c71b7e5308e9a2d3e8b08d"
+        }
+      }
+    },
+    {
+      "id": "yaml-canon/empty-doc",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon YAML canonical form",
+        "section": "sorted-key YAML canonical serialization (Canon.format_yaml)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/yaml-canon/empty-doc/input.yaml",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml"
+      },
+      "capabilities": [
+        "format/yaml",
+        "operation/canonicalize",
+        "spec/canon-yaml-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json yaml_canon/empty-doc)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/yaml-canon/empty-doc/expected.yaml",
+          "sha256": "d85115d3323b09b9ca03f3fdaa70b5e9335ddb003427cdbe54c7aab625fca5e3",
+          "bytes": 5,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "d85115d3323b09b9ca03f3fdaa70b5e9335ddb003427cdbe54c7aab625fca5e3"
+        }
+      }
+    },
+    {
+      "id": "yaml-canon/floats",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon YAML canonical form",
+        "section": "sorted-key YAML canonical serialization (Canon.format_yaml)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/yaml-canon/floats/input.yaml",
+          "sha256": "e2905f971efb260900f780fd1b7317827577dd25e59dfec60e57ddc31ac69a32",
+          "bytes": 55,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml"
+      },
+      "capabilities": [
+        "format/yaml",
+        "operation/canonicalize",
+        "spec/canon-yaml-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json yaml_canon/floats)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/yaml-canon/floats/expected.yaml",
+          "sha256": "7f8d02ca63a14d22e8fe547b0544fd06e4a6311e0220013b47bf3d8351968c58",
+          "bytes": 63,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "7f8d02ca63a14d22e8fe547b0544fd06e4a6311e0220013b47bf3d8351968c58"
+        }
+      }
+    },
+    {
+      "id": "yaml-canon/hetero-keys",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon YAML canonical form",
+        "section": "sorted-key YAML canonical serialization (Canon.format_yaml)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/yaml-canon/hetero-keys/input.yaml",
+          "sha256": "d13ad5c6cd848d4d1091da4e2b293505c02b890e822f32828266d596c8636733",
+          "bytes": 58,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml"
+      },
+      "capabilities": [
+        "format/yaml",
+        "operation/canonicalize",
+        "spec/canon-yaml-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json yaml_canon/hetero-keys)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/yaml-canon/hetero-keys/expected.yaml",
+          "sha256": "6e693c4e7d4dab76f5d5c8bc6f5c56b3c9d23c530e8223b3121d24426aa7b546",
+          "bytes": 63,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "6e693c4e7d4dab76f5d5c8bc6f5c56b3c9d23c530e8223b3121d24426aa7b546"
+        }
+      }
+    },
+    {
+      "id": "yaml-canon/ints",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon YAML canonical form",
+        "section": "sorted-key YAML canonical serialization (Canon.format_yaml)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/yaml-canon/ints/input.yaml",
+          "sha256": "1d5dbc52472b2554c11566cb5238c3d566d687dc0ffd6457d3a676875a4d0502",
+          "bytes": 49,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml"
+      },
+      "capabilities": [
+        "format/yaml",
+        "operation/canonicalize",
+        "spec/canon-yaml-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json yaml_canon/ints)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/yaml-canon/ints/expected.yaml",
+          "sha256": "1ef4033447ee5abe39c8237496c232c037ca934080d0d63dd8cf67cfbf913144",
+          "bytes": 47,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "1ef4033447ee5abe39c8237496c232c037ca934080d0d63dd8cf67cfbf913144"
+        }
+      }
+    },
+    {
+      "id": "yaml-canon/merge",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon YAML canonical form",
+        "section": "sorted-key YAML canonical serialization (Canon.format_yaml)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/yaml-canon/merge/input.yaml",
+          "sha256": "89acc7525538cd3e779b6a4539f035bcf0316bbf8171856243ee7b2138bccbee",
+          "bytes": 54,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml"
+      },
+      "capabilities": [
+        "format/yaml",
+        "operation/canonicalize",
+        "spec/canon-yaml-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json yaml_canon/merge)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/yaml-canon/merge/expected.yaml",
+          "sha256": "9ef98648664b904a230926edf6c8f0c1d21dd3f605a8c40546c820730ba7a75a",
+          "bytes": 47,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "9ef98648664b904a230926edf6c8f0c1d21dd3f605a8c40546c820730ba7a75a"
+        }
+      }
+    },
+    {
+      "id": "yaml-canon/nested",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon YAML canonical form",
+        "section": "sorted-key YAML canonical serialization (Canon.format_yaml)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/yaml-canon/nested/input.yaml",
+          "sha256": "caac64ba037681f1607b912d66e8d77db7c314e4ed41706559a8b2df3bf4288c",
+          "bytes": 63,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml"
+      },
+      "capabilities": [
+        "format/yaml",
+        "operation/canonicalize",
+        "spec/canon-yaml-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json yaml_canon/nested)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/yaml-canon/nested/expected.yaml",
+          "sha256": "8e4e472824abc0a81876d92ee109545c30e4ad6cf85dd8d98e94e84e9e0452fe",
+          "bytes": 65,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "8e4e472824abc0a81876d92ee109545c30e4ad6cf85dd8d98e94e84e9e0452fe"
+        }
+      }
+    },
+    {
+      "id": "yaml-canon/nums",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon YAML canonical form",
+        "section": "sorted-key YAML canonical serialization (Canon.format_yaml)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/yaml-canon/nums/input.yaml",
+          "sha256": "e36c8063657046b377ea32cf4e7113ef18513df3ab427aefadae654ab3268a7b",
+          "bytes": 85,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml"
+      },
+      "capabilities": [
+        "format/yaml",
+        "operation/canonicalize",
+        "spec/canon-yaml-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json yaml_canon/nums)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/yaml-canon/nums/expected.yaml",
+          "sha256": "33738c25aae005fd0b7c127253a6763fe540b0b9ea2b9419dde48893d4a36e20",
+          "bytes": 99,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "33738c25aae005fd0b7c127253a6763fe540b0b9ea2b9419dde48893d4a36e20"
+        }
+      }
+    },
+    {
+      "id": "yaml-canon/root-scalar",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon YAML canonical form",
+        "section": "sorted-key YAML canonical serialization (Canon.format_yaml)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/yaml-canon/root-scalar/input.yaml",
+          "sha256": "5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03",
+          "bytes": 6,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml"
+      },
+      "capabilities": [
+        "format/yaml",
+        "operation/canonicalize",
+        "spec/canon-yaml-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json yaml_canon/root-scalar)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/yaml-canon/root-scalar/expected.yaml",
+          "sha256": "3adf69068cf4cd111f913d63cbabb52b0ab6ca65781ba9033e5b0f82089ea74b",
+          "bytes": 10,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "3adf69068cf4cd111f913d63cbabb52b0ab6ca65781ba9033e5b0f82089ea74b"
+        }
+      }
+    },
+    {
+      "id": "yaml-canon/root-seq",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon YAML canonical form",
+        "section": "sorted-key YAML canonical serialization (Canon.format_yaml)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/yaml-canon/root-seq/input.yaml",
+          "sha256": "cafd86fa046e5ebb505e2c35559e6a2fcf4e1893e323cb75a29dfcfe1d44845b",
+          "bytes": 12,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml"
+      },
+      "capabilities": [
+        "format/yaml",
+        "operation/canonicalize",
+        "spec/canon-yaml-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json yaml_canon/root-seq)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/yaml-canon/root-seq/expected.yaml",
+          "sha256": "50a752b4181e5e51e8a66f722022850f8410a3664cabdd6e25d962566ab22882",
+          "bytes": 16,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "50a752b4181e5e51e8a66f722022850f8410a3664cabdd6e25d962566ab22882"
+        }
+      }
+    },
+    {
+      "id": "yaml-canon/sample-raw",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon YAML canonical form",
+        "section": "sorted-key YAML canonical serialization (Canon.format_yaml)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/yaml-canon/sample-raw/input.yaml",
+          "sha256": "82207e2c27e8047d3558b86b66c93979a832333bdcec38a32c306ef3a9fc5777",
+          "bytes": 184,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml"
+      },
+      "capabilities": [
+        "format/yaml",
+        "operation/canonicalize",
+        "spec/canon-yaml-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json yaml_canon/sample-raw)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/yaml-canon/sample-raw/expected.yaml",
+          "sha256": "6a7e2c4dda8654e0205e2898951c9e213455420fcc4bf4b84acf6fb81a4c81fd",
+          "bytes": 178,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "6a7e2c4dda8654e0205e2898951c9e213455420fcc4bf4b84acf6fb81a4c81fd"
+        }
+      }
+    },
+    {
+      "id": "yaml-canon/scalars-raw",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon YAML canonical form",
+        "section": "sorted-key YAML canonical serialization (Canon.format_yaml)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/yaml-canon/scalars-raw/input.yaml",
+          "sha256": "04b8b98d732e69f76463bb2a14ccf6534737eaab8051669ddf7254e375b94a5c",
+          "bytes": 603,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml"
+      },
+      "capabilities": [
+        "format/yaml",
+        "operation/canonicalize",
+        "spec/canon-yaml-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json yaml_canon/scalars-raw)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/yaml-canon/scalars-raw/expected.yaml",
+          "sha256": "a151482120d226f5aa2b208443a5018a1c1c456993b74e9d1d107744bbedd149",
+          "bytes": 597,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "a151482120d226f5aa2b208443a5018a1c1c456993b74e9d1d107744bbedd149"
+        }
+      }
+    },
+    {
+      "id": "yaml-canon/sorted-simple",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "canon YAML canonical form",
+        "section": "sorted-key YAML canonical serialization (Canon.format_yaml)",
+        "url": "https://github.com/moxml/canon"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/yaml-canon/sorted-simple/input.yaml",
+          "sha256": "2ad295b47c5ef540573f42fc3a28d33b255f5ca826485d4cd8e4ecf40f33a6ae",
+          "bytes": 37,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        }
+      },
+      "options": {
+        "format": "yaml"
+      },
+      "capabilities": [
+        "format/yaml",
+        "operation/canonicalize",
+        "spec/canon-yaml-canonical"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon cross-runtime contract vector (conformance.json yaml_canon/sorted-simple)"
+      },
+      "license": "BSD-2-Clause",
+      "expected": {
+        "output": {
+          "path": "vectors/yaml-canon/sorted-simple/expected.yaml",
+          "sha256": "2f4779203c17d50627a23012a66d7657b16ac72b8ba4f64f39fb56ae5d81126c",
+          "bytes": 41,
+          "media_type": "application/yaml",
+          "encoding": "utf-8"
+        },
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "2f4779203c17d50627a23012a66d7657b16ac72b8ba4f64f39fb56ae5d81126c"
+        }
+      }
+    }
+  ]
+}
