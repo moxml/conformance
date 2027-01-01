@@ -357,10 +357,10 @@ class ParityMatrixTest(unittest.TestCase):
         self.assertEqual(pins["schema"], parity.PINS_SCHEMA)
         self.assertEqual(len(pins["pins"]), len(self.versions["pins"]))
         by_id = {pin["id"]: pin for pin in pins["pins"]}
-        self.assertEqual(by_id["canon-py-canon-rs"]["dependency_version"], "0.1.13")
-        self.assertEqual(by_id["canon-py-canon-rs"]["snippet"], 'canon-rs = "0.1.13"')
+        self.assertEqual(by_id["canon-py-canon-rs"]["dependency_version"], "0.1.14")
+        self.assertEqual(by_id["canon-py-canon-rs"]["snippet"], 'canon-rs = "0.1.14"')
         self.assertEqual(
-            by_id["canon-ts-canon-rs"]["snippet"], "CANON_RS_RELEASE=v0.1.13"
+            by_id["canon-ts-canon-rs"]["snippet"], "CANON_RS_RELEASE=v0.1.14"
         )
         corpus = self.versions["corpus"]
         expected_ref = (
