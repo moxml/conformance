@@ -649,9 +649,10 @@ def execute_case(session: AdapterSession, corpus: Corpus, entry: dict, args) -> 
         }
     }
     limits = case.get("limits") or {}
-    timeout = float(args.timeout)
     if limits.get("max_seconds") is not None:
-        timeout = min(timeout, float(limits["max_seconds"]))
+        timeout = float(limits["max_seconds"])
+    else:
+        timeout = float(args.timeout)
     started = time.monotonic()
     alive = True
     try:
