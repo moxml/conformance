@@ -7,9 +7,9 @@
     "version": "0.1.0",
     "tag": "v0.1.0",
     "tag_status": "pending-owner-release",
-    "fallback_commit": "f5c48938c5899bf9c2d051672a3cb02fce021816",
-    "ref": "f5c48938c5899bf9c2d051672a3cb02fce021816",
-    "snippet": "CORPUS_REF=f5c48938c5899bf9c2d051672a3cb02fce021816"
+    "fallback_commit": "e4b9895e5ff141adb0cdfefe66f39f139f126d13",
+    "ref": "e4b9895e5ff141adb0cdfefe66f39f139f126d13",
+    "snippet": "CORPUS_REF=e4b9895e5ff141adb0cdfefe66f39f139f126d13"
   },
   "pins": [
     {

@@ -9,7 +9,10 @@ name: Skew
 #    wasm release turns this workflow red;
 #  * every distributed package's released_version/released_status matches
 #    the public registries (update_registry_releases.py --check), so a
-#    publish that never updated the registry surfaces here.
+#    publish that never updated the registry surfaces here;
+#  * every consumer fetch script pins the same CONFORMANCE_REF as
+#    dist/pins.json corpus.ref (check_conformance_pins.py --github, the
+#    per-consumer pin-bump lane, moxml/conformance#2).
 #
 # This is a scheduled alarm, not a pull-request gate: findings reflect the
 # state of other repositories' main branches.
@@ -39,3 +42,5 @@ jobs:
         run: python3 tools/check_skew.py --github --throttle 0.2
       - name: Released versions match the public registries
         run: python3 tools/update_registry_releases.py --check
+      - name: Consumer conformance pin refs match dist/pins.json
+        run: python3 tools/check_conformance_pins.py --github

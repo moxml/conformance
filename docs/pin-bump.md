@@ -17,12 +17,18 @@ consumer (`moxml/canon`, `moxml/canon-rs`, `moxml/canon-py`,
 
 Current consumer pins (2027-01-01):
 
-| Consumer | Fetch script | Pins |
+| Consumer | Fetch script(s) | Pins |
 | --- | --- | --- |
-| `moxml/canon` | `scripts/fetch-parity-matrix.sh` | `CONFORMANCE_REF`, `PARITY_MATRIX_SHA256` |
-| `moxml/canon-rs` | `scripts/fetch-parity-matrix.sh` | `CONFORMANCE_REF`, `PARITY_MATRIX_SHA256` |
-| `moxml/canon-py` | `scripts/fetch-conformance.sh` | `CONFORMANCE_REF`, `PARITY_MATRIX_SHA256` |
-| `moxml/canon-ts` | `scripts/fetch-wasm.sh` | `CONFORMANCE_REF`, `PARITY_MATRIX_SHA256` (plus `CANON_RS_RELEASE`/wasm sha from `dist/pins.json`) |
+| `moxml/canon` | `scripts/fetch-parity-matrix.sh`, `scripts/fetch-conformance-views.sh`, `scripts/fetch-conformance-corpus.sh` | `CONFORMANCE_REF`, `PARITY_MATRIX_SHA256`, view/corpus digests |
+| `moxml/canon-rs` | `scripts/fetch-parity-matrix.sh`, `scripts/fetch-conformance-views.sh` | `CONFORMANCE_REF`, `PARITY_MATRIX_SHA256`, view digests |
+| `moxml/canon-py` | `scripts/fetch-conformance.sh` | `CONFORMANCE_REF`, `PARITY_MATRIX_SHA256`, view digests |
+| `moxml/canon-ts` | `scripts/fetch-wasm.sh` | `CONFORMANCE_REF`, `PARITY_MATRIX_SHA256`, view digests (plus `CANON_RS_RELEASE`/wasm sha from `dist/pins.json`) |
+
+The consumers' `CONFORMANCE_REF` values are checked against
+`dist/pins.json` `corpus.ref` by `tools/check_conformance_pins.py
+--github`, which runs in the scheduled `skew` workflow as the
+per-consumer pin-bump lane: a consumer fetch script pinned to a different
+ref (or missing the pin) turns the lane red until its bump PR lands.
 
 While `registry/versions.json` has `corpus.tag_status:
 pending-owner-release`, consumers pin `corpus.fallback_commit` (the `ref`
