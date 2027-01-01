@@ -1,0 +1,526 @@
+{
+  "schema": "moxml-conformance-manifest/1",
+  "family": "xml-c14n",
+  "corpus_version": "0.1.0",
+  "title": "W3C XML Canonicalization 1.0/1.1, Exclusive C14N and subset canonicalization",
+  "spec": {
+    "standard": "W3C Canonical XML 1.1 / Exclusive XML Canonicalization 1.0",
+    "section": "§2–§4; Exclusive C14N §3",
+    "url": "https://www.w3.org/TR/xml-c14n11/"
+  },
+  "provenance": {
+    "source": "W3C Canonical XML examples and the canon cross-runtime contract vectors (conformance.json)",
+    "url": "https://www.w3.org/TR/xml-c14n11/"
+  },
+  "license": "BSD-2-Clause",
+  "cases": [
+    {
+      "id": "xml-c14n/attribute-order",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "W3C Canonical XML 1.1",
+        "section": "§2.2 (attribute ordering)",
+        "url": "https://www.w3.org/TR/xml-c14n11/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/xml-c14n/attribute-order/input.xml",
+          "sha256": "c046d3bbef27d7bd825dc9705ee1f21b1d4506fa087e10443dced5c95396e569",
+          "bytes": 16,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/xml-c14n/attribute-order/expected.xml",
+          "sha256": "c26e858d13007de4510422bd23a80bd7fd6bababd661a242586896ab2fae7023",
+          "bytes": 19,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/xml",
+        "operation/canonicalize",
+        "spec/c14n-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon contract vector (conformance.json xml_c14n/attribute-order:false)"
+      },
+      "options": {
+        "format": "xml",
+        "mode": "c14n",
+        "with_comments": false
+      }
+    },
+    {
+      "id": "xml-c14n/comment-in-element-kept",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "W3C Canonical XML 1.1",
+        "section": "§2.1 (comments with comments=true)",
+        "url": "https://www.w3.org/TR/xml-c14n11/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/xml-c14n/comment-in-element-kept/input.xml",
+          "sha256": "204ae820ae9623723f3d4526b39e990c086d9a44cb77257cb82d5339094767e4",
+          "bytes": 37,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/xml-c14n/comment-in-element-kept/expected.xml",
+          "sha256": "204ae820ae9623723f3d4526b39e990c086d9a44cb77257cb82d5339094767e4",
+          "bytes": 37,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/xml",
+        "operation/canonicalize",
+        "spec/c14n-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon contract vector (conformance.json xml_c14n/comment-in-element-kept:true)"
+      },
+      "options": {
+        "format": "xml",
+        "mode": "c14n",
+        "with_comments": true
+      }
+    },
+    {
+      "id": "xml-c14n/digest-attribute-order",
+      "operation": "digest",
+      "spec": {
+        "standard": "W3C Canonical XML 1.1",
+        "section": "SHA-256 of the canonical form (canonical digest contract)",
+        "url": "https://www.w3.org/TR/xml-c14n11/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/xml-c14n/digest-attribute-order/input.xml",
+          "sha256": "c046d3bbef27d7bd825dc9705ee1f21b1d4506fa087e10443dced5c95396e569",
+          "bytes": 16,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/xml-c14n/digest-attribute-order/expected.sha256",
+          "sha256": "d6dbec0231f27beaa7bcdd069b082ce1d4a2e6ca4b5ee6250f33ce65aa7bf560",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/xml",
+        "operation/digest",
+        "spec/c14n-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon contract vector (conformance.json digests/xml-attribute-order)"
+      },
+      "options": {
+        "format": "xml"
+      },
+      "compare": "digest"
+    },
+    {
+      "id": "xml-c14n/exclusive-inclusive-prefix-list",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "W3C Exclusive XML Canonicalization 1.0",
+        "section": "§3 (InclusiveNamespaces PrefixList)",
+        "url": "https://www.w3.org/TR/xml-exc-c14n/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/xml-c14n/exclusive-inclusive-prefix-list/input.xml",
+          "sha256": "f6e0cd1e68f522722f92147de9a133fb1ff60f0484504cb1cea34a5fd425d546",
+          "bytes": 43,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/xml-c14n/exclusive-inclusive-prefix-list/expected.xml",
+          "sha256": "680cc21f66a71e497b8dff4c45910680f8585dd85db89aa6541b97432efec04f",
+          "bytes": 30,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/xml",
+        "operation/canonicalize",
+        "spec/exc-c14n"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon contract vector (conformance.json xml_excl_c14n/inclusive-prefix-list)"
+      },
+      "options": {
+        "format": "xml",
+        "mode": "exclusive",
+        "with_comments": false,
+        "inclusive_ns_prefixes": [
+          "a"
+        ]
+      }
+    },
+    {
+      "id": "xml-c14n/exclusive-merlin-c14n-two-09",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "W3C Exclusive XML Canonicalization 1.0",
+        "section": "§3 (document subset, empty PrefixList)",
+        "url": "https://www.w3.org/TR/xml-exc-c14n/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/xml-c14n/exclusive-merlin-c14n-two-09/input.xml",
+          "sha256": "07e5bba7cf98527f399babcd61bf96fbdc05df06323cd844b9528d2b65085e44",
+          "bytes": 410,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/xml-c14n/exclusive-merlin-c14n-two-09/expected.xml",
+          "sha256": "67bee256f2e4f5fd1d1e5b424d746f354e8305c02727244697ccab6e4f348ca8",
+          "bytes": 331,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/xml",
+        "operation/canonicalize",
+        "spec/exc-c14n"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon contract vector (conformance.json xml_excl_c14n/merlin-c14n-two-09)"
+      },
+      "options": {
+        "format": "xml",
+        "mode": "exclusive",
+        "with_comments": false,
+        "inclusive_ns_prefixes": [],
+        "xpath": "<?xml version=\"1.0\"?>\n<XPath xmlns:bar=\"http://example.org/bar\" xmlns:baz=\"http://example.org/baz\" xmlns:foo=\"http://example.org/foo\" xml:lang=\"en-ie\">\n    (//. | //@* | //namespace::*) \n    [ \n              <!-- everything -->\n              ancestor-or-self::bar:Something\n    ]\n</XPath>"
+      }
+    },
+    {
+      "id": "xml-c14n/exclusive-two-prefixes",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "W3C Exclusive XML Canonicalization 1.0",
+        "section": "§3 (InclusiveNamespaces PrefixList)",
+        "url": "https://www.w3.org/TR/xml-exc-c14n/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/xml-c14n/exclusive-two-prefixes/input.xml",
+          "sha256": "f6e0cd1e68f522722f92147de9a133fb1ff60f0484504cb1cea34a5fd425d546",
+          "bytes": 43,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/xml-c14n/exclusive-two-prefixes/expected.xml",
+          "sha256": "d35f9e8f002bc63a616468b5cbcad027aed09a819f551b37402b70dcf3bb6949",
+          "bytes": 46,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/xml",
+        "operation/canonicalize",
+        "spec/exc-c14n"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon contract vector (conformance.json xml_excl_c14n/two-prefixes)"
+      },
+      "options": {
+        "format": "xml",
+        "mode": "exclusive",
+        "with_comments": false,
+        "inclusive_ns_prefixes": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    {
+      "id": "xml-c14n/namespace-rewrite",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "W3C Canonical XML 1.1",
+        "section": "§2.3 / §4.3 (namespace axis rendering)",
+        "url": "https://www.w3.org/TR/xml-c14n11/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/xml-c14n/namespace-rewrite/input.xml",
+          "sha256": "10385321c0dcdcf669acde9d5022572854cd8e599f8bbf812dd18d63edb4852c",
+          "bytes": 57,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/xml-c14n/namespace-rewrite/expected.xml",
+          "sha256": "202f8ba33d850a2ece9658fa8e1daee4f8fedb738222609533bb6cefc33a551b",
+          "bytes": 62,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/xml",
+        "operation/canonicalize",
+        "spec/c14n-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon contract vector (conformance.json xml_c14n/namespace-rewrite:false)"
+      },
+      "options": {
+        "format": "xml",
+        "mode": "c14n",
+        "with_comments": false
+      }
+    },
+    {
+      "id": "xml-c14n/subset-ns-child",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "W3C Canonical XML 1.1",
+        "section": "§2.2 (node-set canonicalization with an XPath selection)",
+        "url": "https://www.w3.org/TR/xml-c14n11/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/xml-c14n/subset-ns-child/input.xml",
+          "sha256": "b507aab2005d1fa589daf8e74184bdc8b6e087c6369dcd8ebe54d2150bad62d0",
+          "bytes": 68,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/xml-c14n/subset-ns-child/expected.xml",
+          "sha256": "3606100849a8c2bb62a720d6aee58fb9c2832c86b6a4b50f791b49109212c2d0",
+          "bytes": 55,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/xml",
+        "operation/canonicalize",
+        "spec/c14n-subset"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon contract vector (conformance.json xml_c14n_subset/ns-child)"
+      },
+      "options": {
+        "format": "xml",
+        "mode": "subset",
+        "xpath": "//ns:child",
+        "with_comments": false
+      }
+    },
+    {
+      "id": "xml-c14n/subset-single-element",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "W3C Canonical XML 1.1",
+        "section": "§2.2 (node-set canonicalization with an XPath selection)",
+        "url": "https://www.w3.org/TR/xml-c14n11/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/xml-c14n/subset-single-element/input.xml",
+          "sha256": "7e6ebbb74357ba1739e401682872db41b6f5950e7a00cd764ecc25cf4fc425a2",
+          "bytes": 29,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/xml-c14n/subset-single-element/expected.xml",
+          "sha256": "6e784353ea75228d9d65f28d704f77c2b294757ae6d8ca74ae74a459de564cfa",
+          "bytes": 8,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/xml",
+        "operation/canonicalize",
+        "spec/c14n-subset"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon contract vector (conformance.json xml_c14n_subset/single-element)"
+      },
+      "options": {
+        "format": "xml",
+        "mode": "subset",
+        "xpath": "//b",
+        "with_comments": false
+      }
+    },
+    {
+      "id": "xml-c14n/w3c-example-3-1-pis-comments",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "W3C Canonical XML 1.0 / 1.1",
+        "section": "§3.1 (PIs and comments)",
+        "url": "https://www.w3.org/TR/xml-c14n11/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/xml-c14n/w3c-example-3-1-pis-comments/input.xml",
+          "sha256": "822859bbf3d84637dc561e19f3be099edb2b16d2d9142fb713f1b441a53bb3c8",
+          "bytes": 218,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/xml-c14n/w3c-example-3-1-pis-comments/expected.xml",
+          "sha256": "69411bccf40cdc1856d9b02918e6341c10b3525246c3c88e1bebb98830d468e5",
+          "bytes": 100,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/xml",
+        "operation/canonicalize",
+        "spec/c14n-1.0",
+        "spec/c14n-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "W3C Canonical XML test example (moxml/canon spec/fixtures/c14n)",
+        "note": "W3C Canonical XML example 3.1/3.3 (example-3.1-pis-comments); expected canonical form without the fixture's trailing newline"
+      },
+      "options": {
+        "format": "xml",
+        "mode": "c14n",
+        "with_comments": false
+      },
+      "license": "W3C-Test-Suite-License OR W3C-3-Clause-BSD"
+    },
+    {
+      "id": "xml-c14n/w3c-example-3-3-start-end-tags",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "W3C Canonical XML 1.0 / 1.1",
+        "section": "§3.3 (start/end tags)",
+        "url": "https://www.w3.org/TR/xml-c14n11/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/xml-c14n/w3c-example-3-3-start-end-tags/input.xml",
+          "sha256": "499aa7b6fccf4827e69eaf059b1f3daa321021f45170b570635cf93eb50d17e6",
+          "bytes": 571,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/xml-c14n/w3c-example-3-3-start-end-tags/expected.xml",
+          "sha256": "a0124555a29ba42e6459a55bc392ecf32b0e3c40f3a1506c3c84988d6a60c395",
+          "bytes": 372,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/xml",
+        "operation/canonicalize",
+        "spec/c14n-1.0",
+        "spec/c14n-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "W3C Canonical XML test example (moxml/canon spec/fixtures/c14n)",
+        "note": "W3C Canonical XML example 3.1/3.3 (example-3.3-start-end-tags); expected canonical form without the fixture's trailing newline"
+      },
+      "options": {
+        "format": "xml",
+        "mode": "c14n",
+        "with_comments": false
+      },
+      "license": "W3C-Test-Suite-License OR W3C-3-Clause-BSD"
+    },
+    {
+      "id": "xml-c14n/xml-attributes",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "W3C Canonical XML 1.1",
+        "section": "§2.4 (xml: attributes)",
+        "url": "https://www.w3.org/TR/xml-c14n11/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/xml-c14n/xml-attributes/input.xml",
+          "sha256": "c86d57aff93aec09074a45145690d65ac3f4a553bd509dba56c82367e3d1caba",
+          "bytes": 57,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/xml-c14n/xml-attributes/expected.xml",
+          "sha256": "331a502caea7fde4a84a9a64189316e9b91c4d16fba59dd2b0b686113fe4eccd",
+          "bytes": 60,
+          "media_type": "application/xml",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/xml",
+        "operation/canonicalize",
+        "spec/c14n-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "canon contract vector (conformance.json xml_c14n/xml-attributes:false)"
+      },
+      "options": {
+        "format": "xml",
+        "mode": "c14n",
+        "with_comments": false
+      }
+    }
+  ]
+}

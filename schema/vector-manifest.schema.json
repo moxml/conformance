@@ -1,0 +1,248 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/moxml/conformance/main/schema/vector-manifest.schema.json",
+  "title": "moxml conformance vector manifest",
+  "description": "One manifest per vector family (manifests/<family>.json). Each case pins raw input bytes, the expected outcome and the capabilities an implementation must declare to be held to the case.",
+  "type": "object",
+  "required": [
+    "schema",
+    "family",
+    "corpus_version",
+    "title",
+    "spec",
+    "provenance",
+    "license",
+    "cases"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "moxml-conformance-manifest/1" },
+    "family": { "$ref": "#/$defs/slug" },
+    "corpus_version": { "$ref": "#/$defs/semver" },
+    "title": { "type": "string", "minLength": 1 },
+    "description": { "type": "string" },
+    "spec": { "$ref": "#/$defs/spec" },
+    "provenance": { "$ref": "#/$defs/provenance" },
+    "license": { "type": "string", "minLength": 1 },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/case" }
+    }
+  },
+  "$defs": {
+    "semver": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "caseId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*/[a-z0-9][a-z0-9._-]*$"
+    },
+    "capability": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*/[A-Za-z0-9._+-]+$"
+    },
+    "operation": {
+      "enum": [
+        "canonicalize",
+        "digest",
+        "verify",
+        "preimage",
+        "diff",
+        "merge",
+        "parse",
+        "serialize",
+        "validate"
+      ]
+    },
+    "sha256Hex": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "vectorPath": {
+      "type": "string",
+      "pattern": "^vectors/[a-z0-9][a-z0-9-]*/[a-z0-9][a-z0-9._-]*/[A-Za-z0-9._-]+$"
+    },
+    "spec": {
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        {
+          "type": "object",
+          "required": ["standard", "section"],
+          "additionalProperties": false,
+          "properties": {
+            "standard": { "type": "string", "minLength": 1 },
+            "section": { "type": "string", "minLength": 1 },
+            "url": { "type": "string", "format": "uri" },
+            "title": { "type": "string" }
+          }
+        }
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["source"],
+      "additionalProperties": false,
+      "properties": {
+        "source": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "format": "uri" },
+        "commit": { "type": "string" },
+        "note": { "type": "string" }
+      }
+    },
+    "fileRef": {
+      "type": "object",
+      "required": ["path", "sha256"],
+      "additionalProperties": false,
+      "properties": {
+        "path": { "$ref": "#/$defs/vectorPath" },
+        "media_type": { "type": "string", "minLength": 1 },
+        "encoding": {
+          "enum": ["base64", "utf-8"],
+          "description": "Informational: vector files are raw bytes on disk; the runner always sends inputs base64-encoded."
+        },
+        "sha256": { "$ref": "#/$defs/sha256Hex" },
+        "bytes": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "digestRef": {
+      "type": "object",
+      "required": ["algorithm", "value"],
+      "additionalProperties": false,
+      "properties": {
+        "algorithm": { "const": "sha-256" },
+        "value": { "$ref": "#/$defs/sha256Hex" }
+      }
+    },
+    "expectedOutput": {
+      "type": "object",
+      "required": ["output"],
+      "additionalProperties": false,
+      "properties": {
+        "output": { "$ref": "#/$defs/fileRef" },
+        "digest": {
+          "$ref": "#/$defs/digestRef",
+          "description": "When present, must equal the SHA-256 of the expected output bytes (checked at corpus validation time)."
+        }
+      }
+    },
+    "expectedError": {
+      "type": "object",
+      "required": ["error"],
+      "additionalProperties": false,
+      "properties": {
+        "error": {
+          "type": "object",
+          "required": ["kind", "code"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": ["limit", "refusal"],
+              "description": "limit: a resource/bound exceeded (code is a canonical limit name, e.g. CANON_MAX_FILE_SIZE); refusal: the input is rejected by the specification or a documented strict surface (code is a refusal reason, e.g. duplicate_key)."
+            },
+            "code": {
+              "type": "string",
+              "pattern": "^(?:[A-Z][A-Z0-9_]*|[a-z][a-z0-9_]*)$"
+            },
+            "limit_type": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            },
+            "message_contains": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "max_seconds": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Upper bound the runner waits for the adapter on this case; past it the case fails as a timeout."
+        },
+        "max_bytes": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Upper bound on the adapter's returned output bytes."
+        },
+        "max_memory_bytes": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Normative memory ceiling the implementation is expected to stay under; advisory to the runner."
+        }
+      }
+    },
+    "case": {
+      "type": "object",
+      "required": [
+        "id",
+        "operation",
+        "spec",
+        "inputs",
+        "expected",
+        "capabilities",
+        "hazard",
+        "provenance"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/caseId" },
+        "operation": { "$ref": "#/$defs/operation" },
+        "spec": { "$ref": "#/$defs/spec" },
+        "inputs": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": { "$ref": "#/$defs/fileRef" }
+        },
+        "options": {
+          "type": "object",
+          "description": "Operation-specific parameters forwarded verbatim to the adapter (e.g. format, lane, mode, with_comments, xpath, base, rdfDirection, input_kind)."
+        },
+        "expected": {
+          "oneOf": [
+            { "$ref": "#/$defs/expectedOutput" },
+            { "$ref": "#/$defs/expectedError" }
+          ]
+        },
+        "compare": {
+          "enum": ["bytes", "json", "digest"],
+          "default": "bytes",
+          "description": "How the adapter output is compared with the expected bytes: bytes (exact), json (parsed value equality), digest (lowercase hex equality)."
+        },
+        "normalization": {
+          "type": "string",
+          "description": "Normalization notes: what the implementation is allowed or required to normalize before the comparison."
+        },
+        "capabilities": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/capability" },
+          "uniqueItems": true
+        },
+        "hazard": { "type": "boolean" },
+        "limits": { "$ref": "#/$defs/limits" },
+        "provenance": { "$ref": "#/$defs/provenance" },
+        "license": { "type": "string", "minLength": 1 },
+        "notes": { "type": "string" }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "hazard": { "const": true } },
+            "required": ["hazard"]
+          },
+          "then": {
+            "required": ["limits"],
+            "properties": { "limits": { "required": ["max_seconds"] } }
+          }
+        }
+      ]
+    }
+  }
+}

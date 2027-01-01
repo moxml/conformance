@@ -1,0 +1,194 @@
+{
+  "schema": "moxml-conformance-manifest/1",
+  "family": "jsonld11",
+  "corpus_version": "0.1.0",
+  "title": "W3C JSON-LD 1.1 toRdf evaluation with RDFC-1.0 canonical output",
+  "spec": {
+    "standard": "W3C JSON-LD 1.1 Processing Algorithms and API",
+    "section": "§8.1 toRdf; output compared as RDFC-1.0 canonical N-Quads",
+    "url": "https://www.w3.org/TR/json-ld11-api/"
+  },
+  "provenance": {
+    "source": "W3C json-ld-api toRdf evaluation test suite subset",
+    "url": "https://github.com/w3c/json-ld-api",
+    "commit": "fd4f7eb41f679fb73a54923143c473c3a1d06093"
+  },
+  "license": "W3C-Test-Suite-License OR W3C-3-Clause-BSD",
+  "cases": [
+    {
+      "id": "jsonld11/t0001",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "W3C JSON-LD 1.1 Processing Algorithms and API; W3C RDFC-1.0",
+        "section": "§8.1 toRdf; expected output compared as RDFC-1.0 canonical N-Quads",
+        "url": "https://www.w3.org/TR/json-ld11-api/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/jsonld11/t0001/input.jsonld",
+          "sha256": "93c5c11512f2e711c6e2a5b4690a4c1279f0e498b98d0a01231292f78a21f676",
+          "bytes": 99,
+          "media_type": "application/ld+json",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/jsonld11/t0001/expected.nq",
+          "sha256": "f8e7ec19fc3a3a0e4d82dbd02c2175fcaf278ac0c643ae3b1223c5939f82d105",
+          "bytes": 85,
+          "media_type": "application/n-quads",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/jsonld",
+        "operation/canonicalize",
+        "spec/jsonld-1.1",
+        "spec/rdfc-1.0"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "W3C json-ld-api toRdf evaluation test #t0001 (Plain literal with URIs)",
+        "url": "https://github.com/w3c/json-ld-api",
+        "commit": "fd4f7eb41f679fb73a54923143c473c3a1d06093"
+      },
+      "options": {
+        "format": "jsonld",
+        "base": "https://w3c.github.io/json-ld-api/tests/toRdf/0001-in.jsonld"
+      },
+      "normalization": "expected output stored as its RDFC-1.0 canonical N-Quads form",
+      "license": "W3C-Test-Suite-License OR W3C-3-Clause-BSD"
+    },
+    {
+      "id": "jsonld11/t0003",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "W3C JSON-LD 1.1 Processing Algorithms and API; W3C RDFC-1.0",
+        "section": "§8.1 toRdf; expected output compared as RDFC-1.0 canonical N-Quads",
+        "url": "https://www.w3.org/TR/json-ld11-api/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/jsonld11/t0003/input.jsonld",
+          "sha256": "d045268199b7afb6be50ea6cd720bb5806f68a8998e73d4572efb25490fc5caa",
+          "bytes": 82,
+          "media_type": "application/ld+json",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/jsonld11/t0003/expected.nq",
+          "sha256": "e85faa3f3df59b107999ab94dfe4649a4334cf179f346c91dc6e1290aab1d9f8",
+          "bytes": 95,
+          "media_type": "application/n-quads",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/jsonld",
+        "operation/canonicalize",
+        "spec/jsonld-1.1",
+        "spec/rdfc-1.0"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "W3C json-ld-api toRdf evaluation test #t0003 (Default subject is BNode)",
+        "url": "https://github.com/w3c/json-ld-api",
+        "commit": "fd4f7eb41f679fb73a54923143c473c3a1d06093"
+      },
+      "options": {
+        "format": "jsonld",
+        "base": "https://w3c.github.io/json-ld-api/tests/toRdf/0003-in.jsonld"
+      },
+      "normalization": "expected output stored as its RDFC-1.0 canonical N-Quads form",
+      "license": "W3C-Test-Suite-License OR W3C-3-Clause-BSD"
+    },
+    {
+      "id": "jsonld11/t0006",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "W3C JSON-LD 1.1 Processing Algorithms and API; W3C RDFC-1.0",
+        "section": "§8.1 toRdf; expected output compared as RDFC-1.0 canonical N-Quads",
+        "url": "https://www.w3.org/TR/json-ld11-api/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/jsonld11/t0006/input.jsonld",
+          "sha256": "0e76879ffb969c7e44f3a5a51d8774aa3dec7ff82ec3f7a1dc90d035ba66302e",
+          "bytes": 175,
+          "media_type": "application/ld+json",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/jsonld11/t0006/expected.nq",
+          "sha256": "0c9e9df81c4fa0bec6b0bbc55c08d5f0497823bd349e69d68cd4f1086fe5c8bb",
+          "bytes": 125,
+          "media_type": "application/n-quads",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/jsonld",
+        "operation/canonicalize",
+        "spec/jsonld-1.1",
+        "spec/rdfc-1.0"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "W3C json-ld-api toRdf evaluation test #t0006 (Typed literal)",
+        "url": "https://github.com/w3c/json-ld-api",
+        "commit": "fd4f7eb41f679fb73a54923143c473c3a1d06093"
+      },
+      "options": {
+        "format": "jsonld",
+        "base": "https://w3c.github.io/json-ld-api/tests/toRdf/0006-in.jsonld"
+      },
+      "normalization": "expected output stored as its RDFC-1.0 canonical N-Quads form",
+      "license": "W3C-Test-Suite-License OR W3C-3-Clause-BSD"
+    },
+    {
+      "id": "jsonld11/te01-keyword-redefinition",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "W3C JSON-LD 1.1 Processing Algorithms and API",
+        "section": "§8.1 toRdf (negative evaluation test: keyword redefinition)",
+        "url": "https://www.w3.org/TR/json-ld11-api/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/jsonld11/te01-keyword-redefinition/input.jsonld",
+          "sha256": "eecbe3d863790f98e37213892a9a3e928b73ce5d3c95401266d232484dd1eaee",
+          "bytes": 81,
+          "media_type": "application/ld+json",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "jsonld_error"
+        }
+      },
+      "capabilities": [
+        "format/jsonld",
+        "operation/canonicalize",
+        "spec/jsonld-1.1"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "W3C json-ld-api toRdf negative test #ter01 (Keywords cannot be aliased to other keywords)",
+        "url": "https://github.com/w3c/json-ld-api",
+        "commit": "fd4f7eb41f679fb73a54923143c473c3a1d06093"
+      },
+      "options": {
+        "format": "jsonld",
+        "base": "https://w3c.github.io/json-ld-api/tests/toRdf/er01-in.jsonld"
+      },
+      "license": "W3C-Test-Suite-License OR W3C-3-Clause-BSD"
+    }
+  ]
+}

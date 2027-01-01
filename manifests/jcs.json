@@ -1,0 +1,557 @@
+{
+  "schema": "moxml-conformance-manifest/1",
+  "family": "jcs",
+  "corpus_version": "0.1.0",
+  "title": "JSON Canonicalization Scheme (RFC 8785 / OSTERA TS 1000 v1.0)",
+  "spec": {
+    "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+    "section": "§3.2, §6.2, Annex A / Appendix B",
+    "url": "https://pub.ostera.org/jcs/v1.0/"
+  },
+  "provenance": {
+    "source": "moxml JCS conformance vectors shared by moxml/canon and moxml/canon-rs",
+    "url": "https://pub.ostera.org/jcs/v1.0/",
+    "note": "RFC 8785 §3.2.2–3.2.4, §3.2.3, Appendix B/C/E; OSTERA TS 1000 v1.0 §6.2, Annex A/C, Appendix 4"
+  },
+  "license": "BSD-2-Clause",
+  "cases": [
+    {
+      "id": "jcs/annex-max-pos-int",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 8785 Appendix B Table 1; OSTERA TS 1000 Annex A Table I (number serialization)",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/jcs/annex-max-pos-int/input.bits",
+          "sha256": "e142d06fed23be42f5dfe4ff5770a81c5c97c68a0f0de356c98bb25c2221d5b8",
+          "bytes": 8,
+          "media_type": "application/octet-stream",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/jcs/annex-max-pos-int/expected.json",
+          "sha256": "c681da39d7273a6a24c15c9cac3a75526ff2ecf8ba4ee60346a0c70c8163bdb2",
+          "bytes": 16,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "moxml JCS conformance vectors (annex-max-pos-int)",
+        "note": "IEEE 754 bits 4340000000000000"
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs",
+        "input_kind": "ieee754-double-bits"
+      },
+      "normalization": "input.bits is the big-endian IEEE 754 binary64 bit pattern; the canonical output is its ECMA-262 Number::toString serialization"
+    },
+    {
+      "id": "jcs/annex-minus-zero",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 8785 Appendix B Table 1; OSTERA TS 1000 Annex A Table I (number serialization)",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/jcs/annex-minus-zero/input.bits",
+          "sha256": "b1b0bee5378188f5250138bcce25855f2617f9c55b20b9628e13d367c47404a9",
+          "bytes": 8,
+          "media_type": "application/octet-stream",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/jcs/annex-minus-zero/expected.json",
+          "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+          "bytes": 1,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "moxml JCS conformance vectors (annex-minus-zero)",
+        "note": "IEEE 754 bits 8000000000000000"
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs",
+        "input_kind": "ieee754-double-bits"
+      },
+      "normalization": "input.bits is the big-endian IEEE 754 binary64 bit pattern; the canonical output is its ECMA-262 Number::toString serialization"
+    },
+    {
+      "id": "jcs/annex-zero",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 8785 Appendix B Table 1; OSTERA TS 1000 Annex A Table I (number serialization)",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/jcs/annex-zero/input.bits",
+          "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+          "bytes": 8,
+          "media_type": "application/octet-stream",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/jcs/annex-zero/expected.json",
+          "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+          "bytes": 1,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "moxml JCS conformance vectors (annex-zero)",
+        "note": "IEEE 754 bits 0000000000000000"
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs",
+        "input_kind": "ieee754-double-bits"
+      },
+      "normalization": "input.bits is the big-endian IEEE 754 binary64 bit pattern; the canonical output is its ECMA-262 Number::toString serialization"
+    },
+    {
+      "id": "jcs/digest-worked-example",
+      "operation": "digest",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "SHA-256 of the JCS canonical form (canonical digest contract)",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/jcs/digest-worked-example/input.json",
+          "sha256": "0e8b4f7e00b5b54be26d258337579c2c9017959e264e64a8ffd6a600d8fda3da",
+          "bytes": 197,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/jcs/digest-worked-example/expected.sha256",
+          "sha256": "5519b2eb626e07d872b578542ea89a7b66ee711fcb16e35f6ddf66ace6515d37",
+          "bytes": 64,
+          "media_type": "text/plain",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/json",
+        "operation/digest",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "moxml JCS conformance vectors (worked-example), canonical digest"
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs"
+      },
+      "compare": "digest"
+    },
+    {
+      "id": "jcs/property-sorting",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 8785 §3.2.3 / OSTERA TS 1000 §6.2.3 property sorting order",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/jcs/property-sorting/input.json",
+          "sha256": "ab5eb381bec87c935f9f84dc343310440e600d5c8f19669e33c08e91bb718f17",
+          "bytes": 231,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/jcs/property-sorting/expected.json",
+          "sha256": "5e321556d22018a9656991a9e94f77ec175fa193e52a2429d312f8419ec8b08c",
+          "bytes": 180,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "moxml JCS conformance vectors (property-sorting)",
+        "note": "RFC 8785 §3.2.3; OSTERA TS 1000 v1.0 §6.2.3 (Codes 6.5, 6.6)"
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs"
+      },
+      "notes": "RFC 8785 §3.2.3 / OSTERA TS 1000 §6.2.3 property sorting order"
+    },
+    {
+      "id": "jcs/refuse-duplicate-key",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 8785 §3.2.2.2–§3.2.3; OSTERA TS 1000 §6.1–§6.2.2.3 (duplicate_key)",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/jcs/refuse-duplicate-key/input.json",
+          "sha256": "1c53ee0df7b12fd4d65b976120c7fa6b847dc41dffd7f0331c3237a1ceab1756",
+          "bytes": 13,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "duplicate_key"
+        }
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "moxml JCS conformance vectors (refuse-duplicate-key)",
+        "note": "RFC 8785 §3.1; RFC 7493 §2.2; OSTERA TS 1000 v1.0 §6.2"
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs"
+      }
+    },
+    {
+      "id": "jcs/refuse-integer-beyond-double",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 8785 §3.2.2.2–§3.2.3; OSTERA TS 1000 §6.1–§6.2.2.3 (integer_out_of_range)",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/jcs/refuse-integer-beyond-double/input.json",
+          "sha256": "ee825a6b803b8c559f4ee311b23736dbc4b315351ce4b34ff75df0228b589b44",
+          "bytes": 18,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "integer_out_of_range"
+        }
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "moxml JCS conformance vectors (refuse-integer-beyond-double)",
+        "note": "RFC 7493 §2.2; RFC 8785 §3.1 / OSTERA TS 1000 v1.0 §6.1 (I-JSON number range)"
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs"
+      }
+    },
+    {
+      "id": "jcs/refuse-invalid-utf8",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 8785 §3.1; OSTERA TS 1000 §6.1, §6.2.4 (invalid UTF-8)",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/jcs/refuse-invalid-utf8/input.json",
+          "sha256": "d7e1fd6f762f8c56a677954609ede1f15b518a9dd565a719f7841ed6b3e3836a",
+          "bytes": 5,
+          "media_type": "application/json",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "invalid_utf8"
+        }
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "moxml JCS conformance vectors (refuse-invalid-utf8-ff)"
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs"
+      }
+    },
+    {
+      "id": "jcs/refuse-lone-high-surrogate",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 8785 §3.2.2.2–§3.2.3; OSTERA TS 1000 §6.1–§6.2.2.3 (lone_surrogate)",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/jcs/refuse-lone-high-surrogate/input.json",
+          "sha256": "69119aac5ce42bc93c1667db0454297ffaa342c431efa2dfdf48af101c035106",
+          "bytes": 10,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "lone_surrogate"
+        }
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "moxml JCS conformance vectors (refuse-lone-high-surrogate)",
+        "note": "RFC 8785 §3.2.2.2 Note; OSTERA TS 1000 v1.0 §6.2.2.2"
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs"
+      }
+    },
+    {
+      "id": "jcs/refuse-nonfinite-overflow",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 8785 §3.2.2.2–§3.2.3; OSTERA TS 1000 §6.1–§6.2.2.3 (non_finite)",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/jcs/refuse-nonfinite-overflow/input.json",
+          "sha256": "c5707d15ca6a3c3525065f0231d1ab93488a072ee144d44873e95fad011418d9",
+          "bytes": 7,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "non_finite"
+        }
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "moxml JCS conformance vectors (refuse-nonfinite-overflow)",
+        "note": "RFC 8785 §3.2.2.3 Note; OSTERA TS 1000 v1.0 §6.2.2.3"
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs"
+      }
+    },
+    {
+      "id": "jcs/refuse-number-nan",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 8785 §3.2.2.3 Note; OSTERA TS 1000 §6.2.2.3 (NaN is not representable)",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/jcs/refuse-number-nan/input.bits",
+          "sha256": "c624eebf5b9282431fc4e19c3c707a012275e198d3a077dcd36a7b74e4a804ad",
+          "bytes": 8,
+          "media_type": "application/octet-stream",
+          "encoding": "base64"
+        }
+      },
+      "expected": {
+        "error": {
+          "kind": "refusal",
+          "code": "non_finite"
+        }
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "moxml JCS conformance vectors (annex-nan)",
+        "note": "IEEE 754 bits 7fffffffffffffff"
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs",
+        "input_kind": "ieee754-double-bits"
+      },
+      "normalization": "input.bits is a big-endian IEEE 754 binary64 bit pattern; NaN and Infinity must be refused"
+    },
+    {
+      "id": "jcs/utf16-astral-before-fffd",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 8785 §3.2.3 UTF-16 code-unit key sorting",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/jcs/utf16-astral-before-fffd/input.json",
+          "sha256": "12b55cfe70d239f7c0522c11df4ccbdb2af9d70f7cd12fa9a826cedb5d3b6f98",
+          "bytes": 18,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/jcs/utf16-astral-before-fffd/expected.json",
+          "sha256": "c019b9b579e404c830d166ef913d0edcefac0dad0d25ebf5a705c5caf7f9bd55",
+          "bytes": 18,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "moxml JCS conformance vectors (utf16-astral-before-fffd)",
+        "note": "Rule-derived from RFC 8785 §3.2.3; OSTERA TS 1000 v1.0 §6.2.3 (UTF-16 code-unit sorting)"
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs"
+      },
+      "notes": "RFC 8785 §3.2.3 UTF-16 code-unit key sorting"
+    },
+    {
+      "id": "jcs/worked-example",
+      "operation": "canonicalize",
+      "spec": {
+        "standard": "RFC 8785 + OSTERA TS 1000 v1.0",
+        "section": "RFC 8785 §3.2.2–3.2.4 / OSTERA TS 1000 §6.2.2–6.2.4 worked example",
+        "url": "https://pub.ostera.org/jcs/v1.0/"
+      },
+      "inputs": {
+        "input": {
+          "path": "vectors/jcs/worked-example/input.json",
+          "sha256": "0e8b4f7e00b5b54be26d258337579c2c9017959e264e64a8ffd6a600d8fda3da",
+          "bytes": 197,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "expected": {
+        "output": {
+          "path": "vectors/jcs/worked-example/expected.json",
+          "sha256": "2d5e01a318d0f0879ab568c4be289c8b1f64ef8921a53c6277d5e069978baacb",
+          "bytes": 118,
+          "media_type": "application/json",
+          "encoding": "utf-8"
+        }
+      },
+      "capabilities": [
+        "format/json",
+        "operation/canonicalize",
+        "spec/oster-ts-1000",
+        "spec/rfc8785"
+      ],
+      "hazard": false,
+      "provenance": {
+        "source": "moxml JCS conformance vectors (worked-example)",
+        "note": "RFC 8785 §3.2.2–3.2.4; OSTERA TS 1000 v1.0 §6.2.2–6.2.4 (Codes 6.1, 6.3, 6.7)"
+      },
+      "options": {
+        "format": "json",
+        "lane": "jcs"
+      },
+      "notes": "RFC 8785 §3.2.2–3.2.4 / OSTERA TS 1000 §6.2.2–6.2.4 worked example"
+    }
+  ]
+}

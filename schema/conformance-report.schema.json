@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/moxml/conformance/main/schema/conformance-report.schema.json",
+  "title": "moxml conformance report",
+  "description": "The report a conformance runner emits for one implementation against a corpus selection (runner contract, moxml/conformance#1).",
+  "type": "object",
+  "required": [
+    "schema",
+    "generated_at",
+    "corpus",
+    "runner",
+    "implementation",
+    "capabilities",
+    "selection",
+    "summary",
+    "results",
+    "report_digest"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "moxml-conformance-report/1" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "corpus": {
+      "type": "object",
+      "required": ["tag", "version", "digest"],
+      "additionalProperties": false,
+      "properties": {
+        "tag": { "type": "string", "minLength": 1 },
+        "version": { "$ref": "#/$defs/semver" },
+        "digest": { "$ref": "#/$defs/sha256" },
+        "commit": { "type": "string", "minLength": 1 }
+      }
+    },
+    "runner": {
+      "type": "object",
+      "required": ["name", "version"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 }
+      }
+    },
+    "implementation": {
+      "type": "object",
+      "required": ["name", "version", "language"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 },
+        "language": { "type": "string", "minLength": 1 },
+        "digest": {
+          "$ref": "#/$defs/sha256",
+          "description": "Digest of the implementation artifact the report certifies (package tarball, wheel, gem, crate or adapter script)."
+        },
+        "homepage": { "type": "string", "format": "uri" },
+        "adapter": { "type": "string", "minLength": 1 }
+      }
+    },
+    "capabilities": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/capability" },
+      "uniqueItems": true
+    },
+    "selection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "families": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "operations": { "type": "array", "items": { "$ref": "#/$defs/operation" } },
+        "capabilities": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/capability" }
+        },
+        "hazards": { "enum": ["include", "exclude", "only"] },
+        "timeout_seconds": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["total", "passed", "failed", "skipped"],
+      "additionalProperties": false,
+      "properties": {
+        "total": { "type": "integer", "minimum": 0 },
+        "passed": { "type": "integer", "minimum": 0 },
+        "failed": { "type": "integer", "minimum": 0 },
+        "skipped": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "family", "operation", "status", "hazard"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "family": { "type": "string", "minLength": 1 },
+          "operation": { "$ref": "#/$defs/operation" },
+          "status": { "enum": ["pass", "fail", "skip"] },
+          "reason": { "type": ["string", "null"] },
+          "hazard": { "type": "boolean" },
+          "spec": {
+            "oneOf": [
+              { "type": "string" },
+              { "type": "object" },
+              { "type": "null" }
+            ]
+          },
+          "capabilities": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/capability" }
+          },
+          "elapsed_ms": { "type": "number", "minimum": 0 }
+        }
+      }
+    },
+    "report_digest": {
+      "$ref": "#/$defs/sha256",
+      "description": "SHA-256 over the canonical JSON of the deterministic report projection (see README, Report digest)."
+    }
+  },
+  "$defs": {
+    "semver": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "capability": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*/[A-Za-z0-9._+-]+$"
+    },
+    "operation": {
+      "enum": [
+        "canonicalize",
+        "digest",
+        "verify",
+        "preimage",
+        "diff",
+        "merge",
+        "parse",
+        "serialize",
+        "validate"
+      ]
+    }
+  }
+}

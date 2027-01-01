@@ -1,0 +1,55 @@
+{
+  "protocolVersion": "1.0",
+  "name": "Canon Invoice Agent",
+  "description": "Validates e-invoice payloads and emits JCS preimages for A2A signatures — €/日本語.",
+  "version": "1.2.0",
+  "url": "https://agent.example.com/a2a",
+  "preferredTransport": "JSONRPC",
+  "supportedInterfaces": [
+    {
+      "transport": "JSONRPC",
+      "url": "https://agent.example.com/a2a"
+    },
+    {
+      "transport": "GRPC",
+      "url": "https://agent.example.com/a2a/grpc"
+    }
+  ],
+  "provider": {
+    "url": "https://example.org",
+    "organization": "Example Standards Org"
+  },
+  "capabilities": {
+    "pushNotifications": false,
+    "streaming": true,
+    "stateTransitionHistory": false
+  },
+  "defaultInputModes": [
+    "text/plain",
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "application/json"
+  ],
+  "documentationUrl": "https://docs.example.com/agent",
+  "skills": [
+    {
+      "outputModes": [
+        "application/json"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "examples": [
+        "Validate this UBL invoice"
+      ],
+      "tags": [
+        "einvoice",
+        "validation"
+      ],
+      "description": "Checks EN 16931 profile conformance and returns the JCS canonical bytes.",
+      "name": "Invoice Validation",
+      "id": "invoice-validation"
+    }
+  ]
+}
