@@ -1624,7 +1624,7 @@
       "name": "Rust canon-rs",
       "package": "canon-rs",
       "repo": "moxml/canon-rs",
-      "version": "0.1.13"
+      "version": "0.1.14"
     },
     "typescript": {
       "check": "test/parity.test.mjs",
