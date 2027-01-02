@@ -312,8 +312,8 @@
       "repo": "moxml/canon-rs",
       "package": { "registry": "crates.io", "name": "canon-rs" },
       "version": "0.1.16",
-      "released_status": "behind",
-      "released_version": "0.1.15",
+      "released_status": "current",
+      "released_version": "0.1.16",
       "corpus_tag": "v0.1.0",
       "manifests": [{ "path": "Cargo.toml", "field": "cargo-package-version" }]
     },
