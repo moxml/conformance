@@ -352,8 +352,8 @@
       "language": "python",
       "repo": "moxml/canon-py",
       "package": { "registry": "pypi", "name": "moxml-canon" },
-      "version": "0.1.5",
-      "released_status": "current",
+      "version": "0.1.6",
+      "released_status": "behind",
       "released_version": "0.1.5",
       "corpus_tag": "v0.1.0",
       "manifests": [
@@ -368,8 +368,8 @@
       "language": "typescript",
       "repo": "moxml/canon-ts",
       "package": { "registry": "npm", "name": "@moxml/canon" },
-      "version": "0.1.1",
-      "released_status": "current",
+      "version": "0.1.2",
+      "released_status": "behind",
       "released_version": "0.1.1",
       "corpus_tag": "v0.1.0",
       "manifests": [{ "path": "package.json", "field": "package-json-version" }]
