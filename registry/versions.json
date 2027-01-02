@@ -298,8 +298,8 @@
       "language": "ruby",
       "repo": "moxml/canon",
       "package": { "registry": "rubygems", "name": "canon" },
-      "version": "0.3.163",
-      "released_status": "current",
+      "version": "0.4.0",
+      "released_status": "behind",
       "released_version": "0.3.163",
       "corpus_tag": "v0.1.0",
       "manifests": [{ "path": "lib/canon/version.rb", "field": "ruby-version-constant" }]
@@ -311,8 +311,8 @@
       "language": "rust",
       "repo": "moxml/canon-rs",
       "package": { "registry": "crates.io", "name": "canon-rs" },
-      "version": "0.1.16",
-      "released_status": "current",
+      "version": "0.4.0",
+      "released_status": "behind",
       "released_version": "0.1.16",
       "corpus_tag": "v0.1.0",
       "manifests": [{ "path": "Cargo.toml", "field": "cargo-package-version" }]
@@ -324,7 +324,7 @@
       "language": "c",
       "repo": "moxml/canon-rs",
       "package": { "registry": "source", "name": "canon-c" },
-      "version": "0.1.13",
+      "version": "0.4.0",
       "released_status": "source-only",
       "released_version": null,
       "corpus_tag": "v0.1.0",
@@ -338,12 +338,12 @@
       "language": "wasm",
       "repo": "moxml/canon-rs",
       "package": { "registry": "source", "name": "canon-wasi" },
-      "version": "0.1.11",
+      "version": "0.4.0",
       "released_status": "source-only",
       "released_version": null,
       "corpus_tag": "v0.1.0",
       "manifests": [{ "path": "canon-wasi/Cargo.toml", "field": "cargo-package-version" }],
-      "notes": "WASI build of the canon-rs static library; independent version line (currently behind canon-rs 0.1.13)."
+      "notes": "WASI build of the canon-rs static library; tracks the canon-rs 0.4.0 release line."
     },
     {
       "id": "canon-py",
@@ -352,8 +352,8 @@
       "language": "python",
       "repo": "moxml/canon-py",
       "package": { "registry": "pypi", "name": "moxml-canon" },
-      "version": "0.1.6",
-      "released_status": "current",
+      "version": "0.4.0",
+      "released_status": "behind",
       "released_version": "0.1.6",
       "corpus_tag": "v0.1.0",
       "manifests": [
@@ -368,8 +368,8 @@
       "language": "typescript",
       "repo": "moxml/canon-ts",
       "package": { "registry": "npm", "name": "@moxml/canon" },
-      "version": "0.1.2",
-      "released_status": "current",
+      "version": "0.4.0",
+      "released_status": "behind",
       "released_version": "0.1.2",
       "corpus_tag": "v0.1.0",
       "manifests": [{ "path": "package.json", "field": "package-json-version" }]
