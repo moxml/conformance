@@ -1028,8 +1028,16 @@
           ]
         },
         "typescript": {
-          "ref": "moxml/canon#444",
-          "status": "planned"
+          "status": "shipped",
+          "symbols": [
+            "canonicalForm",
+            "canonicalBytes",
+            "canonicalDigest",
+            "equivalent",
+            "diff",
+            "patchGenerate",
+            "patchApply"
+          ]
         }
       },
       "summary": "TOML 1.1 canonical form, digest, equivalence, diff and patch"

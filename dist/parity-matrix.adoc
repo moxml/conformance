@@ -31,8 +31,8 @@ matrix was written against, and the contract test that pins it.
 
 | Ruby canon | moxml/canon | `canon` | 0.4.0 | `spec/canon/parity_matrix_spec.rb`
 | Rust canon-rs | moxml/canon-rs | `canon-rs` | 0.4.1 | `tests/parity_surface.rs`
-| Python canon-py | moxml/canon-py | `moxml-canon` | 0.4.0 | `tests/test_parity_surface.py`
-| TypeScript canon-ts | moxml/canon-ts | `@moxml/canon` | 0.4.0 | `test/parity.test.mjs`
+| Python canon-py | moxml/canon-py | `moxml-canon` | 0.4.1 | `tests/test_parity_surface.py`
+| TypeScript canon-ts | moxml/canon-ts | `@moxml/canon` | 0.4.1 | `test/parity.test.mjs`
 |===
 
 == Operations
@@ -66,7 +66,7 @@ The public surface behind every shipped cell is listed under
 | Command-line interface (`cli`) | shipped | — | — | —
 | Wasm face (`wasm`) | — | shipped | — | —
 | C ABI (libcanon) (`c_abi`) | — | shipped | — | —
-| TOML canonical form (`toml`) | shipped | shipped | shipped | planned (moxml/canon#444)
+| TOML canonical form (`toml`) | shipped | shipped | shipped | shipped
 | JSON-LD 1.1 expansion and RDFC-1.0 (`jsonld`) | shipped | shipped | shipped | shipped
 | CBOR-LD 1.0 encode/decode (`cborld`) | shipped | shipped | shipped | shipped
 | Agent-payload canonicalization (`agent_payload`) | shipped | shipped | shipped | shipped
@@ -368,7 +368,7 @@ TOML 1.1 canonical form, digest, equivalence, diff and patch
 | Ruby canon | shipped | `Canon.toml_canonical_form`, `Canon.toml_canonical_digest`, `Canon.toml_equivalent?`, `Canon.toml_diff`, `Canon::Toml.canonical_form`, `Canon::Toml.canonical_digest`, `Canon::Toml.equivalent?`, `Canon::Toml.diff`, `Canon::Toml.parse` | —
 | Rust canon-rs | shipped | `parse_toml`, `toml_canonical_form`, `toml_canonical_digest`, `toml_equivalent`, `toml_diff`, `TomlValue`, `TomlDatetime`, `TomlDatetimeKind` | —
 | Python canon-py | shipped | `toml_canonical_form`, `toml_canonical_digest`, `toml_equivalent`, `toml_diff` | —
-| TypeScript canon-ts | planned (moxml/canon#444) | — | —
+| TypeScript canon-ts | shipped | `canonicalForm`, `canonicalBytes`, `canonicalDigest`, `equivalent`, `diff`, `patchGenerate`, `patchApply` | —
 |===
 
 === JSON-LD 1.1 expansion and RDFC-1.0 (`jsonld`)
