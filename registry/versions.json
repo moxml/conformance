@@ -298,9 +298,9 @@
       "language": "ruby",
       "repo": "moxml/canon",
       "package": { "registry": "rubygems", "name": "canon" },
-      "version": "0.3.161",
+      "version": "0.3.162",
       "released_status": "current",
-      "released_version": "0.3.161",
+      "released_version": "0.3.162",
       "corpus_tag": "v0.1.0",
       "manifests": [{ "path": "lib/canon/version.rb", "field": "ruby-version-constant" }]
     },
