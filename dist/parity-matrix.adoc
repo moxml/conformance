@@ -46,7 +46,7 @@ The public surface behind every shipped cell is listed under
 | Operation | Ruby canon | Rust canon-rs | Python canon-py | TypeScript canon-ts
 
 | Canonical form (`canonical_form`) | shipped | shipped | shipped | shipped
-| Exclusive C14N and subset canonicalization (`xml_exclusive_subset`) | shipped | shipped | planned (moxml/canon-py#4) | planned (moxml/canon-ts#4)
+| Exclusive C14N and subset canonicalization (`xml_exclusive_subset`) | shipped | shipped | shipped | shipped
 | Canonical digest (`canonical_digest`) | shipped | shipped | shipped | shipped
 | Streaming canonicalization and digest (`streaming_digest`) | shipped | shipped | shipped | shipped
 | Canonical equivalence (`equivalent`) | shipped | shipped | shipped | shipped
@@ -56,20 +56,20 @@ The public surface behind every shipped cell is listed under
 | Patch application (`patch_apply`) | shipped | shipped | shipped | shipped
 | Merge patch (RFC 7396) (`merge_patch`) | shipped | shipped | shipped | shipped
 | Structural three-way merge (`merge_3way`) | shipped | shipped | shipped | shipped
-| XML and HTML three-way merge (`merge_3way_markup`) | shipped | shipped | planned (moxml/canon#478) | planned (moxml/canon#478)
+| XML and HTML three-way merge (`merge_3way_markup`) | shipped | shipped | shipped | shipped
 | Deterministic CBOR (RFC 8949 4.2.1) (`cbor`) | shipped | shipped | shipped | shipped
 | RDFC-1.0 (RDF Dataset Canonicalization) (`rdfc`) | shipped | shipped | shipped | shipped
-| Multi-document streams (`multidoc`) | shipped | shipped | planned (moxml/canon#447) | planned (moxml/canon#447)
+| Multi-document streams (`multidoc`) | shipped | shipped | shipped | shipped
 | XMLDSig canonicalization toolkit (`xmldsig`) | shipped | — | — | —
 | Word-level redline report (`redline`) | shipped | — | — | —
 | Native engine binding (`native_engine`) | shipped | — | — | —
 | Command-line interface (`cli`) | shipped | — | — | —
 | Wasm face (`wasm`) | — | shipped | — | —
 | C ABI (libcanon) (`c_abi`) | — | shipped | — | —
-| TOML canonical form (`toml`) | shipped | shipped | planned (moxml/canon#444) | planned (moxml/canon#444)
-| JSON-LD 1.1 expansion and RDFC-1.0 (`jsonld`) | shipped | shipped | planned (moxml/canon#486) | planned (moxml/canon#486)
+| TOML canonical form (`toml`) | shipped | shipped | shipped | planned (moxml/canon#444)
+| JSON-LD 1.1 expansion and RDFC-1.0 (`jsonld`) | shipped | shipped | shipped | shipped
 | CBOR-LD 1.0 encode/decode (`cborld`) | shipped | shipped | planned (moxml/canon#528) | planned (moxml/canon#528)
-| Agent-payload canonicalization (`agent_payload`) | shipped | shipped | planned (moxml/canon#480) | planned (moxml/canon#480)
+| Agent-payload canonicalization (`agent_payload`) | shipped | shipped | shipped | shipped
 | COSE_Sign1, C2PA and SCITT preimages (`cose`) | shipped | shipped | planned (moxml/canon-py#23) | planned (moxml/canon-ts#21)
 | Data Integrity proof preimages (eddsa-jcs/rdfc, ML-DSA/SLH-DSA) (`data_integrity`) | shipped | shipped | planned (moxml/canon-py#23) | planned (moxml/canon-ts#21)
 | Agent-payload signing preimages (JWS, A2A receipts, PQ delegation) (`agent_payload_signing`) | shipped | shipped | planned (moxml/canon-py#23) | planned (moxml/canon-ts#21)
@@ -105,8 +105,8 @@ W3C Exclusive XML Canonicalization and C14N 1.1 subset canonicalization
 
 | Ruby canon | shipped | `Canon::Xml::C14n.canonicalize_subset`, `Canon::Xml::ExclusiveC14n.canonicalize` | —
 | Rust canon-rs | shipped | `canonicalize_exclusive`, `canonicalize_exclusive_with`, `canonicalize_subset` | —
-| Python canon-py | planned (moxml/canon-py#4) | — | the wasm face exports xml_excl_c14n and xml_c14n_subset; no Python wrapper
-| TypeScript canon-ts | planned (moxml/canon-ts#4) | — | the wasm face exports xml_excl_c14n and xml_c14n_subset; no TypeScript wrapper
+| Python canon-py | shipped | `xml_excl_c14n`, `xml_c14n_subset` | —
+| TypeScript canon-ts | shipped | `xmlExclusiveC14n`, `xmlC14nSubset` | —
 |===
 
 === Canonical digest (`canonical_digest`)
@@ -245,8 +245,8 @@ Structural three-way merge for XML and HTML documents
 
 | Ruby canon | shipped | `Canon.merge`, `Canon::Merge.merge`, `Canon::Merge.merge_elementwise` | —
 | Rust canon-rs | shipped | `MergeOptions`, `merge::merge_with_options`, `merge_with_options` | merge and merge_with_options accept XML/HTML; MergeOptions carries identity_attribute, conflict markers and conflict_style
-| Python canon-py | planned (moxml/canon#478) | — | canon-py 0.1.4 pins canon-rs 0.1.11; XML/HTML merge is still refused
-| TypeScript canon-ts | planned (moxml/canon#478) | — | canon-ts pins canon-rs 0.1.12; XML/HTML merge is not exposed on the TypeScript surface yet
+| Python canon-py | shipped | `merge` | XML and HTML three-way merge over the same merge() entry point
+| TypeScript canon-ts | shipped | `merge`, `mergeOptions` | XML and HTML three-way merge over merge()/mergeOptions()
 |===
 
 === Deterministic CBOR (RFC 8949 4.2.1) (`cbor`)
@@ -287,8 +287,8 @@ YAML multi-document and JSON Lines canonical form, digests and equivalence
 
 | Ruby canon | shipped | `Canon.yaml_multidoc_canonical_form`, `Canon.yaml_multidoc_canonical_digest`, `Canon.yaml_multidoc_digests`, `Canon.yaml_multidoc_equivalent?`, `Canon.jsonl_canonical_form`, `Canon.jsonl_canonical_digest`, `Canon.jsonl_digests`, `Canon.jsonl_equivalent?`, `Canon.jsonl_canonicalize_io`, `Canon.jsonl_digest_io`, `Canon::Multidoc::Yaml.canonical_form`, `Canon::Multidoc::Yaml.canonical_digest`, `Canon::Multidoc::Yaml.digests`, `Canon::Multidoc::Yaml.equivalent?`, `Canon::Multidoc::Jsonl.canonical_form`, `Canon::Multidoc::Jsonl.canonical_digest`, `Canon::Multidoc::Jsonl.digests`, `Canon::Multidoc::Jsonl.equivalent?`, `Canon::Multidoc::Jsonl.canonicalize_io`, `Canon::Multidoc::Jsonl.digest_io` | —
 | Rust canon-rs | shipped | `JsonlOptions`, `jsonl_canonical_digest`, `jsonl_canonical_digest_with`, `jsonl_canonical_form`, `jsonl_canonical_form_with`, `jsonl_canonicalize_io`, `jsonl_canonicalize_io_with`, `jsonl_digest_io`, `jsonl_digest_io_with`, `jsonl_digests`, `jsonl_digests_with`, `jsonl_equivalent`, `jsonl_equivalent_with`, `yaml_multidoc_canonical_digest`, `yaml_multidoc_canonical_form`, `yaml_multidoc_canonicalize_io`, `yaml_multidoc_digest_io`, `yaml_multidoc_digests`, `yaml_multidoc_equivalent` | the wasm face exports the yaml_multidoc_* entry points but refuses YAML (no YAML engine in the bundle)
-| Python canon-py | planned (moxml/canon#447) | — | not offered on the Python surface yet
-| TypeScript canon-ts | planned (moxml/canon#447) | — | not offered on the TypeScript surface yet
+| Python canon-py | shipped | `yaml_multidoc_canonical_form`, `yaml_multidoc_canonical_digest`, `yaml_multidoc_digests`, `yaml_multidoc_equivalent`, `jsonl_canonical_form`, `jsonl_canonical_digest`, `jsonl_digests`, `jsonl_equivalent` | —
+| TypeScript canon-ts | shipped | `yamlMultidocCanonicalForm`, `yamlMultidocCanonicalDigest`, `yamlMultidocDigests`, `yamlMultidocEquivalent`, `jsonlCanonicalForm`, `jsonlCanonicalDigest`, `jsonlDigests`, `jsonlEquivalent` | YAML multidocument streams are refused in the wasm bundle (no YAML engine); the YAML exports exist and throw a CanonError
 |===
 
 === XMLDSig canonicalization toolkit (`xmldsig`)
@@ -367,7 +367,7 @@ TOML 1.1 canonical form, digest, equivalence, diff and patch
 
 | Ruby canon | shipped | `Canon.toml_canonical_form`, `Canon.toml_canonical_digest`, `Canon.toml_equivalent?`, `Canon.toml_diff`, `Canon::Toml.canonical_form`, `Canon::Toml.canonical_digest`, `Canon::Toml.equivalent?`, `Canon::Toml.diff`, `Canon::Toml.parse` | —
 | Rust canon-rs | shipped | `parse_toml`, `toml_canonical_form`, `toml_canonical_digest`, `toml_equivalent`, `toml_diff`, `TomlValue`, `TomlDatetime`, `TomlDatetimeKind` | —
-| Python canon-py | planned (moxml/canon#444) | — | —
+| Python canon-py | shipped | `toml_canonical_form`, `toml_canonical_digest`, `toml_equivalent`, `toml_diff` | —
 | TypeScript canon-ts | planned (moxml/canon#444) | — | —
 |===
 
@@ -381,8 +381,8 @@ JSON-LD 1.1 expansion to RDF, RDFC-1.0 canonical N-Quads and the CBOR-LD 1.0 rea
 
 | Ruby canon | shipped | `Canon.jsonld_canonical_rdf`, `Canon.jsonld_canonical_digest`, `Canon.jsonld_equivalent?`, `Canon::Jsonld.canonical_rdf`, `Canon::Jsonld.canonical_digest`, `Canon::Jsonld.equivalent?`, `Canon::Jsonld.expand`, `Canon::Jsonld.context_document`, `Canon::Jsonld.cbor_ld_available?` | —
 | Rust canon-rs | shipped | `jsonld_canonical_rdf`, `jsonld_canonical_digest`, `jsonld_equivalent`, `jsonld::expand`, `jsonld::expand_with`, `jsonld::expand_with_loader`, `jsonld::canonical_rdf_with`, `jsonld::canonical_digest_with`, `jsonld::equivalent_with` | —
-| Python canon-py | planned (moxml/canon#486) | — | —
-| TypeScript canon-ts | planned (moxml/canon#486) | — | —
+| Python canon-py | shipped | `jsonld_canonical_rdf`, `jsonld_canonical_digest`, `jsonld_equivalent` | —
+| TypeScript canon-ts | shipped | `jsonldCanonicalRdf`, `jsonldCanonicalDigest`, `jsonldEquivalent` | —
 |===
 
 === CBOR-LD 1.0 encode/decode (`cborld`)
@@ -409,8 +409,8 @@ JCS preimage and digest, deterministic CBOR claims, JWS signing input and RFC 76
 
 | Ruby canon | shipped | `Canon::AgentPayload.jcs_preimage`, `Canon::AgentPayload.digest`, `Canon::AgentPayload.cbor_canonical_form`, `Canon::AgentPayload.cbor_digest`, `Canon::AgentPayload.jws_signing_input`, `Canon::AgentPayload.jwk_thumbprint_preimage`, `Canon::AgentPayload.jwk_thumbprint` | —
 | Rust canon-rs | shipped | `agent_payload::jcs_preimage`, `agent_payload::jcs_preimage_bytes`, `agent_payload::digest`, `agent_payload::cbor_canonical_form`, `agent_payload::cbor_digest`, `agent_payload::jws_signing_input`, `agent_payload::jws_signing_input_bytes`, `agent_payload::jwk_thumbprint_preimage`, `agent_payload::jwk_thumbprint`, `agent_payload::base64url` | —
-| Python canon-py | planned (moxml/canon#480) | — | —
-| TypeScript canon-ts | planned (moxml/canon#480) | — | —
+| Python canon-py | shipped | `agent_payload`, `jcs_preimage`, `jcs_preimage_bytes`, `digest`, `cbor_canonical_form`, `cbor_digest`, `jws_signing_input`, `jws_signing_input_bytes`, `jwk_thumbprint_preimage`, `jwk_thumbprint`, `base64url`, `agent_payload.jcs_preimage`, `agent_payload.digest`, `agent_payload.jwk_thumbprint` | —
+| TypeScript canon-ts | shipped | `agentPayloadJcsPreimage`, `agentPayloadJcsPreimageBytes`, `agentPayloadDigest`, `agentPayloadCborCanonicalForm`, `agentPayloadCborDigest`, `agentPayloadJwsSigningInput`, `agentPayloadJwsSigningInputBytes`, `agentPayloadJwkThumbprintPreimage`, `agentPayloadJwkThumbprint`, `agentPayloadBase64url` | —
 |===
 
 === COSE_Sign1, C2PA and SCITT preimages (`cose`)
