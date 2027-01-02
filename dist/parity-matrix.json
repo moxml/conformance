@@ -77,9 +77,11 @@
       "name": "Exclusive C14N and subset canonicalization",
       "runtimes": {
         "python": {
-          "note": "the wasm face exports xml_excl_c14n and xml_c14n_subset; no Python wrapper",
-          "ref": "moxml/canon-py#4",
-          "status": "planned"
+          "status": "shipped",
+          "symbols": [
+            "xml_excl_c14n",
+            "xml_c14n_subset"
+          ]
         },
         "ruby": {
           "status": "shipped",
@@ -97,9 +99,11 @@
           ]
         },
         "typescript": {
-          "note": "the wasm face exports xml_excl_c14n and xml_c14n_subset; no TypeScript wrapper",
-          "ref": "moxml/canon-ts#4",
-          "status": "planned"
+          "status": "shipped",
+          "symbols": [
+            "xmlExclusiveC14n",
+            "xmlC14nSubset"
+          ]
         }
       },
       "summary": "W3C Exclusive XML Canonicalization and C14N 1.1 subset canonicalization"
@@ -451,9 +455,11 @@
       "name": "XML and HTML three-way merge",
       "runtimes": {
         "python": {
-          "note": "canon-py 0.1.4 pins canon-rs 0.1.11; XML/HTML merge is still refused",
-          "ref": "moxml/canon#478",
-          "status": "planned"
+          "note": "XML and HTML three-way merge over the same merge() entry point",
+          "status": "shipped",
+          "symbols": [
+            "merge"
+          ]
         },
         "ruby": {
           "status": "shipped",
@@ -473,9 +479,12 @@
           ]
         },
         "typescript": {
-          "note": "canon-ts pins canon-rs 0.1.12; XML/HTML merge is not exposed on the TypeScript surface yet",
-          "ref": "moxml/canon#478",
-          "status": "planned"
+          "note": "XML and HTML three-way merge over merge()/mergeOptions()",
+          "status": "shipped",
+          "symbols": [
+            "merge",
+            "mergeOptions"
+          ]
         }
       },
       "summary": "Structural three-way merge for XML and HTML documents"
@@ -581,9 +590,17 @@
       "name": "Multi-document streams",
       "runtimes": {
         "python": {
-          "note": "not offered on the Python surface yet",
-          "ref": "moxml/canon#447",
-          "status": "planned"
+          "status": "shipped",
+          "symbols": [
+            "yaml_multidoc_canonical_form",
+            "yaml_multidoc_canonical_digest",
+            "yaml_multidoc_digests",
+            "yaml_multidoc_equivalent",
+            "jsonl_canonical_form",
+            "jsonl_canonical_digest",
+            "jsonl_digests",
+            "jsonl_equivalent"
+          ]
         },
         "ruby": {
           "status": "shipped",
@@ -636,9 +653,18 @@
           ]
         },
         "typescript": {
-          "note": "not offered on the TypeScript surface yet",
-          "ref": "moxml/canon#447",
-          "status": "planned"
+          "note": "YAML multidocument streams are refused in the wasm bundle (no YAML engine); the YAML exports exist and throw a CanonError",
+          "status": "shipped",
+          "symbols": [
+            "yamlMultidocCanonicalForm",
+            "yamlMultidocCanonicalDigest",
+            "yamlMultidocDigests",
+            "yamlMultidocEquivalent",
+            "jsonlCanonicalForm",
+            "jsonlCanonicalDigest",
+            "jsonlDigests",
+            "jsonlEquivalent"
+          ]
         }
       },
       "summary": "YAML multi-document and JSON Lines canonical form, digests and equivalence"
@@ -967,8 +993,13 @@
       "name": "TOML canonical form",
       "runtimes": {
         "python": {
-          "ref": "moxml/canon#444",
-          "status": "planned"
+          "status": "shipped",
+          "symbols": [
+            "toml_canonical_form",
+            "toml_canonical_digest",
+            "toml_equivalent",
+            "toml_diff"
+          ]
         },
         "ruby": {
           "status": "shipped",
@@ -1009,8 +1040,12 @@
       "name": "JSON-LD 1.1 expansion and RDFC-1.0",
       "runtimes": {
         "python": {
-          "ref": "moxml/canon#486",
-          "status": "planned"
+          "status": "shipped",
+          "symbols": [
+            "jsonld_canonical_rdf",
+            "jsonld_canonical_digest",
+            "jsonld_equivalent"
+          ]
         },
         "ruby": {
           "status": "shipped",
@@ -1041,8 +1076,12 @@
           ]
         },
         "typescript": {
-          "ref": "moxml/canon#486",
-          "status": "planned"
+          "status": "shipped",
+          "symbols": [
+            "jsonldCanonicalRdf",
+            "jsonldCanonicalDigest",
+            "jsonldEquivalent"
+          ]
         }
       },
       "summary": "JSON-LD 1.1 expansion to RDF, RDFC-1.0 canonical N-Quads and the CBOR-LD 1.0 readiness hook"
@@ -1097,8 +1136,23 @@
       "name": "Agent-payload canonicalization",
       "runtimes": {
         "python": {
-          "ref": "moxml/canon#480",
-          "status": "planned"
+          "status": "shipped",
+          "symbols": [
+            "agent_payload",
+            "jcs_preimage",
+            "jcs_preimage_bytes",
+            "digest",
+            "cbor_canonical_form",
+            "cbor_digest",
+            "jws_signing_input",
+            "jws_signing_input_bytes",
+            "jwk_thumbprint_preimage",
+            "jwk_thumbprint",
+            "base64url",
+            "agent_payload.jcs_preimage",
+            "agent_payload.digest",
+            "agent_payload.jwk_thumbprint"
+          ]
         },
         "ruby": {
           "status": "shipped",
@@ -1128,8 +1182,19 @@
           ]
         },
         "typescript": {
-          "ref": "moxml/canon#480",
-          "status": "planned"
+          "status": "shipped",
+          "symbols": [
+            "agentPayloadJcsPreimage",
+            "agentPayloadJcsPreimageBytes",
+            "agentPayloadDigest",
+            "agentPayloadCborCanonicalForm",
+            "agentPayloadCborDigest",
+            "agentPayloadJwsSigningInput",
+            "agentPayloadJwsSigningInputBytes",
+            "agentPayloadJwkThumbprintPreimage",
+            "agentPayloadJwkThumbprint",
+            "agentPayloadBase64url"
+          ]
         }
       },
       "summary": "JCS preimage and digest, deterministic CBOR claims, JWS signing input and RFC 7638 JWK thumbprints for A2A, MCP, SCITT and x402 payloads"
