@@ -30,7 +30,7 @@ matrix was written against, and the contract test that pins it.
 | Runtime | Repository | Package | Version | Contract test
 
 | Ruby canon | moxml/canon | `canon` | 0.3.162 | `spec/canon/parity_matrix_spec.rb`
-| Rust canon-rs | moxml/canon-rs | `canon-rs` | 0.1.15 | `tests/parity_surface.rs`
+| Rust canon-rs | moxml/canon-rs | `canon-rs` | 0.1.16 | `tests/parity_surface.rs`
 | Python canon-py | moxml/canon-py | `moxml-canon` | 0.1.6 | `tests/test_parity_surface.py`
 | TypeScript canon-ts | moxml/canon-ts | `@moxml/canon` | 0.1.2 | `test/parity.test.mjs`
 |===
