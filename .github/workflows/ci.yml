@@ -81,7 +81,7 @@ jobs:
         run: python3 -m pip install jsonschema lxml
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "3.4"
+          ruby-version: "4.1"
           bundler-cache: false
       - name: Install the pinned reference canon gem
         run: gem install canon -v 0.3.159 --no-document
@@ -143,7 +143,7 @@ jobs:
         run: python3 -m pip install jsonschema
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "3.4"
+          ruby-version: "4.1"
           bundler-cache: false
       # canon's gemspec deliberately does not depend on teptris (optional
       # TOML engine); install the published teptris gem so the reference
